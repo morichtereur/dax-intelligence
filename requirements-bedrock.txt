@@ -1,0 +1,3 @@
+# Only needed with LLM_PROVIDER=bedrock
+-r requirements.txt
+boto3

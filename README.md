@@ -1,16 +1,37 @@
-# DAX Intelligence 📊
+# DAX Intelligence
 
 [![Tests](https://github.com/morichtereur/dax-intelligence/actions/workflows/test.yml/badge.svg)](https://github.com/morichtereur/dax-intelligence/actions/workflows/test.yml)
 
 **A retrieval-augmented (RAG) research assistant over DAX 40 annual reports, with a citation guardrail and a measured evaluation harness.**
 
-Ask questions across 15 DAX company reports (FY2024 & FY2025) and get a research memo with source citations, an audit trail linking straight back to the exact page of the original filing, and year-over-year framing when both fiscal years are in scope.
+Ask questions across 30 annual reports from 15 DAX companies (FY2024 and FY2025) and get a research memo with source citations, an audit trail linking straight back to the exact page of the original filing, and year-over-year framing when both fiscal years are in scope.
 
-The engineering claim is narrower than "it answers questions": **hybrid retrieval** (BM25 and dense search unioned, then cross-encoder re-ranked), a **guardrail** that re-parses every citation out of the generated prose and checks it against the excerpts the model was actually given before the answer is shown, **retrieval and generation evals** with precision@k, recall@k and a claim-level faithfulness judge, and **confidence bands** that stop a query with no support in the corpus from reaching the model at all. Generation sits behind a provider interface (`app/provider.py`), so the model vendor is configuration rather than a rewrite.
+The engineering claim is narrower than "it answers questions": **hybrid retrieval** (BM25 and dense search unioned, then cross-encoder re-ranked), a **guardrail** that re-parses every citation out of the generated prose and checks it against the excerpts the model was actually given before the answer is shown, **retrieval and generation evals** with precision@k, recall@k and a claim-level faithfulness judge, and **confidence bands** that stop a query with no support in the corpus from reaching the model at all. Generation sits behind a provider interface (`app/provider.py`), so the model vendor is configuration rather than a rewrite: Anthropic API or AWS Bedrock.
+
+## Results
+
+53 questions, each with one answer printed in one report. A hit means a retrieved chunk from the right company and year contains that answer.
+
+| Keyword lane (BM25) | hit@1 | hit@3 | hit@8 | MRR |
+|---|---|---|---|---|
+| Company and year selected, before | 0.34 | 0.60 | 0.75 | 0.48 |
+| Company and year selected, after | **0.55** | **0.77** | **0.92** | **0.68** |
+| Whole corpus, before | 0.30 | 0.47 | 0.62 | 0.42 |
+| Whole corpus, after | **0.34** | **0.72** | **0.91** | **0.55** |
+
+**Two reports had been indexed as gibberish.** BASF 2024 and Mercedes-Benz 2024 embed fonts without a usable character map, so pypdf returned `9ig]bYgg IYj]Yk` where the page prints words, and nothing raised an error. All 8 questions on those two reports failed. The company-level eval could not see it, because each company's other year still answered. Every page is now scored for readability and OCRed if it fails (`pipeline/text_quality.py`): 950 of about 11,000 pages, after which all 8 questions hit within the top 8.
+
+The second change is a tokenizer. Splitting on whitespace had left `dividend,` and `dividend` as different terms.
+
+**Still failing**, with company and year selected:
+- `vw-24-dividend`: the Volkswagen 2024 file is the German edition, and the question is in English
+- `merck-25-sales`, `munichre-24-result`, `siemens-25-altair`: common words outrank the one figure asked for
+
+**Limits.** These numbers cover the keyword lane only. `make eval-pages-full` scores the full retriever, with embeddings and re-ranking, and has not been published yet. The gold set was written while fixing these problems, so it is a regression test and not an unbiased benchmark.
 
 ## What it does
 
-- Query 15 DAX annual reports across two fiscal years simultaneously
+- Query 15 DAX companies across two fiscal years at once
 - Get answers with company + page citations, checked against the retrieved excerpts before they're shown — not just asserted
 - Compare how companies frame the same topic differently, or how one company's own framing shifted year over year
 - Filter by company, fiscal year, or query across everything at once
@@ -25,7 +46,8 @@ The engineering claim is narrower than "it answers questions": **hybrid retrieva
 
 ## Architecture
 
-    PDF Reports → pypdf extraction → page-tracked word chunking (800w, 100w
+    PDF Reports → pypdf extraction → readability check per page, OCR if it
+    fails → page-tracked word chunking (800w, 100w
     overlap; every chunk keeps the real page range its text came from, not
     an estimate) → section detection → ChromaDB (cosine similarity)
             ↓
@@ -68,6 +90,7 @@ Allianz · BASF · Bayer · Beiersdorf · BMW · DHL · Henkel · Infineon · Me
     python3 -m venv .venv && source .venv/bin/activate
     pip install -r requirements.txt
     cp .env.example .env
+    brew install tesseract poppler        # OCR for reports with a broken text layer
     # Add PDF reports to data/raw/ named Company_Report_YYYY.pdf
     python3 pipeline/ingest.py
     streamlit run app/app.py
@@ -75,7 +98,8 @@ Allianz · BASF · Bayer · Beiersdorf · BMW · DHL · Henkel · Infineon · Me
 ## Eval
 
     pip install -r requirements-dev.txt
-    pytest tests/ -v                       # chunking + page-offset unit tests, no API calls
+    pytest tests/ -v                       # unit tests, no API calls
+    .venv/bin/python eval/eval_pages.py    # answer-level hit@k / MRR, free, no index needed
     .venv/bin/python eval/eval_retrieval.py # precision/recall of company retrieval against eval/gold_queries.json
     .venv/bin/python eval/eval_grounding.py # citation grounding rate + a claim-level LLM faithfulness judge, real API calls
 
@@ -83,7 +107,8 @@ Allianz · BASF · Bayer · Beiersdorf · BMW · DHL · Henkel · Infineon · Me
 
 - **Retrieval:** ChromaDB (persistent, cosine similarity) + BM25 (`rank-bm25`) + cross-encoder re-ranking (`sentence-transformers`)
 - **Embeddings:** ChromaDB default (all-MiniLM-L6-v2)
-- **LLM:** Anthropic API
+- **LLM:** Anthropic API, or AWS Bedrock through the Converse API (`LLM_PROVIDER=bedrock`; unit-tested, not yet run live in this repo)
+- **OCR fallback:** tesseract, poppler
 - **Frontend:** Streamlit
 - **PDF parsing/export:** pypdf, reportlab
 

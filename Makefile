@@ -1,4 +1,4 @@
-.PHONY: install ingest run test eval-retrieval eval-grounding dashboard dashboard-rerender
+.PHONY: install ingest run test eval-pages eval-pages-full eval-retrieval eval-grounding dashboard dashboard-rerender
 
 VENV := .venv
 PY := $(VENV)/bin/python
@@ -17,6 +17,12 @@ run:  ## Launch the Streamlit app
 
 test:  ## Unit tests — synthetic fixtures, no API key or real reports needed
 	$(VENV)/bin/pytest tests/ -q
+
+eval-pages:  ## Page-level hit@k / MRR, keyword lane only (free, no index needed)
+	$(PY) eval/eval_pages.py
+
+eval-pages-full:  ## Page-level hit@k / MRR through the app's own retriever (free, needs the index)
+	$(PY) eval/eval_pages.py --full
 
 eval-retrieval:  ## precision@k / recall@k against eval/gold_queries.json (free, local)
 	$(PY) eval/eval_retrieval.py

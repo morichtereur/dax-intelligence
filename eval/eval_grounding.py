@@ -38,8 +38,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from app.llm import ask, client, estimate_cost, verify_citations
-from app.retriever import retrieve, relevant_companies
+from app.llm import ask, estimate_cost, verify_citations
+from app.retriever import retrieve
 
 GOLD_PATH = Path(__file__).parent / "gold_queries.json"
 
@@ -106,7 +106,9 @@ def judge_faithfulness(answer_text: str, chunks: list[dict]) -> dict:
         f"- [{c['company']} {c['year']}, p.{c['approx_page']}] {c['text'][:500]}" for c in chunks
     ) or "(no excerpts were retrieved for this query)"
 
-    response = client.messages.create(
+    import anthropic
+
+    response = anthropic.Anthropic().messages.create(
         model=JUDGE_MODEL,
         max_tokens=2000,
         tools=[CLAIM_JUDGE_TOOL],

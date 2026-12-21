@@ -1,0 +1,72 @@
+{
+  "_readme": "Answer-level gold set. Every question names one company and one fiscal year and has one answer printed in that report. 'evidence' is a list of regexes that must ALL match on a page for it to count as a gold page; matching runs on whitespace-normalised page text, so the gold pages are derived from the reports instead of being typed in by hand. 'answer' is for the reader. Run `python eval/eval_pages.py --verify` to list the gold pages and catch evidence that matches nothing, or matches so much that it proves nothing.",
+  "questions": [
+    {"id": "allianz-25-opprofit", "company": "Allianz", "year": "2025", "question": "What operating profit did Allianz achieve in 2025?", "answer": "€17.4 bn", "evidence": ["operating profit", "17\\.4 bn"]},
+    {"id": "allianz-25-dividend", "company": "Allianz", "year": "2025", "question": "What dividend per share does Allianz propose for 2025?", "answer": "€17.10", "evidence": ["dividend", "17\\.10"]},
+    {"id": "allianz-25-combined", "company": "Allianz", "year": "2025", "question": "What was the Allianz property-casualty combined ratio in 2025?", "answer": "92.2%", "evidence": ["combined ratio", "92\\.2 ?%"]},
+    {"id": "allianz-24-dividend", "company": "Allianz", "year": "2024", "question": "What dividend per no-par share did Allianz propose for 2024?", "answer": "€15.40", "evidence": ["dividend", "15\\.40"]},
+
+    {"id": "basf-25-coatings", "company": "BASF", "year": "2025", "question": "Who is buying the BASF automotive OEM coatings business?", "answer": "Carlyle", "evidence": ["Carlyle", "coatings", "agreement"]},
+    {"id": "basf-25-agri", "company": "BASF", "year": "2025", "question": "When does BASF want its Agricultural Solutions segment to be ready for an IPO?", "answer": "by 2027", "evidence": ["IPO readiness", "2027"]},
+    {"id": "basf-24-dividend", "company": "BASF", "year": "2024", "question": "What dividend per share does BASF propose for 2024?", "answer": "€2.25", "evidence": ["dividend", "2\\.25 per share"]},
+    {"id": "basf-24-ebitda", "company": "BASF", "year": "2024", "question": "What EBITDA before special items did the BASF Group generate in 2024?", "answer": "€7.9 billion", "evidence": ["EBITDA before special items", "€ ?7\\.9 billion|7,858"]},
+    {"id": "basf-24-savings", "company": "BASF", "year": "2024", "question": "What annual cost savings does BASF expect from the end of 2026?", "answer": "€2.1 billion", "evidence": ["2\\.1 billion", "end of 2026"]},
+    {"id": "basf-24-employees", "company": "BASF", "year": "2024", "question": "How many employees did BASF have at the end of 2024?", "answer": "111,822", "evidence": ["employees", "111,822"]},
+
+    {"id": "bmw-25-dividend", "company": "BMW", "year": "2025", "question": "What dividend does BMW propose per ordinary share for 2025?", "answer": "€4.40", "evidence": ["dividend", "4\\.40"]},
+    {"id": "bmw-25-neueklasse", "company": "BMW", "year": "2025", "question": "Which model is the first BMW NEUE KLASSE vehicle?", "answer": "BMW iX3", "evidence": ["first NEUE KLASSE", "iX3"]},
+    {"id": "bmw-24-ibs", "company": "BMW", "year": "2024", "question": "Which supplied component caused BMW delivery stops and recalls in 2024?", "answer": "Integrated Brake System", "evidence": ["Integrated Brake System", "delivery stop"]},
+    {"id": "bmw-24-deliveries", "company": "BMW", "year": "2024", "question": "How many vehicles did BMW deliver to customers worldwide in 2024?", "answer": "2.45 million", "evidence": ["deliver", "2\\.45 million|2,450,8\\d\\d"]},
+
+    {"id": "bayer-25-dividend", "company": "Bayer", "year": "2025", "question": "What dividend per share does Bayer propose for 2025?", "answer": "€0.11", "evidence": ["dividend", "€ ?0\\.11"]},
+    {"id": "bayer-25-debt", "company": "Bayer", "year": "2025", "question": "To what level did Bayer reduce its net financial debt in 2025?", "answer": "€29.8 billion", "evidence": ["net financial debt", "29\\.8 billion|29,8\\d\\d"]},
+    {"id": "bayer-25-dso", "company": "Bayer", "year": "2025", "question": "By how much did Bayer cut management positions under Dynamic Shared Ownership?", "answer": "roughly two-thirds", "evidence": ["Dynamic Shared Ownership|DSO", "management positions by", "two-thirds"]},
+
+    {"id": "beiersdorf-25-growth", "company": "Beiersdorf", "year": "2025", "question": "What organic Group sales growth did Beiersdorf report for 2025?", "answer": "2.4%", "evidence": ["sales", "organic", "2\\.4%"]},
+    {"id": "beiersdorf-25-derma", "company": "Beiersdorf", "year": "2025", "question": "How fast did the Beiersdorf Derma brands Eucerin and Aquaphor grow organically in 2025?", "answer": "11.7%", "evidence": ["Eucerin", "11\\.7%"]},
+    {"id": "beiersdorf-24-growth", "company": "Beiersdorf", "year": "2024", "question": "By how much did Beiersdorf Group sales grow organically in 2024?", "answer": "6.5%", "evidence": ["sales", "organic", "6\\.5%"]},
+
+    {"id": "dhl-25-ebit", "company": "DHL", "year": "2025", "question": "What EBIT did DHL Group report for 2025?", "answer": "€6,103 million", "evidence": ["EBIT", "6,103|6\\.1 billion"]},
+    {"id": "dhl-25-program", "company": "DHL", "year": "2025", "question": "What is the name of the DHL Group structural cost program?", "answer": "Fit for Growth", "evidence": ["Fit for Growth", "program", "cost"]},
+    {"id": "dhl-25-dividend", "company": "DHL", "year": "2025", "question": "What dividend per share does DHL Group propose for 2025?", "answer": "€1.90", "evidence": ["dividend", "1\\.90"]},
+
+    {"id": "henkel-25-sales", "company": "Henkel", "year": "2025", "question": "What were Henkel Group sales in 2025?", "answer": "around 20.5 billion euros", "evidence": ["sales", "20\\.5 billion|20,49\\d|20,5\\d\\d million"]},
+    {"id": "henkel-24-sassoon", "company": "Henkel", "year": "2024", "question": "Which hair care brand did Henkel acquire in China in early 2024?", "answer": "Vidal Sassoon", "evidence": ["Vidal Sassoon", "acqui"]},
+    {"id": "henkel-24-savings", "company": "Henkel", "year": "2024", "question": "What annualized net savings does Henkel expect by 2026 from merging its consumer businesses?", "answer": "around 525 million euros", "evidence": ["savings", "525 million"]},
+
+    {"id": "infineon-25-marvell", "company": "Infineon", "year": "2025", "question": "What did Infineon pay for the Marvell Automotive Ethernet business?", "answer": "US$2.5 billion", "evidence": ["Marvell", "2\\.5 billion|2,5\\d\\d million"]},
+    {"id": "infineon-24-stepup", "company": "Infineon", "year": "2024", "question": "How many jobs does the Infineon Step Up program affect?", "answer": "2,800", "evidence": ["Step Up", "2,800"]},
+    {"id": "infineon-24-margin", "company": "Infineon", "year": "2024", "question": "What Segment Result Margin did Infineon achieve in the 2024 fiscal year?", "answer": "20.8 percent", "evidence": ["Segment Result Margin", "20\\.8"]},
+
+    {"id": "merck-25-springworks", "company": "Merck", "year": "2025", "question": "What was the enterprise value of the SpringWorks acquisition by Merck KGaA?", "answer": "approximately €3 billion", "evidence": ["SpringWorks", "enterprise value", "€ ?3(\\.0)? billion"]},
+    {"id": "merck-25-sales", "company": "Merck", "year": "2025", "question": "What net sales did Merck KGaA reach in 2025?", "answer": "€21.1 billion", "evidence": ["net sales", "21\\.1 billion|21,1\\d\\d"]},
+    {"id": "merck-24-dividend", "company": "Merck", "year": "2024", "question": "What dividend per share does Merck KGaA propose for 2024?", "answer": "€2.20", "evidence": ["dividend", "2\\.20"]},
+
+    {"id": "munichre-25-result", "company": "MunichRe", "year": "2025", "question": "What net result did Munich Re generate in 2025?", "answer": "€6.1bn", "evidence": ["net result", "6\\.1 ?bn"]},
+    {"id": "munichre-25-dividend", "company": "MunichRe", "year": "2025", "question": "To what amount does Munich Re raise its dividend per share for 2025?", "answer": "€24.00", "evidence": ["dividend", "24\\.00"]},
+    {"id": "munichre-24-result", "company": "MunichRe", "year": "2024", "question": "What net result did Munich Re generate in 2024?", "answer": "€5.7bn", "evidence": ["net result", "5\\.7 ?bn"]},
+
+    {"id": "sap-25-fcf", "company": "SAP", "year": "2025", "question": "What free cash flow did SAP achieve in 2025?", "answer": "€8.2 billion", "evidence": ["free cash flow", "8\\.2 billion|8,2\\d\\d"]},
+    {"id": "sap-25-tcb", "company": "SAP", "year": "2025", "question": "How large was the SAP total cloud backlog at the end of 2025?", "answer": "€77 billion", "evidence": ["total cloud backlog", "77 billion|77\\.\\d+ billion"]},
+    {"id": "sap-24-walkme", "company": "SAP", "year": "2024", "question": "Which digital adoption platform company did SAP acquire in 2024?", "answer": "WalkMe", "evidence": ["WalkMe", "acqui", "digital adoption"]},
+
+    {"id": "siemens-25-altair", "company": "Siemens", "year": "2025", "question": "How much cash did Siemens pay for Altair?", "answer": "€9.3 billion", "evidence": ["Altair", "9\\.3 billion"]},
+    {"id": "siemens-25-dividend", "company": "Siemens", "year": "2025", "question": "What dividend per share does Siemens propose for fiscal 2025?", "answer": "€5.35", "evidence": ["dividend", "5\\.35"]},
+    {"id": "siemens-24-innomotics", "company": "Siemens", "year": "2024", "question": "Who agreed to buy Innomotics from Siemens?", "answer": "KPS Capital Partners", "evidence": ["Innomotics", "KPS"]},
+
+    {"id": "senergy-25-backlog", "company": "SiemensEnergy", "year": "2025", "question": "How high was the Siemens Energy order backlog at the end of fiscal 2025?", "answer": "€138 billion", "evidence": ["order backlog", "138"]},
+    {"id": "senergy-25-fcf", "company": "SiemensEnergy", "year": "2025", "question": "What free cash flow pre tax did Siemens Energy generate in fiscal 2025?", "answer": "€4,663 million", "evidence": ["free cash flow pre tax", "4,663"]},
+    {"id": "senergy-24-backlog", "company": "SiemensEnergy", "year": "2024", "question": "How high was the Siemens Energy order backlog at the end of fiscal 2024?", "answer": "€123 billion", "evidence": ["order backlog", "123"]},
+
+    {"id": "vw-25-jobs", "company": "VW", "year": "2025", "question": "How many jobs will Volkswagen cut by 2030?", "answer": "around 50,000", "evidence": ["50,000 jobs"]},
+    {"id": "vw-25-rivian", "company": "VW", "year": "2025", "question": "How much does Volkswagen plan to invest in Rivian and the joint venture?", "answer": "up to USD 5.8 billion", "evidence": ["Rivian", "5\\.8 billion"]},
+    {"id": "vw-25-margin", "company": "VW", "year": "2025", "question": "What operating return on sales did the Volkswagen Group achieve in 2025?", "answer": "2.8%", "evidence": ["operating return on sales", "2\\.8"]},
+    {"id": "vw-24-dividend", "company": "VW", "year": "2024", "question": "What dividend per preferred share does Volkswagen propose for 2024?", "answer": "€6.36", "evidence": ["Dividende", "6,36"]},
+
+    {"id": "mercedes-24-dividend", "company": "Mercedes", "year": "2024", "question": "What dividend per share does Mercedes-Benz propose for 2024?", "answer": "€4.30", "evidence": ["dividend", "€ ?4\\.30"]},
+    {"id": "mercedes-24-revenue", "company": "Mercedes", "year": "2024", "question": "What revenue did the Mercedes-Benz Group report for 2024?", "answer": "€145.6 billion", "evidence": ["revenue", "145\\.6 billion|145,594"]},
+    {"id": "mercedes-24-ebit", "company": "Mercedes", "year": "2024", "question": "What EBIT did the Mercedes-Benz Group report for 2024?", "answer": "€13,599 million", "evidence": ["EBIT", "13,599|13\\.6 billion"]},
+    {"id": "mercedes-24-employees", "company": "Mercedes", "year": "2024", "question": "How many employees did the Mercedes-Benz Group have at the end of 2024?", "answer": "175,264", "evidence": ["employees", "175,264"]},
+    {"id": "mercedes-25-nlp", "company": "Mercedes", "year": "2025", "question": "What is the name of the Mercedes-Benz programme to strengthen resilience and reduce costs?", "answer": "Next Level Performance", "evidence": ["Next Level Performance", "programme"]}
+  ]
+}

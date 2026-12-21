@@ -13,6 +13,7 @@ load_dotenv()
 
 CHROMA_DIR = os.getenv("CHROMA_PERSIST_DIR", "./chroma_db")
 RAW_DIR = Path(__file__).parent.parent / "data" / "raw"
+OCR_CACHE = Path(__file__).parent.parent / "data" / "ocr_cache"
 
 client = chromadb.PersistentClient(path=CHROMA_DIR)
 collection = client.get_or_create_collection(
@@ -26,7 +27,16 @@ def ingest_pdf(pdf_path: Path):
     year = parts[-1]
 
     print(f"Ingesting {pdf_path.name}...")
-    pages = extract_text_by_page(pdf_path)
+    pages = extract_text_by_page(pdf_path, OCR_CACHE)
+
+    n_ocr = sum(p["method"] == "ocr" for p in pages)
+    n_lost = sum(p["method"] == "unreadable" for p in pages)
+    if n_ocr:
+        print(f"  {n_ocr} pages had an unreadable text layer and were OCRed")
+    if n_lost:
+        print(f"  WARNING: {n_lost} of {len(pages)} pages are unreadable and were NOT indexed. "
+              f"Install tesseract and poppler (brew install tesseract poppler), then re-run.")
+    pages = [p for p in pages if p["text"].strip()]
 
     if not pages:
         print(f"  WARNING: No text extracted — may be scanned/image PDF")
@@ -61,6 +71,9 @@ def ingest_pdf(pdf_path: Path):
             "source": pdf_path.name
         })
 
+    # Re-ingesting can yield fewer chunks than before; drop the old ones so no
+    # stale chunk outlives the text it came from.
+    collection.delete(where={"source": pdf_path.name})
     collection.upsert(documents=docs, ids=ids, metadatas=metas)
     if offset > 1:
         print(f"  → {len(chunks)} chunks | {total_pages} local pages "

@@ -14,8 +14,8 @@ What is NOT abstracted, stated so the claim stays honest:
 - Token accounting assumes an `input_tokens`/`output_tokens` shape. Every
   major provider reports both; the field names differ.
 
-Swapping the generation model to another provider means adding a class here
-and setting `LLM_PROVIDER` — not touching `app/llm.py`. That is the claim,
+Swapping the generation model between Anthropic and Bedrock means setting
+`LLM_PROVIDER` and `GENERATION_MODEL`; a third vendor means adding a class here — not touching `app/llm.py`. That is the claim,
 and it is bounded to the generation path.
 """
 
@@ -65,8 +65,43 @@ class AnthropicProvider:
         )
 
 
+class BedrockProvider:
+    """Claude, or any other chat model, on AWS Bedrock through the Converse API.
+
+    Credentials come from the usual AWS chain, so no key is held here. Set
+    GENERATION_MODEL to a Bedrock model or inference-profile id, for example
+    eu.anthropic.claude-sonnet-5-5, which keeps inference inside the EU.
+    """
+
+    name = "bedrock"
+
+    def __init__(self, client=None):
+        if client is None:
+            import boto3  # optional dependency, see requirements-bedrock.txt
+
+            client = boto3.client("bedrock-runtime", region_name=os.getenv("AWS_REGION", "eu-central-1"))
+        self._client = client
+
+    def complete(self, *, system: str, user: str, model: str, max_tokens: int) -> Completion:
+        response = self._client.converse(
+            modelId=model,
+            system=[{"text": system}],
+            messages=[{"role": "user", "content": [{"text": user}]}],
+            inferenceConfig={"maxTokens": max_tokens},
+        )
+        blocks = response["output"]["message"]["content"]
+        return Completion(
+            text="".join(b["text"] for b in blocks if "text" in b),
+            usage={
+                "input_tokens": response["usage"]["inputTokens"],
+                "output_tokens": response["usage"]["outputTokens"],
+            },
+        )
+
+
 PROVIDERS: dict[str, type] = {
     "anthropic": AnthropicProvider,
+    "bedrock": BedrockProvider,
 }
 
 

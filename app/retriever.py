@@ -4,6 +4,8 @@ import chromadb
 from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder
 
+from app.tokens import tokenize
+
 load_dotenv()
 
 CHROMA_DIR = os.getenv("CHROMA_PERSIST_DIR", "./chroma_db")
@@ -62,7 +64,7 @@ def _get_bm25_index(company_filter: str | None, year_filter: str | None) -> tupl
             {"id": _id, "text": doc, "meta": meta}
             for _id, doc, meta in zip(data["ids"], data["documents"], data["metadatas"])
         ]
-        tokenized = [c["text"].lower().split() for c in chunk_list]
+        tokenized = [tokenize(c["text"]) for c in chunk_list]
         _bm25_cache[key] = (BM25Okapi(tokenized), chunk_list)
     return _bm25_cache[key]
 
@@ -116,7 +118,7 @@ def retrieve(query: str, n_results: int = 8, company_filter: str = None, year_fi
     # so a chunk embeddings ranked outside fetch_n but that contains the
     # exact term/number asked about still gets a chance to surface.
     bm25, chunk_list = _get_bm25_index(company_filter, year_filter)
-    bm25_scores = bm25.get_scores(query.lower().split())
+    bm25_scores = bm25.get_scores(tokenize(query))
     top_bm25 = sorted(range(len(bm25_scores)), key=lambda i: bm25_scores[i], reverse=True)[:fetch_n]
     for i in top_bm25:
         if bm25_scores[i] <= 0:

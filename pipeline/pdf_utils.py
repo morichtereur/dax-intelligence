@@ -9,6 +9,8 @@ from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 
+from text_quality import is_readable, ocr_available, ocr_page
+
 # Custom metadata key written by extract_section() and read back by
 # get_original_page_offset(). Lets a trimmed section PDF (e.g. "just the
 # Lagebericht, pages 20-100 of the original 400-page report") still produce
@@ -58,13 +60,20 @@ def extract_section(pdf_path: Path, start_page: int, end_page: int, output_path:
           f"({end_page - start_page + 1} pages) -> {output_path.name}")
 
 
-def extract_text_by_page(pdf_path: Path) -> list[dict]:
+def extract_text_by_page(pdf_path: Path, ocr_cache: Path | None = None) -> list[dict]:
+    """One record per page with text. Pages whose text layer is gibberish are
+    OCRed ("method": "ocr"). Without tesseract installed they are left out
+    ("method": "unreadable", empty text) -- never indexed as noise."""
     reader = PdfReader(str(pdf_path))
+    can_ocr = ocr_available()
     pages = []
     for i, page in enumerate(reader.pages):
-        text = page.extract_text() or ""
-        if text.strip():
-            pages.append({"page": i + 1, "text": text})
+        text, method = page.extract_text() or "", "text"
+        if not text.strip():
+            continue
+        if not is_readable(text):
+            text, method = (ocr_page(pdf_path, i + 1, ocr_cache), "ocr") if can_ocr else ("", "unreadable")
+        pages.append({"page": i + 1, "text": text, "method": method})
     return pages
 
 

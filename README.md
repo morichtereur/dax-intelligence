@@ -30,7 +30,7 @@ The full search had never been scored before, and it turned out to be worse than
 | Wrong, and not flagged | 1 |
 | Right, but flagged | 1 |
 
-I read all 53 answers against the reports, and rejected one that the automatic scoring had accepted. The wrong answer that got through gives the purchase price of SpringWorks where the question asks for the enterprise value. Median 2.6 seconds, about $0.002 per question at list price. [Every answer](eval/results/answers_databricks-gpt-oss-120b.json)
+The answers were scored by code and then reviewed. The review rejected one that the scoring had accepted: it gives the purchase price of SpringWorks where the question asks for the enterprise value. Median 2.6 seconds, about $0.002 per question at list price. [Every answer](eval/results/answers_databricks-gpt-oss-120b.json)
 
 **Citation check.** 3,000 figures quoted from the 30 reports, then the same figures with one digit changed:
 

@@ -14,9 +14,9 @@ What is NOT abstracted, stated so the claim stays honest:
 - Token accounting assumes an `input_tokens`/`output_tokens` shape. Every
   major provider reports both; the field names differ.
 
-Swapping the generation model between Anthropic and Bedrock means setting
-`LLM_PROVIDER` and `GENERATION_MODEL`; a third vendor means adding a class here — not touching `app/llm.py`. That is the claim,
-and it is bounded to the generation path.
+Swapping the generation model between Anthropic, Bedrock and Databricks means setting
+`LLM_PROVIDER` and `GENERATION_MODEL`. Another vendor means adding a class here, not
+touching `app/llm.py`. The claim is bounded to the generation path.
 """
 
 from __future__ import annotations
@@ -99,9 +99,50 @@ class BedrockProvider:
         )
 
 
+class DatabricksProvider:
+    """A chat model served by Databricks, called with the workspace login.
+
+    databricks-sdk finds the credentials (browser login, CLI profile or
+    environment), so no key is held here. GENERATION_MODEL is the endpoint name,
+    for example databricks-gpt-oss-120b, which Free Edition can call.
+    """
+
+    name = "databricks"
+
+    def __init__(self, client=None):
+        if client is None:
+            from databricks.sdk import WorkspaceClient  # optional, see requirements-databricks.txt
+
+            client = WorkspaceClient()
+        self._client = client
+
+    def complete(self, *, system: str, user: str, model: str, max_tokens: int) -> Completion:
+        response = self._client.api_client.do(
+            "POST",
+            f"/serving-endpoints/{model}/invocations",
+            body={
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+                # Reasoning models think before they answer, out of the same budget.
+                "max_tokens": max(max_tokens, 4000),
+            },
+        )
+        content = response["choices"][0]["message"].get("content") or ""
+        if isinstance(content, list):  # reasoning models return typed parts
+            content = "".join(p.get("text", "") for p in content if p.get("type") == "text")
+        usage = response.get("usage") or {}
+        return Completion(
+            text=content,
+            usage={
+                "input_tokens": usage.get("prompt_tokens", 0),
+                "output_tokens": usage.get("completion_tokens", 0),
+            },
+        )
+
+
 PROVIDERS: dict[str, type] = {
     "anthropic": AnthropicProvider,
     "bedrock": BedrockProvider,
+    "databricks": DatabricksProvider,
 }
 
 

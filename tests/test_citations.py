@@ -1,0 +1,88 @@
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from app.figures import missing_figures  # noqa: E402
+from app.llm import check_citations, highlight_citations, problems, references, verify_citations  # noqa: E402
+
+CHUNKS = [
+    {"company": "Infineon", "year": "2024", "section": "x", "approx_page": 81, "end_page": 83,
+     "text": "Restructuring costs of €140 million were incurred. Impairment losses of €74 million."},
+    {"company": "Infineon", "year": "2025", "section": "x", "approx_page": 53, "end_page": 55,
+     "text": "Expenses of €139 million arose. In € millions: revenue 14,662 14,955. The margin was 17.5%."},
+    {"company": "MunichRe", "year": "2025", "section": "x", "approx_page": 10, "end_page": 10,
+     "text": "The result was €6.1bn, up 7.2 %."},
+]
+
+
+# ------------------------------------------------------------------ brackets
+@pytest.mark.parametrize("text, expected", [
+    ("(SAP, p.8)", [("SAP", None, 8)]),
+    ("(SAP 2024, p.8)", [("SAP", "2024", 8)]),
+    ("(Munich Re 2025, pp.45-47)", [("Munich Re", "2025", 45)]),
+    ("(Infineon 2024, p.81; Infineon 2025, p.54)", [("Infineon", "2024", 81), ("Infineon", "2025", 54)]),
+    ("(SAP 2025, p.41, p.43)", [("SAP", "2025", 41), ("SAP", "2025", 43)]),
+])
+def test_every_page_in_the_brackets_is_read(text, expected):
+    assert references(text) == expected
+
+
+def test_a_page_that_was_not_retrieved_is_flagged():
+    citation, = verify_citations("Costs rose (Infineon 2024, p.200).", CHUNKS)
+    assert not citation["page_ok"] and not citation["verified"]
+
+
+def test_one_wrong_page_fails_the_whole_pair_of_brackets():
+    citation, = check_citations("Costs rose (Infineon 2024, p.81; Infineon 2025, p.300).", CHUNKS)
+    assert not citation["verified"]
+
+
+# ------------------------------------------------------------------- figures
+def test_the_published_case_is_caught():
+    """140 + 139 + 74, added up by the model and shown as verified until now."""
+    answer = "The program totaled roughly €350 million (Infineon 2024, p.81; Infineon 2025, p.54)."
+    citation, = check_citations(answer, CHUNKS)
+    assert citation["pages_ok"]
+    assert citation["missing"] == ["350 million"]
+    assert "350 million not found on Infineon 2024 p.81" in problems(verify_citations(answer, CHUNKS))
+
+
+def test_a_correct_figure_passes():
+    citation, = verify_citations("Costs were €140 million (Infineon 2024, p.82).", CHUNKS)
+    assert citation["verified"]
+
+
+def test_each_citation_answers_only_for_the_text_before_it():
+    answer = "Costs were €140 million (Infineon 2024, p.81) and then €999 million (Infineon 2025, p.54)."
+    first, second = check_citations(answer, CHUNKS)
+    assert first["verified"]
+    assert second["missing"] == ["999 million"]
+
+
+@pytest.mark.parametrize("claim", [
+    "€14.7 billion",            # table in € millions, rounded
+    "€14,662 million",
+    "17.5 percent",
+    "In fiscal 2025, on August 1, 2025, see p.4",   # years, dates and pages are not amounts
+])
+def test_other_ways_to_print_the_same_figure_are_found(claim):
+    assert missing_figures(claim, CHUNKS[1]["text"]) == []
+
+
+@pytest.mark.parametrize("claim", ["€14.8 billion", "€139 billion", "18.5%", "€14,663 million"])
+def test_wrong_figures_are_not_found(claim):
+    assert missing_figures(claim, CHUNKS[1]["text"])
+
+
+def test_german_number_format():
+    assert missing_figures("€324.7 billion", "Umsatzerlöse 324.656 Mio. €") == []
+    assert missing_figures("5.9%", "eine operative Rendite von 5,9 %") == []
+
+
+def test_the_answer_shows_why_a_citation_was_flagged():
+    html = highlight_citations("It cost €9 million (Munich Re 2025, p.10).", CHUNKS)
+    assert "cite-flag" in html and "9 million" in html
+    assert "cite-ok" in highlight_citations("It made €6.1 billion (Munich Re 2025, p.10).", CHUNKS)

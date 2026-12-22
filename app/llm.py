@@ -4,6 +4,7 @@ import re
 from dotenv import load_dotenv
 
 from app.branding import COMPANIES
+from app.figures import missing_figures
 from app.provider import get_provider
 
 load_dotenv()
@@ -56,18 +57,29 @@ Ground rules, in order of priority:
 
 Format: short paragraphs, one idea each. Use bullet points only for direct side-by-side comparisons."""
 
-# Matches "(Company, p.45)" / "(Company p.~45)" / "(Company 2025, p.45)" /
-# "(Company, p.45-47)" — the year group is captured (not just tolerated) so
-# a citation can be checked against the specific fiscal year it names, which
-# matters once excerpts span more than one year for the same company and
-# "p.68" alone is ambiguous. A trailing "-NN" page-range suffix is matched
-# but not captured: excerpt labels now show multi-page ranges (page_label()
-# below) for chunks spanning more than one page, and the model sometimes
-# echoes that shape back in its own citation — the start page alone is
-# enough for verification against the chunk's real [start, end] range.
-CITATION_RE = re.compile(
-    r"\(([A-Z][\w&.\-]*(?:\s+[A-Z&][\w&.\-]*){0,3}),?\s*(?:(\d{4})\s*,?\s*)?p\.\s*~?(\d+)(?:[-–]\d+)?\)"
+# One pair of brackets with at least one page reference in it, and the parts
+# inside. "(SAP 2024, p.8)", "(Munich Re, pp.45-47)", "(SAP 2025, p.41, p.43)" and
+# "(Infineon 2024, p.81; Infineon 2025, p.54)" all count. The year is captured
+# because "p.68" alone is ambiguous once two fiscal years are in the excerpts.
+# Of a range only the first page is checked.
+CITATION_RE = re.compile(r"\((?=[A-Z])(?=[^()]*\bpp?\.\s*~?\d)[^()]{4,300}\)")
+_REFERENCE_RE = re.compile(
+    r"(?:([A-Z][\w&.\-]*(?:\s+[A-Z&][\w&.\-]*){0,3}?),?\s+(?:(\d{4})\s*,?\s*)?)?"
+    r"\bpp?\.\s*~?(\d+)(?:\s*[-–]\s*\d+)?"
 )
+
+
+def references(citation: str) -> list[tuple[str, str | None, int]]:
+    """(company, year, page) for every page named in one pair of brackets. A page
+    without a company of its own belongs to the one before it."""
+    out: list[tuple[str, str | None, int]] = []
+    company, year = None, None
+    for m in _REFERENCE_RE.finditer(citation):
+        if m.group(1):
+            company, year = m.group(1).strip().rstrip(","), m.group(2)
+        if company:
+            out.append((company, year, int(m.group(3))))
+    return out
 
 
 def page_label(c: dict) -> str:
@@ -174,28 +186,81 @@ def _resolve(raw_company: str, year: str | None, page: int, pages_by_company: di
     return resolved, verified
 
 
-def verify_citations(answer: str, chunks: list[dict]) -> list[dict]:
-    """Cross-check every (Company[, YYYY], p.N) citation the model wrote
-    against the chunks it was actually given. This is a ground-truth check,
-    not a second model opinion — a citation is only "verified" if that
-    company/year/page combination was literally in the retrieved context."""
+def _excerpt_text(refs: list[tuple[str | None, str | None, int]], chunks: list[dict]) -> str:
+    """Text of every excerpt that covers one of the resolved references."""
+    return "\n".join(
+        c["text"] for c in chunks
+        if any(
+            c["company"] == company
+            and (year is None or str(c.get("year") or "") == year)
+            and int(c["approx_page"]) - 1 <= page <= int(c.get("end_page") or c["approx_page"]) + 1
+            for company, year, page in refs
+        )
+    )
+
+
+def check_citations(answer: str, chunks: list[dict]) -> list[dict]:
+    """One record per pair of brackets, in order, with two verdicts:
+
+    - every cited page was among the excerpts the model was given
+    - every figure in the cited text stands in those excerpts (app/figures.py)
+
+    The cited text runs from the previous citation, or the start of the line, up
+    to this one. With several pages in one pair of brackets, a figure may stand
+    on any of them."""
     pages_by_company = _pages_by_company(chunks)
-    seen = set()
-    citations = []
-    for match in CITATION_RE.finditer(answer):
-        raw_company, year, page = match.group(1).strip(), match.group(2), int(match.group(3))
-        key = (raw_company.lower(), year, page)
-        if key in seen:
-            continue
-        seen.add(key)
-        resolved, verified = _resolve(raw_company, year, page, pages_by_company)
-        citations.append({
-            "company": resolved or raw_company,
-            "year": year,
-            "page": page,
-            "verified": verified,
-        })
-    return citations
+    out = []
+    offset = 0
+    for line in answer.split("\n"):
+        claim_start = 0
+        for m in CITATION_RE.finditer(line):
+            refs = []
+            for raw, year, page in references(m.group(0)):
+                company, page_ok = _resolve(raw, year, page, pages_by_company)
+                refs.append({"company": company or raw, "year": year, "page": page, "page_ok": page_ok})
+            if not refs:
+                continue
+            evidence = _excerpt_text(
+                [(r["company"], r["year"], r["page"]) for r in refs if r["page_ok"]], chunks
+            )
+            missing = missing_figures(line[claim_start:m.start()], evidence)
+            claim_start = m.end()
+            pages_ok = all(r["page_ok"] for r in refs)
+            out.append({
+                "start": offset + m.start(), "end": offset + m.end(), "text": m.group(0),
+                "refs": refs, "pages_ok": pages_ok, "missing": missing,
+                "verified": pages_ok and not missing,
+            })
+        offset += len(line) + 1
+    return out
+
+
+def verify_citations(answer: str, chunks: list[dict]) -> list[dict]:
+    """The checks above, collected per cited page. This is a comparison with the
+    excerpts, not a second model's opinion. A page is "verified" only if it was
+    retrieved and no figure cited to it is missing there."""
+    by_page: dict[tuple, dict] = {}
+    for citation in check_citations(answer, chunks):
+        for r in citation["refs"]:
+            entry = by_page.setdefault(
+                (r["company"], r["year"], r["page"]),
+                {"company": r["company"], "year": r["year"], "page": r["page"],
+                 "page_ok": r["page_ok"], "missing": []},
+            )
+            entry["missing"] += [f for f in citation["missing"] if f not in entry["missing"]]
+    return [{**c, "verified": c["page_ok"] and not c["missing"]} for c in by_page.values()]
+
+
+def problems(citations: list[dict]) -> str:
+    """The failed checks in words, for the line below a memo."""
+    parts = []
+    for c in citations:
+        where = f"{c['company']} {c['year'] + ' ' if c['year'] else ''}p.{c['page']}"
+        if not c["page_ok"]:
+            parts.append(f"{where} was not among the excerpts")
+        elif c["missing"]:
+            parts.append(f"{', '.join(c['missing'])} not found on {where}")
+    return "; ".join(parts)
 
 
 _BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
@@ -212,13 +277,17 @@ def highlight_citations(answer: str, chunks: list[dict]) -> str:
     "**bold**" straight through a <div> wrapper renders the literal hashes
     and asterisks instead of formatting them. Converting Markdown to HTML
     ourselves here sidesteps that rather than fighting the parser."""
-    pages_by_company = _pages_by_company(chunks)
+    verdicts = iter(check_citations(answer, chunks))
 
     def _sub(m: re.Match) -> str:
-        raw_company, year, page = m.group(1).strip(), m.group(2), int(m.group(3))
-        _, verified = _resolve(raw_company, year, page, pages_by_company)
-        cls = "cite-ok" if verified else "cite-flag"
-        return f'<span class="{cls}">{m.group(0)}</span>'
+        if not references(m.group(0)):
+            return m.group(0)
+        verdict = next(verdicts)
+        cls = "cite-ok" if verdict["verified"] else "cite-flag"
+        why = "page not among the excerpts" if not verdict["pages_ok"] else (
+            f"not in the cited excerpt: {', '.join(verdict['missing'])}" if verdict["missing"]
+            else "page and figures found in the excerpt")
+        return f'<span class="{cls}" title="{_html.escape(why)}">{m.group(0)}</span>'
 
     blocks = []
     for para in answer.split("\n\n"):

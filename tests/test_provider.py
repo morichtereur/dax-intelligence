@@ -31,7 +31,7 @@ def test_bedrock_maps_the_converse_api_to_the_shared_contract():
 
 
 def test_unknown_provider_fails_loudly():
-    assert set(PROVIDERS) == {"anthropic", "bedrock"}
+    assert set(PROVIDERS) == {"anthropic", "bedrock", "databricks"}
     with pytest.raises(ValueError, match="Unknown LLM_PROVIDER"):
         get_provider("bedrok")
 
@@ -39,3 +39,24 @@ def test_unknown_provider_fails_loudly():
 def test_tokenizer_drops_punctuation_but_keeps_figures_whole():
     assert tokenize("a dividend, of €1.90.") == ["a", "dividend", "of", "1.90"]
     assert tokenize("EBIT: 6,103 million") == ["ebit", "6,103", "million"]
+
+
+class FakeDatabricks:
+    def __init__(self):
+        self.api_client = self
+
+    def do(self, method, path, body):
+        self.path, self.body = path, body
+        return {
+            "choices": [{"message": {"content": [
+                {"type": "reasoning", "summary": []}, {"type": "text", "text": "Answer (SAP, p.5)"}]}}],
+            "usage": {"prompt_tokens": 900, "completion_tokens": 30},
+        }
+
+
+def test_databricks_returns_the_text_without_the_reasoning():
+    client = FakeDatabricks()
+    result = PROVIDERS["databricks"](client).complete(system="s", user="u", model="m", max_tokens=1500)
+    assert result.text == "Answer (SAP, p.5)"
+    assert result.usage == {"input_tokens": 900, "output_tokens": 30}
+    assert client.path == "/serving-endpoints/m/invocations"

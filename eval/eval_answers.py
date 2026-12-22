@@ -1,0 +1,113 @@
+"""End to end on the gold questions: is the answer right, and does it survive the
+citation check?
+
+Every question names one company and one year, so both filters are set, as a user
+would set them. Code scores everything, there is no judging model:
+
+  answered   the memo cites at least one page
+  correct    it contains the answer printed in the report (eval/gold_pages.json)
+  passed     every citation in it has a retrieved page and no missing figure
+
+The interesting cells are where the last two disagree. "Wrong but passed" is what
+the check cannot see. "Correct but flagged" is a false alarm, or a figure the
+model worked out itself.
+
+    python eval/eval_answers.py [id ...]
+
+Calls the configured model once per question (LLM_PROVIDER, GENERATION_MODEL) and
+needs the index. Writes eval/results/answers_<model>.json after every question, so
+an interrupted run continues where it stopped.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from app.figures import figures, missing_figures  # noqa: E402
+
+GOLD = ROOT / "eval" / "gold_pages.json"
+_FILLER = {"the", "and", "around", "roughly", "by"}
+
+
+def is_correct(gold: str, answer: str) -> bool:
+    if figures(gold):
+        # "€6.1 billion" is a right answer to a gold figure of €6,103 million.
+        return not missing_figures(gold, answer) or any(
+            f.kind == "scaled" and not missing_figures(f.text, gold) for f in figures(answer)
+        )
+    words = [w for w in re.findall(r"[\w-]+", gold.lower()) if w not in _FILLER]
+    text = answer.lower()
+    return all(w in text for w in words)
+
+
+def summary(rows: list[dict]) -> dict:
+    answered = [r for r in rows if r["citations"]]
+    return {
+        "questions": len(rows),
+        "answered": len(answered),
+        "answered_correct": sum(r["correct"] for r in answered),
+        "declined": len(rows) - len(answered),
+        "declined_answer_was_retrieved": sum(r["answer_retrieved"] for r in rows if not r["citations"]),
+        "wrong_but_passed": [r["id"] for r in answered if not r["correct"] and r["passed"]],
+        "wrong_and_flagged": [r["id"] for r in answered if not r["correct"] and not r["passed"]],
+        "correct_but_flagged": [r["id"] for r in answered if r["correct"] and not r["passed"]],
+        "citations": sum(len(r["citations"]) for r in rows),
+        "page_not_retrieved": sum(not c["pages_ok"] for r in rows for c in r["citations"]),
+        "figure_missing": sum(bool(c["missing"]) for r in rows for c in r["citations"]),
+    }
+
+
+def main() -> None:
+    from app.llm import MODEL, ask, check_citations
+    from app.retriever import retrieve
+
+    sys.path[:0] = [str(ROOT / "eval"), str(ROOT / "pipeline")]
+    from eval_pages import has_answer
+
+    questions = json.loads(GOLD.read_text(encoding="utf-8"))["questions"]
+    if sys.argv[1:]:
+        questions = [q for q in questions if q["id"] in sys.argv[1:]]
+    out = ROOT / "eval" / "results" / f"answers_{re.sub(r'[^a-z0-9]+', '-', MODEL.lower())}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    rows = json.loads(out.read_text(encoding="utf-8"))["answers"] if out.exists() else []
+    done = {r["id"] for r in rows}
+
+    for q in questions:
+        if q["id"] in done:
+            continue
+        chunks = retrieve(q["question"], n_results=8, company_filter=q["company"], year_filter=q["year"])
+        started = time.perf_counter()
+        result = ask(q["question"], chunks)
+        checked = check_citations(result["text"], chunks)
+        rows.append({
+            "id": q["id"], "question": q["question"], "expected": q["answer"],
+            "answer": result["text"], "seconds": round(time.perf_counter() - started, 1),
+            "correct": is_correct(q["answer"], result["text"]),
+            "passed": all(c["verified"] for c in checked),
+            "answer_retrieved": any(has_answer(q, c["text"]) for c in chunks),
+            "citations": [{k: c[k] for k in ("text", "pages_ok", "missing")} for c in checked],
+            "usage": result["usage"],
+        })
+        r = rows[-1]
+        state = "declined" if not checked else "ok" if r["correct"] and r["passed"] else "LOOK"
+        print(f"{state:9}{q['id']:24}{r['seconds']:5.1f}s  expected {q['answer']}"
+              + "".join(f"\n{'':9}not in the excerpt: {', '.join(c['missing'])} {c['text']}" for c in checked if c["missing"]),
+              flush=True)
+        out.write_text(json.dumps({
+            "model": MODEL, "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "summary": summary(rows), "answers": rows,
+        }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    print(json.dumps(summary(rows), indent=1))
+
+
+if __name__ == "__main__":
+    main()

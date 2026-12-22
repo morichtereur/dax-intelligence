@@ -103,7 +103,7 @@ def judge_faithfulness(answer_text: str, chunks: list[dict]) -> dict:
         return {"claims": [], "score": None, "usage": None}
 
     evidence = "\n".join(
-        f"- [{c['company']} {c['year']}, p.{c['approx_page']}] {c['text'][:500]}" for c in chunks
+        f"- [{c['company']} {c['year']}, p.{c['approx_page']}] {c['text']}" for c in chunks
     ) or "(no excerpts were retrieved for this query)"
 
     import anthropic

@@ -93,42 +93,56 @@
     "company": "SAP",
     "year": "2024",
     "page": 8,
+    "page_ok": true,
+    "missing": [],
     "verified": true
    },
    {
     "company": "SAP",
     "year": "2025",
     "page": 41,
+    "page_ok": true,
+    "missing": [],
     "verified": true
    },
    {
     "company": "SAP",
     "year": "2025",
     "page": 42,
+    "page_ok": true,
+    "missing": [],
     "verified": true
    },
    {
     "company": "SAP",
     "year": "2025",
     "page": 43,
+    "page_ok": true,
+    "missing": [],
     "verified": true
    },
    {
     "company": "SAP",
     "year": "2024",
     "page": 52,
+    "page_ok": true,
+    "missing": [],
     "verified": true
    },
    {
     "company": "SAP",
     "year": "2025",
     "page": 194,
+    "page_ok": true,
+    "missing": [],
     "verified": true
    },
    {
     "company": "Siemens",
     "year": "2024",
     "page": 20,
+    "page_ok": true,
+    "missing": [],
     "verified": true
    }
   ],
@@ -138,7 +152,217 @@
   },
   "cost": 0.043002,
   "low_confidence": false,
-  "outcome": "answered"
+  "outcome": "answered",
+  "checked": [
+   {
+    "start": 377,
+    "end": 392,
+    "text": "(SAP 2024, p.8)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2024",
+      "page": 8,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 572,
+    "end": 587,
+    "text": "(SAP 2024, p.8)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2024",
+      "page": 8,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 694,
+    "end": 709,
+    "text": "(SAP 2024, p.8)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2024",
+      "page": 8,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 912,
+    "end": 928,
+    "text": "(SAP 2025, p.41)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2025",
+      "page": 41,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 1072,
+    "end": 1088,
+    "text": "(SAP 2025, p.41)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2025",
+      "page": 41,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 1286,
+    "end": 1302,
+    "text": "(SAP 2025, p.42)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2025",
+      "page": 42,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 1551,
+    "end": 1567,
+    "text": "(SAP 2025, p.42)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2025",
+      "page": 42,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 1779,
+    "end": 1795,
+    "text": "(SAP 2025, p.43)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2025",
+      "page": 43,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 2081,
+    "end": 2097,
+    "text": "(SAP 2024, p.52)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2024",
+      "page": 52,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 2139,
+    "end": 2155,
+    "text": "(SAP 2025, p.43)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2025",
+      "page": 43,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 2347,
+    "end": 2364,
+    "text": "(SAP 2025, p.194)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2025",
+      "page": 194,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 2704,
+    "end": 2724,
+    "text": "(Siemens 2024, p.20)",
+    "refs": [
+     {
+      "company": "Siemens",
+      "year": "2024",
+      "page": 20,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 3007,
+    "end": 3027,
+    "text": "(Siemens 2024, p.20)",
+    "refs": [
+     {
+      "company": "Siemens",
+      "year": "2024",
+      "page": 20,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   }
+  ]
  },
  {
   "run_date": "2026-08-23",
@@ -234,12 +458,16 @@
     "company": "Mercedes",
     "year": "2025",
     "page": 70,
+    "page_ok": true,
+    "missing": [],
     "verified": true
    },
    {
     "company": "BMW",
     "year": "2024",
     "page": 71,
+    "page_ok": true,
+    "missing": [],
     "verified": true
    }
   ],
@@ -249,7 +477,73 @@
   },
   "cost": 0.041397,
   "low_confidence": false,
-  "outcome": "answered"
+  "outcome": "answered",
+  "checked": [
+   {
+    "start": 323,
+    "end": 344,
+    "text": "(Mercedes 2025, p.70)",
+    "refs": [
+     {
+      "company": "Mercedes",
+      "year": "2025",
+      "page": 70,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 671,
+    "end": 692,
+    "text": "(Mercedes 2025, p.70)",
+    "refs": [
+     {
+      "company": "Mercedes",
+      "year": "2025",
+      "page": 70,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 1077,
+    "end": 1093,
+    "text": "(BMW 2024, p.71)",
+    "refs": [
+     {
+      "company": "BMW",
+      "year": "2024",
+      "page": 71,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 1175,
+    "end": 1191,
+    "text": "(BMW 2024, p.71)",
+    "refs": [
+     {
+      "company": "BMW",
+      "year": "2024",
+      "page": 71,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   }
+  ]
  },
  {
   "run_date": "2026-08-23",
@@ -347,7 +641,8 @@
   },
   "cost": 0.029766,
   "low_confidence": false,
-  "outcome": "declined"
+  "outcome": "declined",
+  "checked": []
  },
  {
   "run_date": "2026-08-23",
@@ -443,36 +738,52 @@
     "company": "Infineon",
     "year": "2024",
     "page": 81,
-    "verified": true
+    "page_ok": true,
+    "missing": [
+     "350 million"
+    ],
+    "verified": false
    },
    {
     "company": "Infineon",
     "year": "2025",
     "page": 54,
-    "verified": true
+    "page_ok": true,
+    "missing": [
+     "350 million"
+    ],
+    "verified": false
    },
    {
     "company": "Infineon",
     "year": "2025",
     "page": 53,
+    "page_ok": true,
+    "missing": [],
     "verified": true
    },
    {
     "company": "SAP",
     "year": "2025",
     "page": 243,
+    "page_ok": true,
+    "missing": [],
     "verified": true
    },
    {
     "company": "SAP",
     "year": "2025",
     "page": 242,
+    "page_ok": true,
+    "missing": [],
     "verified": true
    },
    {
     "company": "BASF",
     "year": "2025",
     "page": 439,
+    "page_ok": true,
+    "missing": [],
     "verified": true
    }
   ],
@@ -482,7 +793,225 @@
   },
   "cost": 0.040203,
   "low_confidence": false,
-  "outcome": "answered"
+  "outcome": "answered",
+  "checked": [
+   {
+    "start": 430,
+    "end": 451,
+    "text": "(Infineon 2024, p.81)",
+    "refs": [
+     {
+      "company": "Infineon",
+      "year": "2024",
+      "page": 81,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 553,
+    "end": 574,
+    "text": "(Infineon 2025, p.54)",
+    "refs": [
+     {
+      "company": "Infineon",
+      "year": "2025",
+      "page": 54,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 659,
+    "end": 680,
+    "text": "(Infineon 2024, p.81)",
+    "refs": [
+     {
+      "company": "Infineon",
+      "year": "2024",
+      "page": 81,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 905,
+    "end": 926,
+    "text": "(Infineon 2025, p.53)",
+    "refs": [
+     {
+      "company": "Infineon",
+      "year": "2025",
+      "page": 53,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 1033,
+    "end": 1054,
+    "text": "(Infineon 2025, p.53)",
+    "refs": [
+     {
+      "company": "Infineon",
+      "year": "2025",
+      "page": 53,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 1175,
+    "end": 1192,
+    "text": "(SAP 2025, p.243)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2025",
+      "page": 243,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 1383,
+    "end": 1400,
+    "text": "(SAP 2025, p.242)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2025",
+      "page": 242,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 1561,
+    "end": 1578,
+    "text": "(SAP 2025, p.242)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2025",
+      "page": 242,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 1656,
+    "end": 1673,
+    "text": "(SAP 2025, p.243)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2025",
+      "page": 243,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 1814,
+    "end": 1832,
+    "text": "(BASF 2025, p.439)",
+    "refs": [
+     {
+      "company": "BASF",
+      "year": "2025",
+      "page": 439,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 2103,
+    "end": 2145,
+    "text": "(Infineon 2024, p.81; Infineon 2025, p.54)",
+    "refs": [
+     {
+      "company": "Infineon",
+      "year": "2024",
+      "page": 81,
+      "page_ok": true
+     },
+     {
+      "company": "Infineon",
+      "year": "2025",
+      "page": 54,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [
+     "350 million"
+    ],
+    "verified": false
+   },
+   {
+    "start": 2278,
+    "end": 2295,
+    "text": "(SAP 2025, p.242)",
+    "refs": [
+     {
+      "company": "SAP",
+      "year": "2025",
+      "page": 242,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "start": 2378,
+    "end": 2396,
+    "text": "(BASF 2025, p.439)",
+    "refs": [
+     {
+      "company": "BASF",
+      "year": "2025",
+      "page": 439,
+      "page_ok": true
+     }
+    ],
+    "pages_ok": true,
+    "missing": [],
+    "verified": true
+   }
+  ]
  },
  {
   "run_date": "2026-08-23",
@@ -580,7 +1109,8 @@
   },
   "cost": 0.029538000000000002,
   "low_confidence": true,
-  "outcome": "declined"
+  "outcome": "declined",
+  "checked": []
  },
  {
   "run_date": "2026-08-23",

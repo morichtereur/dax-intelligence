@@ -16,7 +16,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.enums import TA_LEFT, TA_RIGHT
 
 from app.branding import company_meta
-from app.llm import CITATION_RE, _pages_by_company, _resolve, page_label
+from app.llm import CITATION_RE, check_citations, page_label, problems, references
 
 INK = colors.HexColor("#171B16")
 NAVY = colors.HexColor("#15222B")
@@ -51,15 +51,15 @@ def _render_paragraph(text: str, chunks: list[dict]) -> str:
     """Escapes raw text, then re-expresses the small slice of Markdown the LLM
     actually produces (**bold**, plus verified/flagged citations) as
     reportlab's inline markup — Paragraph has no Markdown support of its own."""
-    pages_by_company = _pages_by_company(chunks)
+    verdicts = iter(check_citations(text, chunks))
     escaped = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     escaped = escaped.replace("\n", "<br/>")
     escaped = _BOLD_RE.sub(r"<b>\1</b>", escaped)
 
     def _sub(m):
-        raw_company, year, page = m.group(1).strip(), m.group(2), int(m.group(3))
-        _, verified = _resolve(raw_company, year, page, pages_by_company)
-        color = "#1E6B45" if verified else "#A0392D"
+        if not references(m.group(0)):
+            return m.group(0)
+        color = "#1E6B45" if next(verdicts)["verified"] else "#A0392D"
         return f'<font face="PlexMono" color="{color}">{m.group(0)}</font>'
 
     return CITATION_RE.sub(_sub, escaped)
@@ -161,16 +161,15 @@ def build_memo_pdf(
     if citations:
         verified_n = len(citations) - len(unverified)
         if unverified:
-            bad = ", ".join(f"{c['company']} p.{c['page']}" for c in unverified)
             story.append(Paragraph(
                 f'<font color="#A0392D"><b>{len(unverified)} UNVERIFIED</b></font> — {verified_n}/{len(citations)} '
-                f'citations matched retrieved excerpts exactly. Flagged: {bad}.',
+                f'citations passed. {problems(unverified)}.',
                 styles["verify"]
             ))
         else:
             story.append(Paragraph(
-                f'<font color="#1E6B45"><b>VERIFIED</b></font> — {verified_n}/{len(citations)} citations matched '
-                f'retrieved excerpts exactly.',
+                f'<font color="#1E6B45"><b>VERIFIED</b></font> — {verified_n}/{len(citations)} citations passed: '
+                f'page retrieved, figures found.',
                 styles["verify"]
             ))
     else:
@@ -186,7 +185,7 @@ def build_memo_pdf(
         HRFlowable(width="100%", thickness=0.75, color=RULE, spaceAfter=6),
     ]
 
-    cited_pages = {(c["company"], c["year"], c["page"]) for c in citations if c["verified"]}
+    cited_pages = {(c["company"], c["year"], c["page"]) for c in citations if c["page_ok"]}
     years_present = {str(c["year"]) for c in chunks if c["year"]}
     table_data = [[
         Paragraph("COMPANY", styles["th"]), Paragraph("SECTION", styles["th"]),

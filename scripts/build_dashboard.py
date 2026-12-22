@@ -23,6 +23,7 @@ against the two gates, and the audit trail can be filtered to the lane each
 excerpt arrived on.
 
 Run:  make dashboard              (COSTS REAL API CALLS — one per query)
+      make dashboard-recheck      (free — new citation check on the recorded answers, needs data/raw/)
       make dashboard-rerender     (free — re-renders the recorded runs)
 """
 
@@ -39,7 +40,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.llm import MODEL, ask, estimate_cost, verify_citations  # noqa: E402
+from app.llm import (  # noqa: E402
+    CITATION_RE, MODEL, ask, check_citations, estimate_cost, references, verify_citations,
+)
 from app.retriever import (  # noqa: E402
     LOW_CONFIDENCE,
     MIN_RELEVANCE,
@@ -100,7 +103,6 @@ DISPLAY_NAMES = {
     "VW": "Volkswagen",
 }
 
-CITATION_RE = re.compile(r"\(([A-Za-z][\w .&-]*?)(?:,?\s*(20\d{2}))?,\s*p\.\s*(\d+)\)")
 BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
 
 
@@ -141,6 +143,7 @@ def run_one(spec: dict) -> dict:
 
     result = ask(query, chunks, compare_mode=spec["compare"])
     citations = verify_citations(result["text"], chunks)
+    record["checked"] = check_citations(result["text"], chunks)
 
     record["answer"] = result["text"]
     record["citations"] = citations
@@ -190,7 +193,7 @@ def link_citations(record: dict) -> None:
         cit["chunk"] = target
 
 
-def render_answer(text: str, citations: list[dict]) -> str:
+def render_answer(text: str, citations: list[dict], checked: list[dict]) -> str:
     """The model writes markdown. Render the subset it actually uses —
     headings, bullets, bold — and turn every citation into a control carrying
     its verdict, which is the treatment app.py gives it, so this page shows
@@ -199,9 +202,15 @@ def render_answer(text: str, citations: list[dict]) -> str:
     for i, c in enumerate(citations):
         index[(_norm(c["company"]), c.get("year"), c["page"])] = i
         index.setdefault((_norm(c["company"]), None, c["page"]), i)
+    # Verdict per pair of brackets, in the order they appear in the answer.
+    verdicts = iter(checked)
 
     def cite(m: re.Match) -> str:
-        company, year, page = _norm(m.group(1)), m.group(2), int(m.group(3))
+        refs = references(m.group(0))
+        if not refs:
+            return html.escape(m.group(0))
+        verdict = next(verdicts)
+        company, year, page = _norm(refs[0][0]), refs[0][1], refs[0][2]
         i = index.get((company, year, page), index.get((company, None, page)))
         if i is None:  # a company name the resolver normalised differently
             i = next(
@@ -214,9 +223,12 @@ def render_answer(text: str, citations: list[dict]) -> str:
             )
         if i is None:
             return f'<span class="cite">{html.escape(m.group(0))}</span>'
-        c = citations[i]
-        cls = "cite ok" if c["verified"] else "cite bad"
-        label = "verified against a retrieved excerpt" if c["verified"] else "no matching excerpt"
+        cls = "cite ok" if verdict["verified"] else "cite bad"
+        label = (
+            "page not among the excerpts" if not verdict["pages_ok"]
+            else f"{', '.join(verdict['missing'])} not in the cited excerpt" if verdict["missing"]
+            else "page retrieved, figures found in the excerpt"
+        )
         return (
             f'<button type="button" class="{cls}" data-cite="{i}" '
             f'title="{label} — click to see the excerpt">{html.escape(m.group(0))}</button>'
@@ -303,6 +315,31 @@ def font_face(name: str, file: str, weight: int) -> str:
 RUNS = ROOT / "assets" / "dashboard_runs.json"
 
 
+def recheck() -> None:
+    """Run today's citation check over the recorded answers, without a model call.
+
+    A record keeps only the start of each excerpt, so the full text is cut again
+    from the reports in data/raw/ and matched by its opening words."""
+    sys.path[:0] = [str(ROOT / "eval"), str(ROOT / "pipeline")]
+    from chunking import chunk_pages
+    from eval_pages import pages_of
+
+    records = json.loads(RUNS.read_text(encoding="utf-8"))
+    for r in records:
+        chunks = []
+        for c in r["chunks"]:
+            opening = c["text"][:80]
+            pages = [p for p in pages_of(c["company"], c["year"]) if p["text"].strip()]
+            full = next((x["text"] for x in chunk_pages(pages) if x["text"].startswith(opening)), None)
+            if full is None:
+                print(f"  only the recorded start of {c['company']} {c['year']} p.{c['page']}")
+            chunks.append({**c, "approx_page": c["page"], "text": full or c["text"]})
+        if r["outcome"] != "gated":
+            r["citations"] = verify_citations(r["answer"], chunks)
+            r["checked"] = check_citations(r["answer"], chunks)
+    RUNS.write_text(json.dumps(records, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def build(from_cache: bool = False) -> None:
     """Re-rendering the page should not cost money. The runs are recorded once
     into assets/dashboard_runs.json and committed, so anyone can rebuild this
@@ -325,7 +362,7 @@ def build(from_cache: bool = False) -> None:
     for r in records:
         link_citations(r)
         r["answer_html"] = (
-            render_answer(r["answer"], r["citations"]) if r["outcome"] != "gated" else ""
+            render_answer(r["answer"], r["citations"], r["checked"]) if r["outcome"] != "gated" else ""
         )
         for c in r["chunks"]:
             c["name"] = DISPLAY_NAMES.get(c["company"], c["company"])
@@ -948,7 +985,7 @@ function show(i) {
         ? '<span class="stamp s-warn">Declined — no citation written</span>'
         : '<span class="stamp ' + (verified === r.citations.length ? 's-ok' : 's-warn') + '">'
           + (verified === r.citations.length ? 'Verified' : 'Partial') + ' — ' + verified + '/'
-          + r.citations.length + ' citations matched retrieved excerpts</span>')
+          + r.citations.length + ' citations passed</span>')
     + '<span class="meta">best score ' + r.best_score.toFixed(3) + ' · '
     + r.usage.input_tokens.toLocaleString() + ' in · ' + r.usage.output_tokens.toLocaleString()
     + ' out · USD ' + r.cost.toFixed(4) + '</span></div>';
@@ -964,6 +1001,13 @@ function show(i) {
       + r.chunks.length + ' excerpts and wrote none of them into a citation, because none of them '
       + 'answers the question. The prompt forbids an unsourced claim, so a refusal is the '
       + 'guardrail working rather than failing.</div>';
+  }
+
+  const missing = [...new Set(r.checked.flatMap(c => c.missing))];
+  if (missing.length) {
+    head += '<div class="banner"><strong>Not on the cited page: ' + esc(missing.join(', ')) + '.</strong> '
+      + 'The page was retrieved, but it does not print this figure. The model worked it out itself, '
+      + 'so nobody can look it up. Until December 2026 this answer was shown as fully verified.</div>';
   }
 
   panel.innerHTML = head + '<div class="answer">' + r.answer_html + '</div>' + trail(r);
@@ -1035,4 +1079,7 @@ show(fromHash >= 1 && fromHash <= DATA.length ? fromHash - 1 : 0);
 
 
 if __name__ == "__main__":
+    if "--recheck" in sys.argv:
+        recheck()
+        sys.argv.append("--from-cache")
     build(from_cache="--from-cache" in sys.argv)

@@ -5,7 +5,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import streamlit as st
 from app.retriever import retrieve, get_companies, get_years, collection, MIN_RELEVANCE, LOW_CONFIDENCE
-from app.llm import ask, verify_citations, highlight_citations, page_label, estimate_cost
+from app.llm import ask, problems, verify_citations, highlight_citations, page_label, estimate_cost
 from app.branding import COMPANIES, company_meta, logo_data_uri, author_photo_uri, report_pdf_url
 from app.export import build_memo_pdf
 
@@ -548,19 +548,18 @@ if query:
         if citations:
             verified_n = len(citations) - len(unverified)
             if unverified:
-                bad = ", ".join(f"{c['company']} {c['year']+' ' if c['year'] else ''}p.{c['page']}" for c in unverified)
                 st.markdown(f"""
                 <div class="verify-line">
                     <span class="stamp stamp-red">{len(unverified)} UNVERIFIED</span>
-                    &nbsp;{verified_n}/{len(citations)} citations matched retrieved excerpts exactly.
-                    Flagged: {bad} — not found among retrieved pages, treat as unconfirmed.
+                    &nbsp;{verified_n}/{len(citations)} citations passed.
+                    {problems(unverified)}. Treat these as unconfirmed.
                 </div>
                 """, unsafe_allow_html=True)
             else:
                 st.markdown(f"""
                 <div class="verify-line">
                     <span class="stamp stamp-green">VERIFIED</span>
-                    &nbsp;{verified_n}/{len(citations)} citations matched retrieved excerpts exactly.
+                    &nbsp;{verified_n}/{len(citations)} citations passed: page retrieved, figures found.
                 </div>
                 """, unsafe_allow_html=True)
         else:
@@ -597,7 +596,7 @@ if query:
         # -------------------------------------------------------------
         st.markdown(f'<div class="audit-title">Audit trail — {len(chunks)} excerpts retrieved</div>', unsafe_allow_html=True)
 
-        cited_pages = {(c["company"], c["year"], c["page"]) for c in citations if c["verified"]}
+        cited_pages = {(c["company"], c["year"], c["page"]) for c in citations if c["page_ok"]}
         years_present = {str(c["year"]) for c in chunks if c["year"]}
 
         rows = []

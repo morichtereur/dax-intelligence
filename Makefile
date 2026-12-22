@@ -1,4 +1,4 @@
-.PHONY: install ingest run test eval-pages eval-pages-full eval-retrieval eval-grounding dashboard dashboard-rerender
+.PHONY: install ingest run test eval-pages eval-pages-full eval-figures eval-answers eval-retrieval eval-grounding dashboard dashboard-recheck dashboard-rerender
 
 VENV := .venv
 PY := $(VENV)/bin/python
@@ -24,6 +24,12 @@ eval-pages:  ## Page-level hit@k / MRR, keyword lane only (free, no index needed
 eval-pages-full:  ## Page-level hit@k / MRR through the app's own retriever (free, needs the index)
 	$(PY) eval/eval_pages.py --full
 
+eval-figures:  ## Share of wrong figures the citation check catches (free, needs data/raw/)
+	$(PY) eval/eval_figures.py
+
+eval-answers:  ## Answers to the gold questions, checked by code — calls the configured model
+	$(PY) eval/eval_answers.py
+
 eval-retrieval:  ## precision@k / recall@k against eval/gold_queries.json (free, local)
 	$(PY) eval/eval_retrieval.py
 
@@ -32,6 +38,9 @@ eval-grounding:  ## Citation grounding + faithfulness judge — COSTS REAL API C
 
 dashboard:  ## Record runs against the real index into dashboard.html — COSTS REAL API CALLS
 	$(PY) scripts/build_dashboard.py
+
+dashboard-recheck:  ## Run the current citation check over the recorded answers — free, needs data/raw/
+	$(PY) scripts/build_dashboard.py --recheck
 
 dashboard-rerender:  ## Rebuild dashboard.html from the recorded runs — free, no index or key needed
 	$(PY) scripts/build_dashboard.py --from-cache

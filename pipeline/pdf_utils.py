@@ -72,7 +72,9 @@ def extract_text_by_page(pdf_path: Path, ocr_cache: Path | None = None) -> list[
         if not text.strip():
             continue
         if not is_readable(text):
-            text, method = (ocr_page(pdf_path, i + 1, ocr_cache), "ocr") if can_ocr else ("", "unreadable")
+            # A page read by OCR before is reused, also where tesseract is missing.
+            cached = ocr_cache is not None and (ocr_cache / pdf_path.stem / f"{i + 1:04d}.txt").exists()
+            text, method = (ocr_page(pdf_path, i + 1, ocr_cache), "ocr") if can_ocr or cached else ("", "unreadable")
         pages.append({"page": i + 1, "text": text, "method": method})
     return pages
 

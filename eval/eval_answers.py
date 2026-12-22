@@ -43,6 +43,8 @@ def is_correct(gold: str, answer: str) -> bool:
         return not missing_figures(gold, answer) or any(
             f.kind == "scaled" and not missing_figures(f.text, gold) for f in figures(answer)
         )
+    # "two\u2011thirds" with a non-breaking hyphen is still two-thirds.
+    answer = answer.replace("\u2011", "-")
     words = [w for w in re.findall(r"[\w-]+", gold.lower()) if w not in _FILLER]
     text = answer.lower()
     return all(w in text for w in words)

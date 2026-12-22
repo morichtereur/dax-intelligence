@@ -24,7 +24,8 @@ _SCALES = {
     "thousand": 3, "tsd": 3, "million": 6, "millions": 6, "mn": 6, "mio": 6, "m": 6,
     "billion": 9, "billions": 9, "bn": 9, "mrd": 9, "b": 9, "trillion": 12, "tn": 12,
 }
-_NUMBER = r"\d{1,3}(?:[,.\u202f\u00a0 ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?"
+# Munich Re's PDFs print the thousands separator as an unknown character, U+FFFD.
+_NUMBER = r"\d{1,3}(?:[,.\u202f\u00a0\ufffd ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?"
 _FIGURE = re.compile(
     rf"(?<![\w.,])(?P<n>{_NUMBER})(?!\d)"
     r"(?:\s?(?P<pct>%|percent\b|per cent\b|Prozent\b|percentage points?\b|pp\b)"
@@ -52,7 +53,7 @@ class Figure(NamedTuple):
 
 def _values(n: str) -> list[tuple[Decimal, int]]:
     """Readings of a printed number, with the decimal places each one shows."""
-    n = re.sub(r"[\u202f\u00a0 ]", "", n)
+    n = re.sub(r"[\u202f\u00a0\ufffd ]", "", n)
     marks = re.findall(r"[.,]", n)
     if not marks:
         return [(Decimal(n), 0)]

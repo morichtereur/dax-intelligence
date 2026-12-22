@@ -7,7 +7,7 @@ import chromadb
 
 sys.path.insert(0, str(Path(__file__).parent))
 from pdf_utils import extract_text_by_page, get_original_page_offset
-from chunking import detect_section, chunk_pages
+from chunking import detect_section, chunk_pages, passages
 
 load_dotenv()
 
@@ -20,6 +20,37 @@ collection = client.get_or_create_collection(
     name="dax_reports",
     metadata={"hnsw:space": "cosine"}
 )
+
+# What the semantic search reads. The chunk itself is what the model is given.
+passage_index = client.get_or_create_collection(
+    name="dax_passages",
+    metadata={"hnsw:space": "cosine"}
+)
+
+
+def index_passages(source: str, chunk_ids: list[str], docs: list[str], metas: list[dict]) -> int:
+    ids, texts, owners = [], [], []
+    for chunk_id, doc, meta in zip(chunk_ids, docs, metas):
+        for i, text in enumerate(passages(doc)):
+            ids.append(f"{chunk_id}_{i}")
+            texts.append(text)
+            owners.append({"chunk_id": chunk_id, "company": meta["company"],
+                           "year": meta["year"], "source": source})
+    passage_index.delete(where={"source": source})
+    for i in range(0, len(ids), 2000):
+        passage_index.upsert(ids=ids[i:i + 2000], documents=texts[i:i + 2000], metadatas=owners[i:i + 2000])
+    return len(ids)
+
+
+def index_missing_passages() -> None:
+    """Add passages for reports indexed before they existed, without reading PDFs."""
+    done = {m["source"] for m in passage_index.get(include=["metadatas"])["metadatas"]}
+    everything = collection.get(include=["metadatas"])["metadatas"]
+    for source in sorted({m["source"] for m in everything} - done):
+        data = collection.get(where={"source": source}, include=["documents", "metadatas"])
+        n = index_passages(source, data["ids"], data["documents"], data["metadatas"])
+        print(f"  {source}: {n} passages")
+
 
 def ingest_pdf(pdf_path: Path):
     parts = pdf_path.stem.split("_")
@@ -75,6 +106,7 @@ def ingest_pdf(pdf_path: Path):
     # stale chunk outlives the text it came from.
     collection.delete(where={"source": pdf_path.name})
     collection.upsert(documents=docs, ids=ids, metadatas=metas)
+    index_passages(pdf_path.name, ids, docs, metas)
     if offset > 1:
         print(f"  → {len(chunks)} chunks | {total_pages} local pages "
               f"(original report pages {offset}-{offset + total_pages - 1}) | {company} {year}")
@@ -82,6 +114,9 @@ def ingest_pdf(pdf_path: Path):
         print(f"  → {len(chunks)} chunks | {total_pages} pages | {company} {year}")
 
 if __name__ == "__main__":
+    if "--passages" in sys.argv:
+        index_missing_passages()
+        sys.exit()
     print(f"Looking for PDFs in: {RAW_DIR.resolve()}\n")
     pdfs = sorted(RAW_DIR.glob("*.pdf"))
     print(f"Found {len(pdfs)} PDFs: {[p.name for p in pdfs]}\n")

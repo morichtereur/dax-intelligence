@@ -1,4 +1,4 @@
-from chunking import chunk_pages, detect_section
+from chunking import PASSAGE_SIZE, chunk_pages, detect_section, passages
 
 
 def test_detect_section_matches_known_markers():
@@ -46,3 +46,14 @@ def test_chunk_pages_covers_all_words_with_overlap():
     for c in chunks:
         covered.update(c["text"].split())
     assert all_words <= covered
+
+
+def test_passages_cover_every_word_and_stay_short():
+    words = [f"w{i}" for i in range(800)]
+    cut = passages(" ".join(words))
+    assert {w for p in cut for w in p.split()} == set(words)
+    assert max(len(p.split()) for p in cut) == PASSAGE_SIZE
+
+
+def test_a_short_text_is_one_passage():
+    assert passages("only a few words") == ["only a few words"]

@@ -26,6 +26,20 @@ def detect_section(text: str) -> str:
     return "general"
 
 
+# The embedding model reads 256 tokens and an 800-word chunk has about 1,040, so
+# three quarters of every chunk were invisible to the semantic search. It now works
+# on passages of this size, each pointing back to the chunk it was cut from.
+PASSAGE_SIZE = 160
+PASSAGE_OVERLAP = 30
+
+
+def passages(text: str, size: int = PASSAGE_SIZE, overlap: int = PASSAGE_OVERLAP) -> list[str]:
+    """Overlapping windows over one chunk, short enough to be read in full."""
+    words = text.split()
+    starts = range(0, max(1, len(words) - overlap), size - overlap)
+    return [" ".join(words[i:i + size]) for i in starts]
+
+
 def chunk_pages(pages: list[dict], chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[dict]:
     """Chunk across pages by word count, keeping each chunk's real page
     range instead of estimating it from chunk position.

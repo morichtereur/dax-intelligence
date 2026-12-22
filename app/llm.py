@@ -82,6 +82,17 @@ def references(citation: str) -> list[tuple[str, str | None, int]]:
     return out
 
 
+# Models differ in how they print a citation. gpt-oss-120b wrote 【BASF 2024, p.58】
+# with a hyphen that is not on any keyboard in "Mercedes‑Benz". None of that is
+# worth a failed check, so it is rewritten before anything reads the answer.
+_TIDY = str.maketrans({"【": "(", "】": ")", "\u2010": "-", "\u2011": "-", "\u202f": " ", "\u00a0": " "})
+
+
+def tidy(answer: str) -> str:
+    """The answer in plain brackets, hyphens and spaces. Same length as before."""
+    return answer.translate(_TIDY)
+
+
 def page_label(c: dict) -> str:
     start, end = c["approx_page"], c.get("end_page", c["approx_page"])
     return f"p.{start}" if start == end else f"pp.{start}-{end}"
@@ -116,7 +127,7 @@ Excerpts:
         model=MODEL,
         max_tokens=1500,
     )
-    return {"text": completion.text, "usage": completion.usage}
+    return {"text": tidy(completion.text), "usage": completion.usage}
 
 
 def _pages_by_company(chunks: list[dict]) -> dict[str, dict[str, list[tuple[int, int]]]]:
@@ -206,10 +217,12 @@ def check_citations(answer: str, chunks: list[dict]) -> list[dict]:
     - every figure in the cited text stands in those excerpts (app/figures.py)
 
     The cited text runs from the previous citation, or the start of the line, up
-    to this one. With several pages in one pair of brackets, a figure may stand
-    on any of them."""
+    to this one. With several pages in one pair of brackets, or several brackets in
+    a row, a figure may stand on any of them."""
     pages_by_company = _pages_by_company(chunks)
-    out = []
+    out: list[dict] = []
+    row: list[list[dict]] = []
+    claimed = ""
     offset = 0
     for line in answer.split("\n"):
         claim_start = 0
@@ -220,18 +233,27 @@ def check_citations(answer: str, chunks: list[dict]) -> list[dict]:
                 refs.append({"company": company or raw, "year": year, "page": page, "page_ok": page_ok})
             if not refs:
                 continue
-            evidence = _excerpt_text(
-                [(r["company"], r["year"], r["page"]) for r in refs if r["page_ok"]], chunks
-            )
-            missing = missing_figures(line[claim_start:m.start()], evidence)
+            claim = line[claim_start:m.start()]
             claim_start = m.end()
+            if out and row and not re.search(r"\w", claim):
+                row.append(refs)               # "(A, p.1)(A, p.7)" backs one claim
+            else:
+                row, claimed = [refs], claim
+            evidence = _excerpt_text(
+                [(r["company"], r["year"], r["page"]) for rs in row for r in rs if r["page_ok"]], chunks
+            )
             pages_ok = all(r["page_ok"] for r in refs)
+            missing = missing_figures(claimed, evidence)
             out.append({
                 "start": offset + m.start(), "end": offset + m.end(), "text": m.group(0),
                 "refs": refs, "pages_ok": pages_ok, "missing": missing,
                 "verified": pages_ok and not missing,
             })
+            for earlier in out[-len(row):]:    # the whole row shares the figures
+                earlier["missing"] = missing
+                earlier["verified"] = earlier["pages_ok"] and not missing
         offset += len(line) + 1
+        row = []
     return out
 
 

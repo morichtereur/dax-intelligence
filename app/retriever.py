@@ -2,7 +2,6 @@ import os
 from dotenv import load_dotenv
 import chromadb
 from rank_bm25 import BM25Okapi
-from sentence_transformers import CrossEncoder
 
 from app.tokens import tokenize
 
@@ -10,18 +9,19 @@ load_dotenv()
 
 CHROMA_DIR = os.getenv("CHROMA_PERSIST_DIR", "./chroma_db")
 
-# Cosine-similarity bands calibrated against this corpus (all-MiniLM-L6-v2):
-# on-topic queries cluster ~0.55-0.60, off-topic/out-of-scope queries sit
-# ~0.19-0.26, and a dead zone in between (~0.28-0.45) holds chunks that share
-# vocabulary but may not actually support an answer. MIN_RELEVANCE discards
-# the former as noise; LOW_CONFIDENCE flags the latter for the UI instead of
-# presenting it as solid ground. Both are calibrated on the semantic-search
-# score alone, so the confidence UI keeps meaning even though retrieve()
-# below also folds in a keyword pass and a re-ranker.
-MIN_RELEVANCE = 0.28
-LOW_CONFIDENCE = 0.45
+# Similarity of the best passage in the index. Measured on this corpus with
+# all-MiniLM-L6-v2: the 53 gold questions and the 15 comparison queries score 0.60
+# or more, questions about something else entirely 0.23 to 0.44. The exception is the
+# German Volkswagen 2024 report asked in English, at 0.50. In between also sits a
+# question like "What does Tesla say about its battery supply chain?" (0.58), which
+# three carmakers in the corpus almost answer. Below the first limit the model is
+# not asked, below the second the memo carries a warning.
+MIN_RELEVANCE = 0.47
+LOW_CONFIDENCE = 0.60
 
-RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+# Reciprocal rank fusion: a chunk collects 1 / (60 + rank) from each search. 60 is
+# the constant from the paper (Cormack et al., 2009) and was not tuned here.
+RRF_K = 60
 
 client = chromadb.PersistentClient(path=CHROMA_DIR)
 collection = client.get_or_create_collection(
@@ -29,15 +29,12 @@ collection = client.get_or_create_collection(
     metadata={"hnsw:space": "cosine"}
 )
 
-_cross_encoder: CrossEncoder | None = None
+passage_index = client.get_or_create_collection(
+    name="dax_passages",
+    metadata={"hnsw:space": "cosine"}
+)
+
 _bm25_cache: dict[str, tuple[BM25Okapi, list[dict]]] = {}
-
-
-def _get_cross_encoder() -> CrossEncoder:
-    global _cross_encoder
-    if _cross_encoder is None:
-        _cross_encoder = CrossEncoder(RERANK_MODEL)
-    return _cross_encoder
 
 
 def _where(company_filter: str | None, year_filter: str | None) -> dict | None:
@@ -91,61 +88,56 @@ def _to_chunk(id_: str, text: str, meta: dict, score: float | None, via: str) ->
     }
 
 
+def _semantic(query: str, limit: int, where: dict | None) -> dict[str, float]:
+    """Chunk id -> similarity of its best passage, best first."""
+    if collection.count() and not passage_index.count():
+        raise RuntimeError("The index has no passages yet. Run: python pipeline/ingest.py --passages")
+    # Several of the closest passages can come from one chunk, so ask for more.
+    n = min(limit * 6, passage_index.count() or 1)
+    found = passage_index.query(query_texts=[query], n_results=n, where=where,
+                                include=["metadatas", "distances"])
+    best: dict[str, float] = {}
+    for meta, distance in zip(found["metadatas"][0], found["distances"][0]):
+        if meta["chunk_id"] not in best and len(best) < limit:
+            best[meta["chunk_id"]] = round(1 - distance, 3)
+    return best
+
+
 def retrieve(query: str, n_results: int = 8, company_filter: str = None, year_filter: str = None) -> list[dict]:
+    """The best chunks for a query, best first, from two searches that fail
+    differently: by meaning over short passages, by keyword over whole chunks.
+
+    A cross-encoder used to re-rank the result. It made the search worse, because
+    it reads 512 tokens and a chunk has about 1,040 (see README)."""
     where = _where(company_filter, year_filter)
-    fetch_n = min(max(n_results * 4, 32), collection.count() or 1)
+    limit = max(n_results * 4, 32)
 
-    # 1) Semantic pass — also the one that drives the confidence bands above.
-    results = collection.query(
-        query_texts=[query],
-        n_results=fetch_n,
-        where=where,
-        include=["documents", "metadatas", "distances"]
-    )
-    pool: dict[str, dict] = {}
-    for id_, doc, meta, dist in zip(
-        results["ids"][0], results["documents"][0], results["metadatas"][0], results["distances"][0]
-    ):
-        score = round(1 - dist, 3)
-        if score < MIN_RELEVANCE:
-            continue
-        pool[id_] = _to_chunk(id_, doc, meta, score, "embedding")
-
-    if not pool:
+    semantic = _semantic(query, limit, where)
+    if not semantic or max(semantic.values()) < MIN_RELEVANCE:
         return []
 
-    # 2) Keyword pass — union in, don't just re-score the same candidates,
-    # so a chunk embeddings ranked outside fetch_n but that contains the
-    # exact term/number asked about still gets a chance to surface.
     bm25, chunk_list = _get_bm25_index(company_filter, year_filter)
-    bm25_scores = bm25.get_scores(tokenize(query))
-    top_bm25 = sorted(range(len(bm25_scores)), key=lambda i: bm25_scores[i], reverse=True)[:fetch_n]
-    for i in top_bm25:
-        if bm25_scores[i] <= 0:
-            continue
-        c = chunk_list[i]
-        if c["id"] in pool:
-            pool[c["id"]]["via"] = "both"
-        else:
-            pool[c["id"]] = _to_chunk(c["id"], c["text"], c["meta"], None, "keyword")
+    scores = bm25.get_scores(tokenize(query))
+    order = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:limit]
+    keyword = [chunk_list[i]["id"] for i in order if scores[i] > 0]
 
-    candidates = list(pool.values())
+    fused: dict[str, float] = {}
+    for ranking in (semantic, keyword):
+        for rank, id_ in enumerate(ranking):
+            fused[id_] = fused.get(id_, 0.0) + 1 / (RRF_K + rank)
+    best = sorted(fused, key=fused.__getitem__, reverse=True)[:n_results]
 
-    # 3) Cross-encoder re-ranks the union pool on actual query/passage
-    # relevance rather than vector geometry or term overlap alone.
-    if len(candidates) > n_results:
-        ce = _get_cross_encoder()
-        pairs = [(query, c["text"]) for c in candidates]
-        for c, s in zip(candidates, ce.predict(pairs)):
-            c["_rerank"] = float(s)
-        candidates.sort(key=lambda c: c["_rerank"], reverse=True)
-
-    final = candidates[:n_results]
-    final.sort(key=lambda c: c["score"] if c["score"] is not None else -1, reverse=True)
-    for c in final:
-        c.pop("id", None)
-        c.pop("_rerank", None)
-    return final
+    found = collection.get(ids=best, include=["documents", "metadatas"])
+    stored = {id_: (doc, meta) for id_, doc, meta in zip(found["ids"], found["documents"], found["metadatas"])}
+    in_keyword = set(keyword)
+    chunks = []
+    for id_ in best:
+        doc, meta = stored[id_]
+        via = "both" if id_ in semantic and id_ in in_keyword else "embedding" if id_ in semantic else "keyword"
+        chunk = _to_chunk(id_, doc, meta, semantic.get(id_), via)
+        chunk.pop("id")
+        chunks.append(chunk)
+    return chunks
 
 
 def get_companies() -> list[str]:

@@ -6,7 +6,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from app.figures import missing_figures  # noqa: E402
-from app.llm import check_citations, highlight_citations, problems, references, verify_citations  # noqa: E402
+from app.llm import check_citations, highlight_citations, problems, references, tidy, verify_citations  # noqa: E402
 
 CHUNKS = [
     {"company": "Infineon", "year": "2024", "section": "x", "approx_page": 81, "end_page": 83,
@@ -82,7 +82,25 @@ def test_german_number_format():
     assert missing_figures("5.9%", "eine operative Rendite von 5,9 %") == []
 
 
+def test_unknown_character_as_thousands_separator():
+    assert missing_figures("€6,121 million", "Net result €m 6\ufffd121 5\ufffd690") == []
+
+
 def test_the_answer_shows_why_a_citation_was_flagged():
     html = highlight_citations("It cost €9 million (Munich Re 2025, p.10).", CHUNKS)
     assert "cite-flag" in html and "9 million" in html
     assert "cite-ok" in highlight_citations("It made €6.1 billion (Munich Re 2025, p.10).", CHUNKS)
+
+
+def test_brackets_and_hyphens_of_other_models_are_read():
+    answer = tidy("Costs were €140\u202fmillion【Infineon\u202f2024, p.81】.")
+    citation, = check_citations(answer, CHUNKS)
+    assert citation["verified"]
+    assert tidy("Mercedes\u2011Benz") == "Mercedes-Benz"
+
+
+def test_brackets_in_a_row_back_one_claim():
+    answer = "Costs were €140 million, then €139 million (Infineon 2024, p.81)(Infineon 2025, p.54)."
+    assert [c["verified"] for c in check_citations(answer, CHUNKS)] == [True, True]
+    wrong = answer.replace("139", "555")
+    assert [c["missing"] for c in check_citations(wrong, CHUNKS)] == [["555 million"], ["555 million"]]

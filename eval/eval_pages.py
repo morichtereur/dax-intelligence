@@ -134,8 +134,9 @@ def main() -> None:
     ap.add_argument("--verify", action="store_true")
     ap.add_argument("--before", action="store_true")
     ap.add_argument("--full", action="store_true")
+    ap.add_argument("--gold", type=Path, default=GOLD)
     args = ap.parse_args()
-    questions = json.loads(GOLD.read_text(encoding="utf-8"))["questions"]
+    questions = json.loads(args.gold.read_text(encoding="utf-8"))["questions"]
     if args.verify:
         sys.exit(1 if verify(questions) else 0)
 

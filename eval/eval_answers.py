@@ -12,7 +12,7 @@ The interesting cells are where the last two disagree. "Wrong but passed" is wha
 the check cannot see. "Correct but flagged" is a false alarm, or a figure the
 model worked out itself.
 
-    python eval/eval_answers.py [id ...]
+    python eval/eval_answers.py [--gold eval/gold_2026.json] [id ...]
 
 Calls the configured model once per question (LLM_PROVIDER, GENERATION_MODEL) and
 needs the index. Writes eval/results/answers_<model>.json after every question, so
@@ -21,6 +21,7 @@ an interrupted run continues where it stopped.
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -76,10 +77,15 @@ def main() -> None:
     sys.path[:0] = [str(ROOT / "eval"), str(ROOT / "pipeline")]
     from eval_pages import has_answer
 
-    questions = json.loads(GOLD.read_text(encoding="utf-8"))["questions"]
-    if sys.argv[1:]:
-        questions = [q for q in questions if q["id"] in sys.argv[1:]]
-    out = ROOT / "eval" / "results" / f"answers_{re.sub(r'[^a-z0-9]+', '-', MODEL.lower())}.json"
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("ids", nargs="*")
+    ap.add_argument("--gold", type=Path, default=GOLD)
+    args = ap.parse_args()
+    questions = json.loads(args.gold.read_text(encoding="utf-8"))["questions"]
+    if args.ids:
+        questions = [q for q in questions if q["id"] in args.ids]
+    name = "answers" if args.gold.resolve() == GOLD else f"answers_{args.gold.stem.removeprefix('gold_')}"
+    out = ROOT / "eval" / "results" / f"{name}_{re.sub(r'[^a-z0-9]+', '-', MODEL.lower())}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     rows = json.loads(out.read_text(encoding="utf-8"))["answers"] if out.exists() else []
     done = {r["id"] for r in rows}

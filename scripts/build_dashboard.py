@@ -121,6 +121,7 @@ def run_one(spec: dict) -> dict:
         "note": spec["note"],
         "compare": spec["compare"],
         "best_score": best,
+        "limits": {"min_relevance": MIN_RELEVANCE, "low_confidence": LOW_CONFIDENCE},
         "chunks": [
             {
                 "company": c["company"],
@@ -371,12 +372,14 @@ def build(from_cache: bool = False) -> None:
     if unresolved:
         print(f"  warning: {len(unresolved)} verified citations resolved to no excerpt")
 
+    # The limits of the day the runs were recorded, not today's.
+    limits = records[0]["limits"]
     years = get_years()
     payload = json.dumps(records, ensure_ascii=False).replace("</", "<\\/")
     meta = json.dumps(
         {
-            "minRelevance": MIN_RELEVANCE,
-            "lowConfidence": LOW_CONFIDENCE,
+            "minRelevance": limits["min_relevance"],
+            "lowConfidence": limits["low_confidence"],
             "years": years,
             "coverage": coverage(records),
         },
@@ -400,8 +403,8 @@ def build(from_cache: bool = False) -> None:
         "__YEARS__": "–".join([years[0], years[-1]]),
         "__CHUNKS__": f"{collection.count():,}",
         "__MODEL__": MODEL,
-        "__MINRELEVANCE__": f"{MIN_RELEVANCE:.2f}",
-        "__LOWCONFIDENCE__": f"{LOW_CONFIDENCE:.2f}",
+        "__MINRELEVANCE__": f"{limits['min_relevance']:.2f}",
+        "__LOWCONFIDENCE__": f"{limits['low_confidence']:.2f}",
         "__RUNDATE__": records[0].get("run_date", date.today().isoformat()),
         "__NQUERIES__": str(len(records)),
         "__NANSWERED__": str(len(answered)),
@@ -681,7 +684,10 @@ footer p{margin:0 0 .5rem;max-width:70ch}
       <p class="label">What this page is</p>
       <p><strong>Recorded runs, not a live system.</strong> Every answer, citation, verdict and
       excerpt below came out of the real pipeline against the real index on __RUNDATE__, using
-      <span class="mono">__MODEL__</span>. Nothing is illustrative and nothing was edited.</p>
+      <span class="mono">__MODEL__</span>. Nothing is illustrative and no answer was edited.</p>
+      <p>Two things have changed since. The citation check now also looks for every figure on the
+      cited page, and it was run again over these answers. The search was rebuilt in December
+      2026, so what you see here is the earlier search with the re-ranking step.</p>
       <p>It is recorded because the app cannot honestly be deployed: it needs a 373 MB vector index
       and 3.6 GB of source filings that do not belong in a repository, and a public endpoint would
       put an API key behind an unmetered text box. Recording it costs

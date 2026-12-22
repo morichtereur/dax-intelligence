@@ -362,7 +362,11 @@
     "missing": [],
     "verified": true
    }
-  ]
+  ],
+  "limits": {
+   "min_relevance": 0.28,
+   "low_confidence": 0.45
+  }
  },
  {
   "run_date": "2026-08-23",
@@ -543,7 +547,11 @@
     "missing": [],
     "verified": true
    }
-  ]
+  ],
+  "limits": {
+   "min_relevance": 0.28,
+   "low_confidence": 0.45
+  }
  },
  {
   "run_date": "2026-08-23",
@@ -642,7 +650,11 @@
   "cost": 0.029766,
   "low_confidence": false,
   "outcome": "declined",
-  "checked": []
+  "checked": [],
+  "limits": {
+   "min_relevance": 0.28,
+   "low_confidence": 0.45
+  }
  },
  {
   "run_date": "2026-08-23",
@@ -1011,7 +1023,11 @@
     "missing": [],
     "verified": true
    }
-  ]
+  ],
+  "limits": {
+   "min_relevance": 0.28,
+   "low_confidence": 0.45
+  }
  },
  {
   "run_date": "2026-08-23",
@@ -1110,7 +1126,11 @@
   "cost": 0.029538000000000002,
   "low_confidence": true,
   "outcome": "declined",
-  "checked": []
+  "checked": [],
+  "limits": {
+   "min_relevance": 0.28,
+   "low_confidence": 0.45
+  }
  },
  {
   "run_date": "2026-08-23",
@@ -1119,6 +1139,10 @@
   "compare": false,
   "best_score": null,
   "chunks": [],
-  "outcome": "gated"
+  "outcome": "gated",
+  "limits": {
+   "min_relevance": 0.28,
+   "low_confidence": 0.45
+  }
  }
 ]

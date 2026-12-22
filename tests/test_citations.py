@@ -104,3 +104,13 @@ def test_brackets_in_a_row_back_one_claim():
     assert [c["verified"] for c in check_citations(answer, CHUNKS)] == [True, True]
     wrong = answer.replace("139", "555")
     assert [c["missing"] for c in check_citations(wrong, CHUNKS)] == [["555 million"], ["555 million"]]
+
+
+@pytest.mark.parametrize("name, key", [
+    ("Volkswagen Group", "VW"), ("Volkswagen AG 2025", "VW"),
+    ("Siemens Energy AG", "SiemensEnergy"), ("Siemens AG", "Siemens"),
+])
+def test_a_company_is_recognised_with_its_legal_form(name, key):
+    chunks = [{"company": key, "year": "2025", "approx_page": 5, "end_page": 6, "text": "2.8"}]
+    citation, = verify_citations(f"The margin was 2.8% ({name}, p.5).", chunks)
+    assert citation["verified"] and citation["company"] == key

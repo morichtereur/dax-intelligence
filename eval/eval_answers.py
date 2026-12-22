@@ -37,7 +37,9 @@ GOLD = ROOT / "eval" / "gold_pages.json"
 _FILLER = {"the", "and", "around", "roughly", "by"}
 
 
-def is_correct(gold: str, answer: str) -> bool:
+def is_correct(gold: str, answer: str, wrong: str | None = None) -> bool:
+    if wrong and wrong in answer:
+        return False
     if figures(gold):
         # "€6.1 billion" is a right answer to a gold figure of €6,103 million.
         return not missing_figures(gold, answer) or any(
@@ -92,7 +94,7 @@ def main() -> None:
         rows.append({
             "id": q["id"], "question": q["question"], "expected": q["answer"],
             "answer": result["text"], "seconds": round(time.perf_counter() - started, 1),
-            "correct": is_correct(q["answer"], result["text"]),
+            "correct": is_correct(q["answer"], result["text"], q.get("wrong")),
             "passed": all(c["verified"] for c in checked),
             "answer_retrieved": any(has_answer(q, c["text"]) for c in chunks),
             "citations": [{k: c[k] for k in ("text", "pages_ok", "missing")} for c in checked],

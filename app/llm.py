@@ -178,6 +178,9 @@ def _resolve(raw_company: str, year: str | None, page: int, pages_by_company: di
     is optional."""
     raw_norm = _norm(raw_company)
     aliased = _ALIAS_TO_KEY.get(raw_norm)
+    if aliased is None:  # "Volkswagen Group", "Volkswagen AG": the longest known name in it
+        known = [a for a in _ALIAS_TO_KEY if len(a) >= 5 and a in raw_norm]
+        aliased = _ALIAS_TO_KEY[max(known, key=len)] if known else None
     if aliased in pages_by_company:
         resolved = aliased
     else:

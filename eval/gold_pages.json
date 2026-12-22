@@ -1,5 +1,5 @@
 {
-  "_readme": "Answer-level gold set. Every question names one company and one fiscal year and has one answer printed in that report. 'evidence' is a list of regexes that must ALL match on a page for it to count as a gold page; matching runs on whitespace-normalised page text, so the gold pages are derived from the reports instead of being typed in by hand. 'answer' is for the reader. Run `python eval/eval_pages.py --verify` to list the gold pages and catch evidence that matches nothing, or matches so much that it proves nothing.",
+  "_readme": "Answer-level gold set. Every question names one company and one fiscal year and has one answer printed in that report. 'evidence' is a list of regexes that must ALL match on a page for it to count as a gold page; matching runs on whitespace-normalised page text, so the gold pages are derived from the reports instead of being typed in by hand. 'answer' is for the reader and for eval_answers.py, 'wrong' is a figure that would match it by rounding but means something else (here the purchase price). Run `python eval/eval_pages.py --verify` to list the gold pages and catch evidence that matches nothing, or matches so much that it proves nothing.",
   "questions": [
     {"id": "allianz-25-opprofit", "company": "Allianz", "year": "2025", "question": "What operating profit did Allianz achieve in 2025?", "answer": "€17.4 bn", "evidence": ["operating profit", "17\\.4 bn"]},
     {"id": "allianz-25-dividend", "company": "Allianz", "year": "2025", "question": "What dividend per share does Allianz propose for 2025?", "answer": "€17.10", "evidence": ["dividend", "17\\.10"]},
@@ -38,7 +38,7 @@
     {"id": "infineon-24-stepup", "company": "Infineon", "year": "2024", "question": "How many jobs does the Infineon Step Up program affect?", "answer": "2,800", "evidence": ["Step Up", "2,800"]},
     {"id": "infineon-24-margin", "company": "Infineon", "year": "2024", "question": "What Segment Result Margin did Infineon achieve in the 2024 fiscal year?", "answer": "20.8 percent", "evidence": ["Segment Result Margin", "20\\.8"]},
 
-    {"id": "merck-25-springworks", "company": "Merck", "year": "2025", "question": "What was the enterprise value of the SpringWorks acquisition by Merck KGaA?", "answer": "approximately €3 billion", "evidence": ["SpringWorks", "enterprise value", "€ ?3(\\.0)? billion"]},
+    {"id": "merck-25-springworks", "company": "Merck", "year": "2025", "question": "What was the enterprise value of the SpringWorks acquisition by Merck KGaA?", "answer": "approximately €3 billion", "wrong": "3,207", "evidence": ["SpringWorks", "enterprise value", "€ ?3(\\.0)? billion"]},
     {"id": "merck-25-sales", "company": "Merck", "year": "2025", "question": "What net sales did Merck KGaA reach in 2025?", "answer": "€21.1 billion", "evidence": ["net sales", "21\\.1 billion|21,1\\d\\d"]},
     {"id": "merck-24-dividend", "company": "Merck", "year": "2024", "question": "What dividend per share does Merck KGaA propose for 2024?", "answer": "€2.20", "evidence": ["dividend", "2\\.20"]},
 

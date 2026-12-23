@@ -40,6 +40,20 @@ def passages(text: str, size: int = PASSAGE_SIZE, overlap: int = PASSAGE_OVERLAP
     return [" ".join(words[i:i + size]) for i in starts]
 
 
+def page_breaks(page_nums: list[int]) -> str:
+    """Where each page starts inside a chunk, as "198:0 199:512": page 199 begins
+    with word 512. A string, because index metadata holds no lists."""
+    return " ".join(f"{p}:{i}" for i, p in enumerate(page_nums) if i == 0 or page_nums[i - 1] != p)
+
+
+def split_by_page(text: str, breaks: str) -> dict[int, str]:
+    """The text of a chunk, page by page."""
+    words = text.split()
+    marks = [(int(p), int(i)) for p, i in (b.split(":") for b in breaks.split())]
+    ends = [i for _, i in marks[1:]] + [len(words)]
+    return {page: " ".join(words[start:end]) for (page, start), end in zip(marks, ends)}
+
+
 def chunk_pages(pages: list[dict], chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[dict]:
     """Chunk across pages by word count, keeping each chunk's real page
     range instead of estimating it from chunk position.
@@ -61,6 +75,7 @@ def chunk_pages(pages: list[dict], chunk_size: int = CHUNK_SIZE, overlap: int = 
             "text": " ".join(w for w, _ in window),
             "start_page": min(page_nums),
             "end_page": max(page_nums),
+            "page_breaks": page_breaks(page_nums),
         })
         i += chunk_size - overlap
     return chunks

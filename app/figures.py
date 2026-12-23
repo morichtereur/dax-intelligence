@@ -1,4 +1,4 @@
-"""Does the figure in a sentence stand in the excerpt the sentence cites?
+"""Does the figure in a sentence stand on the page the sentence cites?
 
 app/llm.py checks that a cited page was among the excerpts the model was given.
 That says nothing about the claim: "€9 billion (SAP 2024, p.8)" passed as long as
@@ -36,7 +36,7 @@ _FIGURE = re.compile(
 # about an amount.
 _MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
 _IGNORE = re.compile(
-    rf"\b{_MONTH}\s+\d{{1,2}}(?:,?\s+\d{{4}})?|\b\d{{1,2}}\.?\s+{_MONTH}(?:\s+\d{{4}})?"
+    rf"\b{_MONTH}\s+\d{{1,2}}(?!\d)(?:,?\s+\d{{4}})?|\b\d{{1,2}}\.?\s+{_MONTH}(?:\s+\d{{4}})?"
     r"|\b(?:19|20)\d{2}(?:\s?[-–/]\s?(?:(?:19|20)\d{2}|\d{2}))?\b(?!\s?(?:%|percent|million|billion|bn|mn))"
     r"|\bpp?\.\s?\d+(?:[-–]\d+)?|\bDAX\s?40\b|^\s*\d+[.)]\s",
     re.MULTILINE,

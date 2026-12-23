@@ -28,3 +28,11 @@ def test_the_repaired_run_is_quoted_correctly():
     run = json.loads((ROOT / "eval/results/answers_2026_repaired_databricks-gpt-oss-120b.json").read_text(encoding="utf-8"))
     s = run["summary"]
     assert f"[{s['answered_correct']} of {s['questions']}](eval/results/answers_2026_repaired" in README
+
+
+def test_right_page_table_matches_the_recorded_runs():
+    for name, label in (("answers", "53 questions, {} right"), ("answers_2026", "Unseen reports, {} right")):
+        run = json.loads((ROOT / f"eval/results/{name}_databricks-gpt-oss-120b.json").read_text(encoding="utf-8"))
+        s = run["summary"]
+        assert (f"| {label.format(s['right_answers'])} | {s['of_these_cite_the_page_as_given']} "
+                f"| **{s['of_these_cite_the_page_corrected']}** |") in README

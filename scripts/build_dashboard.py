@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from app.llm import (  # noqa: E402
-    CITATION_RE, MODEL, ask, check_citations, estimate_cost, references, verify_citations,
+    CITATION_RE, MODEL, ask, check_citations, estimate_cost, exact_pages, references, verify_citations,
 )
 from app.retriever import (  # noqa: E402
     LOW_CONFIDENCE,
@@ -209,8 +209,8 @@ def render_answer(text: str, citations: list[dict], checked: list[dict]) -> str:
         cls = "cite ok" if verdict["verified"] else "cite bad"
         label = (
             "page not among the excerpts" if not verdict["pages_ok"]
-            else f"{', '.join(verdict['missing'])} not in the cited excerpt" if verdict["missing"]
-            else "page retrieved, figures found in the excerpt"
+            else f"{', '.join(verdict['missing'])} not on the cited page" if verdict["missing"]
+            else "page retrieved, figures found on it"
         )
         return (
             f'<button type="button" class="{cls}" data-cite="{i}" '
@@ -298,11 +298,13 @@ def recheck() -> None:
         for c in r["chunks"]:
             opening = c["text"][:80]
             pages = [p for p in pages_of(c["company"], c["year"]) if p["text"].strip()]
-            full = next((x["text"] for x in chunk_pages(pages) if x["text"].startswith(opening)), None)
+            full = next((x for x in chunk_pages(pages) if x["text"].startswith(opening)), None)
             if full is None:
                 print(f"  only the recorded start of {c['company']} {c['year']} p.{c['page']}")
-            chunks.append({**c, "approx_page": c["page"], "text": full or c["text"]})
+                full = {"text": c["text"]}
+            chunks.append({**c, "approx_page": c["page"], "text": full["text"], "page_breaks": full.get("page_breaks")})
         if r["outcome"] != "gated":
+            r["answer"] = exact_pages(r["answer"], chunks)
             r["citations"] = verify_citations(r["answer"], chunks)
             r["checked"] = check_citations(r["answer"], chunks)
     RUNS.write_text(json.dumps(records, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -470,8 +472,8 @@ footer p+p{margin-top:.5rem}
       rules and the 15 questions first and then ran it once. Nine questions come from pages drawn at random.</p>
       <p><b>__TESTRIGHT__ of __TESTN__ right, __TESTDECLINED__ declined, __TESTWRONG__ wrong.</b> Both declined
       questions have their answer on a page that keyword search ranked first. The combined ranking dropped it,
-      because it prefers passages that both searches find. In four of the right answers the cited page is one
-      page before the figure.</p>
+      because it prefers passages that both searches find. In
+      three of the right answers the model named the page before the answer. Code now corrects two of them.</p>
       <p>I have since repaired the ranking, and the same questions now give 15 of 15. But I knew them when I
       made the repair, so 13 of 15 stays the result.</p>
       <table>
@@ -482,8 +484,8 @@ footer p+p{margin-top:.5rem}
   </section>
 </main>
 <footer class="wrap small">
-  <p>A citation passes when its page was among the excerpts, give or take one page, and the excerpt contains
-  every figure in the sentence. The check does not understand meaning: last year's figure on the same page passes.</p>
+  <p>A citation passes when its page was among the excerpts and prints every figure in the sentence. If
+  another page of the same excerpt prints them, code corrects the page number first. The check does not understand meaning: last year's figure on the same page passes.</p>
   <p>Excerpts are quoted from the published reports. <a href="https://github.com/morichtereur/dax-intelligence">Code and results</a></p>
 </footer>
 <script id="data" type="application/json">__PAYLOAD__</script>

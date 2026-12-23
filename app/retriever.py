@@ -82,6 +82,7 @@ def _to_chunk(id_: str, text: str, meta: dict, score: float | None, via: str) ->
         # +/-3 fudge factor.
         "approx_page": meta.get("approx_page"),
         "end_page": meta.get("end_page", meta.get("approx_page")),
+        "page_breaks": meta.get("page_breaks"),
         "source": meta.get("source"),
         "score": score,
         "via": via,

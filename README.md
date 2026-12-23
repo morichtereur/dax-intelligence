@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/morichtereur/dax-intelligence/actions/workflows/test.yml/badge.svg)](https://github.com/morichtereur/dax-intelligence/actions/workflows/test.yml)
 
-**Ask questions across 30 annual reports from 15 DAX companies and get a short memo in which code has checked every citation: the page was really retrieved, and the cited figure really stands on it.**
+**Ask questions across 30 annual reports from 15 DAX companies and get a short memo in which code has checked every citation: the page was really retrieved, and the cited figure really stands on it. If the model names the wrong page of an excerpt, code corrects the number.**
 
 ### [Read recorded answers](https://morichtereur.github.io/dax-dashboard/)
 
@@ -32,6 +32,15 @@ The full search had never been scored before, and it turned out to be worse than
 
 The wrong one gives the net sales of a part of Merck KGaA instead of the group. The figure is on the cited page, so the check cannot object. In the run itself two right answers counted as declined, because the model wrote its source in a form the code did not recognise. I extended the code and checked the recorded answers again. The model varies between runs, so one or two answers can change. [Every answer](eval/results/answers_databricks-gpt-oss-120b.json)
 
+**Right page.** How many of the right answers cite a page that prints the answer, looked up in the reports themselves:
+
+| | page as the model gave it | after correction by code |
+|---|---|---|
+| 53 questions, 52 right | 28 | **48** |
+| Unseen reports, 13 right | 10 | **12** |
+
+An excerpt spans two or three pages, and the model often names the first. The old check allowed one page of difference, so it did not notice. Code now looks up which page prints the figure and corrects the citation (`exact_pages` in `app/llm.py`). Four of the five that remain have a name or a year as their answer, and only figures are looked up. In the fifth the model rewrote a figure in a way the check does not accept. This was measured on the recorded answers, without asking the model again.
+
 **Unseen reports.** Siemens, Infineon and Siemens Energy published their 2026 reports after the search was finished. I [fixed the rules](eval/holdout_2026.md) before reading them and the [15 questions](eval/gold_2026.json) before the run. Nine questions come from pages drawn at random. One run, same model:
 
 | | |
@@ -41,7 +50,6 @@ The wrong one gives the net sales of a part of Merck KGaA instead of the group. 
 | Wrong | 0 |
 
 - **Both declined questions had been found and lost again.** Keyword search ranked the right page first. The combined ranking prefers passages that both searches find, so it fell out of the top eight. The first hit of each search is now always kept, and the same questions give [15 of 15](eval/results/answers_2026_repaired_databricks-gpt-oss-120b.json). That repair was made knowing the questions, so 13 of 15 stays the result. Searching all reports at once, one of the 15 now drops out of the top eight.
-- **Four of the 13 right answers cite the page before the figure.** An excerpt spans two or three pages, and the model names the first. The check allows one page of difference, so it does not notice.
 
 [Every answer](eval/results/answers_2026_databricks-gpt-oss-120b.json)
 
@@ -50,9 +58,9 @@ The wrong one gives the net sales of a part of Merck KGaA instead of the group. 
 | | |
 |---|---|
 | True figures accepted | 100% |
-| Changed figures caught | 87% (before: 0%) |
+| Changed figures caught | 90% (before: 0%) |
 
-The check used to confirm the page and not the claim. One answer recorded in August said a program cost "roughly €350 million" and was shown as verified. The figure is on none of the cited pages; the model had apparently added it up. Most changed figures that still pass are short ones like "5%", which often stand somewhere else in the same excerpt.
+The check used to confirm the page and not the claim. One answer recorded in August said a program cost "roughly €350 million" and was shown as verified. The figure is on none of the cited pages; the model had apparently added it up. Most changed figures that still pass are short ones like "5%", which often stand somewhere else on the same page.
 
 ## What was wrong with the search
 
@@ -73,6 +81,7 @@ The check used to confirm the page and not the claim. One answer recorded in Aug
 ## Limits
 
 - **Damage is detected by its typical signs.** Unreadable words, digits returned by name and wrong characters are found. A single wrong figure in a table would not be.
+- **A name has no page check.** "Fit for Growth" or "KPS Capital Partners" keep the page the model gave, as long as it was among the excerpts.
 - **One model.** The answers were always asked with company and year selected.
 - **The 53 questions are not independent.** I wrote them while fixing these problems and compared search variants on them. The 15 on unseen reports are independent, but few.
 - **A figure from the wrong year passes.** The check looks for the number, not for its meaning. If the page prints this year's and last year's dividend, both count as found.
@@ -130,7 +139,7 @@ Allianz · BASF · Bayer · Beiersdorf · BMW · DHL · Henkel · Infineon · Me
     cp .env.example .env
     brew install tesseract poppler        # OCR for reports with a broken text layer
     # Add PDF reports to data/raw/ named Company_Report_YYYY.pdf
-    python3 pipeline/ingest.py
+    python3 pipeline/ingest.py        # an older index: add --page-breaks once
     streamlit run app/app.py
 
 ## Eval
@@ -140,6 +149,7 @@ Allianz · BASF · Bayer · Beiersdorf · BMW · DHL · Henkel · Infineon · Me
     make eval-pages-full              # search, needs the index
     make eval-figures                 # citation check, needs the reports
     make eval-answers                 # 53 answers, calls the configured model
+    python eval/eval_answers.py --recheck eval/results/answers_databricks-gpt-oss-120b.json   # pages and check only, no model
     python eval/eval_answers.py --gold eval/gold_2026.json   # the 15 on the 2026 reports
 
 For Databricks, install `requirements-databricks.txt` and set `LLM_PROVIDER=databricks` and `GENERATION_MODEL=databricks-gpt-oss-120b`. Its Free Edition is enough.

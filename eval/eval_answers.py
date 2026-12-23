@@ -13,6 +13,12 @@ the check cannot see. "Correct but flagged" is a false alarm, or a figure the
 model worked out itself.
 
     python eval/eval_answers.py [--gold eval/gold_2026.json] [id ...]
+    python eval/eval_answers.py --recheck eval/results/answers_<model>.json [--gold ...]
+
+The second form calls no model. It runs today's page correction and citation check
+over recorded answers and counts how many right answers cite a page that prints the
+answer, with the pages the model gave and after the correction. The page comes from
+the report itself, not from the excerpt.
 
 Calls the configured model once per question (LLM_PROVIDER, GENERATION_MODEL) and
 needs the index. Writes eval/results/answers_<model>.json after every question, so
@@ -70,19 +76,44 @@ def summary(rows: list[dict]) -> dict:
     }
 
 
+def prints_answer(gold: str, page: str) -> bool:
+    if figures(gold):
+        return not missing_figures(gold, page)
+    words = [w for w in re.findall(r"[\w-]+", gold.lower()) if w not in _FILLER]
+    return all(w in page.lower() for w in words)
+
+
 def recheck(run: dict, gold: dict[str, dict]) -> dict:
-    """The current citation check on recorded answers, without a model call. The search
-    is repeated, so this needs the index the answers were recorded with."""
-    from app.llm import check_citations, tidy
+    """Page correction and citation check on recorded answers, without a model call. The
+    search is repeated, so this needs the index the answers were recorded with."""
+    from eval_pages import pages_of
+
+    from app.llm import CITATION_RE, check_citations, exact_pages, references, tidy
     from app.retriever import retrieve
+
+    def cites_the_page(q: dict, answer: str) -> bool:
+        text = {p["page"]: p["text"] for p in pages_of(q["company"], q["year"])}
+        cited = {page for m in CITATION_RE.finditer(answer) for *_, page in references(m.group(0))}
+        return any(prints_answer(q["answer"], text.get(page, "")) for page in cited)
 
     for r in run["answers"]:
         q = gold[r["id"]]
-        r["answer"] = tidy(r["answer"])
-        checked = check_citations(r["answer"], retrieve(q["question"], 8, q["company"], q["year"]))
+        chunks = retrieve(q["question"], 8, q["company"], q["year"])
+        given = r.setdefault("answer_as_given", tidy(r["answer"]))
+        r["answer"] = exact_pages(given, chunks)
+        r["page_as_given_right"] = cites_the_page(q, given)
+        r["page_right"] = cites_the_page(q, r["answer"])
+        checked = check_citations(r["answer"], chunks)
         r["passed"] = all(c["verified"] for c in checked)
         r["citations"] = [{k: c[k] for k in ("text", "pages_ok", "missing")} for c in checked]
-    run["summary"] = summary(run["answers"])
+    right = [r for r in run["answers"] if r["correct"] and r["citations"]]
+    run["summary"] = {
+        **summary(run["answers"]),
+        "right_answers": len(right),
+        "of_these_cite_the_page_as_given": sum(r["page_as_given_right"] for r in right),
+        "of_these_cite_the_page_corrected": sum(r["page_right"] for r in right),
+        "still_on_another_page": [r["id"] for r in right if not r["page_right"]],
+    }
     return run
 
 
@@ -97,8 +128,14 @@ def main() -> None:
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--gold", type=Path, default=GOLD)
     ap.add_argument("--label", default="", help="kept in the file name, so an earlier run is not overwritten")
+    ap.add_argument("--recheck", type=Path, metavar="FILE", help="correct and check recorded answers, no model call")
     args = ap.parse_args()
     questions = json.loads(args.gold.read_text(encoding="utf-8"))["questions"]
+    if args.recheck:
+        run = recheck(json.loads(args.recheck.read_text(encoding="utf-8")), {q["id"]: q for q in questions})
+        args.recheck.write_text(json.dumps(run, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(json.dumps(run["summary"], indent=1))
+        return
     if args.ids:
         questions = [q for q in questions if q["id"] in args.ids]
     name = "answers" if args.gold.resolve() == GOLD else f"answers_{args.gold.stem.removeprefix('gold_')}"

@@ -52,6 +52,31 @@ def index_missing_passages() -> None:
         print(f"  {source}: {n} passages")
 
 
+def shifted(breaks: str, by: int) -> str:
+    return " ".join(f"{int(p) + by}:{i}" for p, i in (b.split(":") for b in breaks.split()))
+
+
+def add_page_breaks() -> None:
+    """Page breaks for an index built before they were kept. Reads the PDFs, computes no
+    embeddings, and touches a report only if its text still is what was indexed."""
+    for pdf in sorted(RAW_DIR.glob("*.pdf")):
+        data = collection.get(where={"source": pdf.name}, include=["documents", "metadatas"])
+        order = sorted(range(len(data["ids"])), key=lambda i: data["metadatas"][i]["chunk_index"])
+        if not order or all(m.get("page_breaks") for m in data["metadatas"]):
+            continue
+        chunks = chunk_pages([p for p in extract_text_by_page(pdf, OCR_CACHE) if p["text"].strip()])
+        if [c["text"] for c in chunks] != [data["documents"][i] for i in order]:
+            print(f"  {pdf.name}: text differs from the index, left as it is. Ingest it again.")
+            continue
+        by = get_original_page_offset(pdf) - 1
+        collection.update(
+            ids=[data["ids"][i] for i in order],
+            metadatas=[{**data["metadatas"][i], "page_breaks": shifted(c["page_breaks"], by)}
+                       for i, c in zip(order, chunks)],
+        )
+        print(f"  {pdf.name}: {len(chunks)} chunks")
+
+
 def ingest_pdf(pdf_path: Path):
     parts = pdf_path.stem.split("_")
     company = parts[0]
@@ -100,6 +125,7 @@ def ingest_pdf(pdf_path: Path):
             # the original report's printed pagination.
             "approx_page": chunk["start_page"] + offset - 1,
             "end_page": chunk["end_page"] + offset - 1,
+            "page_breaks": shifted(chunk["page_breaks"], offset - 1),
             "section": section,
             "source": pdf_path.name
         })
@@ -118,6 +144,9 @@ def ingest_pdf(pdf_path: Path):
 if __name__ == "__main__":
     if "--passages" in sys.argv:
         index_missing_passages()
+        sys.exit()
+    if "--page-breaks" in sys.argv:
+        add_page_breaks()
         sys.exit()
     print(f"Looking for PDFs in: {RAW_DIR.resolve()}\n")
     pdfs = sorted(RAW_DIR.glob("*.pdf"))

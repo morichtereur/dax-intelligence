@@ -12,7 +12,13 @@
   "correct_but_flagged": [],
   "citations": 20,
   "page_not_retrieved": 0,
-  "figure_missing": 0
+  "figure_missing": 0,
+  "right_answers": 13,
+  "of_these_cite_the_page_as_given": 10,
+  "of_these_cite_the_page_corrected": 12,
+  "still_on_another_page": [
+   "infineon-26-compliance"
+  ]
  },
  "answers": [
   {
@@ -34,20 +40,23 @@
    "usage": {
     "input_tokens": 9547,
     "output_tokens": 274
-   }
+   },
+   "answer_as_given": "Siemens proposes a dividend of **€5.50 per share** for fiscal 2026 (Siemens 2026, p.33).",
+   "page_as_given_right": true,
+   "page_right": true
   },
   {
    "id": "siemens-26-backlog",
    "question": "How high was the Siemens order backlog at the end of fiscal 2026?",
    "expected": "€143 billion",
-   "answer": "- The Siemens order backlog at the end of fiscal 2026 (September 30 2026) was €143 billion (Siemens 2026, p.14).  \n\n- The same total backlog is reiterated in the consolidated financial statements, which state that “order backlog totaled €143 billion” as of September 30 2026 (Siemens 2026, p.80).  \n\n- Siemens also reported a separate figure that excludes the Siemens Healthineers business: the backlog “excluding Siemens Healthineers totaled €103 billion” as of the same date (Siemens 2026, p.22).  \n\nThus, the overall Siemens order backlog at fiscal-year-end 2026 was €143 billion, while the backlog after stripping out the Healthineers segment was €103 billion.",
+   "answer": "- The Siemens order backlog at the end of fiscal 2026 (September 30 2026) was €143 billion (Siemens 2026, p.15).  \n\n- The same total backlog is reiterated in the consolidated financial statements, which state that “order backlog totaled €143 billion” as of September 30 2026 (Siemens 2026, p.80).  \n\n- Siemens also reported a separate figure that excludes the Siemens Healthineers business: the backlog “excluding Siemens Healthineers totaled €103 billion” as of the same date (Siemens 2026, p.23).  \n\nThus, the overall Siemens order backlog at fiscal-year-end 2026 was €143 billion, while the backlog after stripping out the Healthineers segment was €103 billion.",
    "seconds": 4.8,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Siemens 2026, p.14)",
+     "text": "(Siemens 2026, p.15)",
      "pages_ok": true,
      "missing": []
     },
@@ -57,7 +66,7 @@
      "missing": []
     },
     {
-     "text": "(Siemens 2026, p.22)",
+     "text": "(Siemens 2026, p.23)",
      "pages_ok": true,
      "missing": []
     }
@@ -65,20 +74,23 @@
    "usage": {
     "input_tokens": 9780,
     "output_tokens": 550
-   }
+   },
+   "answer_as_given": "- The Siemens order backlog at the end of fiscal 2026 (September 30 2026) was €143 billion (Siemens 2026, p.14).  \n\n- The same total backlog is reiterated in the consolidated financial statements, which state that “order backlog totaled €143 billion” as of September 30 2026 (Siemens 2026, p.80).  \n\n- Siemens also reported a separate figure that excludes the Siemens Healthineers business: the backlog “excluding Siemens Healthineers totaled €103 billion” as of the same date (Siemens 2026, p.22).  \n\nThus, the overall Siemens order backlog at fiscal-year-end 2026 was €143 billion, while the backlog after stripping out the Healthineers segment was €103 billion.",
+   "page_as_given_right": true,
+   "page_right": true
   },
   {
    "id": "siemens-26-fairvalue",
    "question": "What was the total of Siemens' financial assets measured at fair value as of September 30, 2026?",
    "expected": "€10,682 million",
-   "answer": "Siemens reported total financial assets measured at fair value of **€10,682 million** as of 30 September 2026 (€6,330 m Level 1 + €1,329 m Level 2 + €3,022 m Level 3)(Siemens, p.66).",
+   "answer": "Siemens reported total financial assets measured at fair value of **€10,682 million** as of 30 September 2026 (€6,330 m Level 1 + €1,329 m Level 2 + €3,022 m Level 3)(Siemens, p.67).",
    "seconds": 3.3,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Siemens, p.66)",
+     "text": "(Siemens, p.67)",
      "pages_ok": true,
      "missing": []
     }
@@ -86,7 +98,10 @@
    "usage": {
     "input_tokens": 9695,
     "output_tokens": 361
-   }
+   },
+   "answer_as_given": "Siemens reported total financial assets measured at fair value of **€10,682 million** as of 30 September 2026 (€6,330 m Level 1 + €1,329 m Level 2 + €3,022 m Level 3)(Siemens, p.66).",
+   "page_as_given_right": false,
+   "page_right": true
   },
   {
    "id": "siemens-26-substances",
@@ -107,7 +122,10 @@
    "usage": {
     "input_tokens": 9807,
     "output_tokens": 275
-   }
+   },
+   "answer_as_given": "Siemens aims to phase out the selected substances of concern in **100 % of its relevant products** by 2030 (Siemens, p.183).",
+   "page_as_given_right": true,
+   "page_right": true
   },
   {
    "id": "siemens-26-skeleton",
@@ -122,20 +140,23 @@
    "usage": {
     "input_tokens": 8685,
     "output_tokens": 326
-   }
+   },
+   "answer_as_given": "The retrieved excerpts do not cover this.",
+   "page_as_given_right": false,
+   "page_right": false
   },
   {
    "id": "infineon-26-dividend",
    "question": "What dividend per share does Infineon propose for the 2026 fiscal year?",
    "expected": "€0.38",
-   "answer": "Infineon proposes a dividend of **€0.38 per share** for the 2026 fiscal year. (Infineon 2026, p.68) (Infineon 2026, p.214) (Infineon 2026, p.3)",
+   "answer": "Infineon proposes a dividend of **€0.38 per share** for the 2026 fiscal year. (Infineon 2026, p.70) (Infineon 2026, p.214) (Infineon 2026, p.5)",
    "seconds": 4.8,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Infineon 2026, p.68)",
+     "text": "(Infineon 2026, p.70)",
      "pages_ok": true,
      "missing": []
     },
@@ -145,7 +166,7 @@
      "missing": []
     },
     {
-     "text": "(Infineon 2026, p.3)",
+     "text": "(Infineon 2026, p.5)",
      "pages_ok": true,
      "missing": []
     }
@@ -153,20 +174,23 @@
    "usage": {
     "input_tokens": 9588,
     "output_tokens": 416
-   }
+   },
+   "answer_as_given": "Infineon proposes a dividend of **€0.38 per share** for the 2026 fiscal year. (Infineon 2026, p.68) (Infineon 2026, p.214) (Infineon 2026, p.3)",
+   "page_as_given_right": true,
+   "page_right": true
   },
   {
    "id": "infineon-26-margin",
    "question": "What Segment Result Margin did Infineon achieve in the 2026 fiscal year?",
    "expected": "19.7 percent",
-   "answer": "Infineon’s overall Segment Result Margin for the 2026 fiscal year was 19.7 percent (Infineon, p.4; Infineon, p.48; Infineon, p.190).",
+   "answer": "Infineon’s overall Segment Result Margin for the 2026 fiscal year was 19.7 percent (Infineon, p.4; Infineon, p.50; Infineon, p.191).",
    "seconds": 8.2,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Infineon, p.4; Infineon, p.48; Infineon, p.190)",
+     "text": "(Infineon, p.4; Infineon, p.50; Infineon, p.191)",
      "pages_ok": true,
      "missing": []
     }
@@ -174,7 +198,10 @@
    "usage": {
     "input_tokens": 9164,
     "output_tokens": 588
-   }
+   },
+   "answer_as_given": "Infineon’s overall Segment Result Margin for the 2026 fiscal year was 19.7 percent (Infineon, p.4; Infineon, p.48; Infineon, p.190).",
+   "page_as_given_right": true,
+   "page_right": true
   },
   {
    "id": "infineon-26-osram",
@@ -195,7 +222,10 @@
    "usage": {
     "input_tokens": 9337,
     "output_tokens": 318
-   }
+   },
+   "answer_as_given": "Infineon acquired the non-optical analog and mixed-signal sensor portfolio from **ams OSRAM AG** in the 2026 fiscal year (Infineon, p.9).",
+   "page_as_given_right": true,
+   "page_right": true
   },
   {
    "id": "infineon-26-compliance",
@@ -221,7 +251,10 @@
    "usage": {
     "input_tokens": 8774,
     "output_tokens": 362
-   }
+   },
+   "answer_as_given": "The responsibility for the Anti-Corruption Policy and all related compliance policies rests with **Infineon’s Chief Compliance Officer**(Infineon, p.179). The Chief Compliance Officer also leads the development and operation of the global compliance management system and reports to the CFO(Infineon, p.92).",
+   "page_as_given_right": false,
+   "page_right": false
   },
   {
    "id": "infineon-26-lticap",
@@ -242,7 +275,10 @@
    "usage": {
     "input_tokens": 9860,
     "output_tokens": 443
-   }
+   },
+   "answer_as_given": "The profit (before tax) from Infineon’s performance shares is capped at **250 percent of the respective LTI grant amount** (cap) (Infineon 2026, p.280).",
+   "page_as_given_right": true,
+   "page_right": true
   },
   {
    "id": "senergy-26-dividend",
@@ -273,7 +309,10 @@
    "usage": {
     "input_tokens": 8898,
     "output_tokens": 415
-   }
+   },
+   "answer_as_given": "Siemens Energy proposes a dividend of **€2.30 per share** for fiscal year 2026(SiemensEnergy, p.15)(SiemensEnergy, p.157).  The proposal is to be presented to the Shareholders’ Meeting on 25 February 2027 and corresponds to an expected total payment of about €1.9 billion(SiemensEnergy, p.16).",
+   "page_as_given_right": true,
+   "page_right": true
   },
   {
    "id": "senergy-26-backlog",
@@ -294,7 +333,10 @@
    "usage": {
     "input_tokens": 8947,
     "output_tokens": 598
-   }
+   },
+   "answer_as_given": "Siemens Energy’s order backlog stood at **€164 billion** at the close of fiscal 2026 (Siemens Energy, p.15).",
+   "page_as_given_right": true,
+   "page_right": true
   },
   {
    "id": "senergy-26-tax",
@@ -315,20 +357,23 @@
    "usage": {
     "input_tokens": 9642,
     "output_tokens": 322
-   }
+   },
+   "answer_as_given": "Siemens Energy recorded income-tax expenses of **€1,318 million** in fiscal year 2026 (SiemensEnergy, p.143).",
+   "page_as_given_right": true,
+   "page_right": true
   },
   {
    "id": "senergy-26-goodwill",
    "question": "What was the carrying amount of Siemens Energy's goodwill at the end of fiscal year 2026?",
    "expected": "€9,493 million",
-   "answer": "Siemens Energy’s goodwill carrying amount was €9,493 million at 30 September 2026, i.e., at the end of fiscal year 2026. (SiemensEnergy 2026, p.188)",
+   "answer": "Siemens Energy’s goodwill carrying amount was €9,493 million at 30 September 2026, i.e., at the end of fiscal year 2026. (SiemensEnergy 2026, p.189)",
    "seconds": 3.1,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(SiemensEnergy 2026, p.188)",
+     "text": "(SiemensEnergy 2026, p.189)",
      "pages_ok": true,
      "missing": []
     }
@@ -336,7 +381,10 @@
    "usage": {
     "input_tokens": 9990,
     "output_tokens": 386
-   }
+   },
+   "answer_as_given": "Siemens Energy’s goodwill carrying amount was €9,493 million at 30 September 2026, i.e., at the end of fiscal year 2026. (SiemensEnergy 2026, p.188)",
+   "page_as_given_right": false,
+   "page_right": true
   },
   {
    "id": "senergy-26-mansilla",
@@ -351,7 +399,10 @@
    "usage": {
     "input_tokens": 10144,
     "output_tokens": 151
-   }
+   },
+   "answer_as_given": "The retrieved excerpts do not cover this.",
+   "page_as_given_right": false,
+   "page_right": false
   }
  ]
 }

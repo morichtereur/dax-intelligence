@@ -726,12 +726,12 @@
    {
     "start": 1327,
     "end": 1348,
-    "text": "(Mercedes 2025, p.69)",
+    "text": "(Mercedes 2025, p.70)",
     "refs": [
      {
       "company": "Mercedes",
       "year": "2025",
-      "page": 69,
+      "page": 70,
       "page_ok": true
      }
     ],
@@ -812,12 +812,12 @@
    {
     "start": 4016,
     "end": 4028,
-    "text": "(BMW, p.285)",
+    "text": "(BMW, p.284)",
     "refs": [
      {
       "company": "BMW",
       "year": null,
-      "page": 285,
+      "page": 284,
       "page_ok": true
      }
     ],
@@ -826,12 +826,28 @@
     "verified": true
    }
   ],
-  "answer": "**BMW – framing of EV-related investment costs**\n\n- The BMW Group embeds EV spending within its long-term corporate plan and its impairment-test assumptions.  It explicitly forecasts “the required level of expenditure on research and development with regard to vehicle models with battery-powered electric drives, the scale of investments in resource-saving production facilities … and the cost of converting production processes from fossil fuels to renewable energy sources” (BMW, p.284).  \n- EV investment is presented as one of several macro- and sustainability-related assumptions (market share, macro-economic variables, climate-related factors) that drive the cash-flow forecasts used for impairment testing (BMW, p.284).  \n- The discussion is qualitative; no absolute € amount is disclosed, and the focus is on the *type* of cost (R&D, plant conversion, efficiency upgrades) and its impact on the discounted cash-flow model (discount rates, WACC) (BMW, p.284-285).  \n\n**Mercedes-Benz – framing of EV-related investment costs**\n\n- Mercedes-Benz reports concrete capital-expenditure figures.  Property, plant and equipment (PP&E) investments rose to **€5.5 bn in 2025**, up 36 % from 2024, with the bulk directed at “the introduction of derivatives of the two new drive-flexible (MMA) and electric (MB.EA) architectures” (Mercedes 2025, p.69).  \n- In 2024, PP&E investments were **€4.0 bn**, and the report notes that the increase “focused on the introduction of derivatives of the two new drive-flexible (MMA) and electric (MB.EA) architectures” (Mercedes 2024, p.51).  \n- R&D spending is shown in monetary terms; while total R&D fell slightly, the *capitalisation rate* rose to 43 % as “the increase … was again focused on the development of new architectures geared towards electromobility” (Mercedes 2024, p.51).  \n- EV investment is thus framed as a specific line-item increase in PP&E and as a higher share of capitalised development costs, linked to concrete architecture programs and the electrification of vans (Mercedes 2024, p.51; Mercedes 2025, p.69).  \n\n**Key similarities**\n\n- Both companies tie EV investment to *new vehicle architectures* (BMW’s battery-electric models; Mercedes-Benz’s MMA and MB.EA platforms).  \n- Sustainability considerations appear in both narratives: BMW references “resource-saving production facilities” and conversion to renewable energy; Mercedes-Benz highlights “green charging” and the use of renewable electricity in its charging network (Mercedes 2024, p.146-147).  \n\n**Key differences**\n\n| Aspect | BMW | Mercedes-Benz |\n|--------|-----|----------------|\n| **Quantitative disclosure** | No absolute € figure; costs described qualitatively within impairment-test assumptions. | Provides explicit € amounts for PP&E (€4.0 bn → €5.5 bn) and R&D capitalisation, showing year-over-year change. |\n| **Analytical context** | Embedded in cash-flow and discount-rate methodology for impairment testing; linked to broader macro- and ESG assumptions. | Presented as a standalone capital-expenditure line, linked to “introduction of…electric architectures” and to increased capitalisation of development costs. |\n| **Cost categories highlighted** | R&D expenditure, plant-conversion costs, resource-saving investments, leasing-portfolio impact. | PP&E additions, capitalised development costs, specific vehicle architecture programmes; charging-network investments discussed elsewhere but not as part of the same cost line. |\n| **Narrative tone** | Emphasises *planning assumptions* and *risk-adjusted valuation* (e.g., WACC, sensitivity analysis). | Emphasises *investment growth* and *strategic focus* on electrification (percentage increase, architecture names). |\n\n**Notable outlier**\n\n- BMW’s discussion of EV investment is uniquely framed within the *impairment-testing* process, including detailed discount-rate assumptions (13.7 % for Automotive CGU) and sensitivity analysis, a level of financial-modeling detail not present in Mercedes-Benz’s investment narrative (BMW, p.285).  \n\n**Overall assessment**\n\nBMW treats EV investment costs as part of a broader set of assumptions that affect the valuation of cash-generating units, without giving absolute spend figures. Mercedes-Benz, by contrast, quantifies EV-related spend, shows a clear upward trajectory year-over-year, and ties the increase directly to specific electric-drive architectures and higher capitalisation of development costs. This results in a more concrete, growth-oriented framing for Mercedes-Benz versus BMW’s risk-adjusted, assumption-driven framing.",
+  "answer": "**BMW – framing of EV-related investment costs**\n\n- The BMW Group embeds EV spending within its long-term corporate plan and its impairment-test assumptions.  It explicitly forecasts “the required level of expenditure on research and development with regard to vehicle models with battery-powered electric drives, the scale of investments in resource-saving production facilities … and the cost of converting production processes from fossil fuels to renewable energy sources” (BMW, p.284).  \n- EV investment is presented as one of several macro- and sustainability-related assumptions (market share, macro-economic variables, climate-related factors) that drive the cash-flow forecasts used for impairment testing (BMW, p.284).  \n- The discussion is qualitative; no absolute € amount is disclosed, and the focus is on the *type* of cost (R&D, plant conversion, efficiency upgrades) and its impact on the discounted cash-flow model (discount rates, WACC) (BMW, p.284-285).  \n\n**Mercedes-Benz – framing of EV-related investment costs**\n\n- Mercedes-Benz reports concrete capital-expenditure figures.  Property, plant and equipment (PP&E) investments rose to **€5.5 bn in 2025**, up 36 % from 2024, with the bulk directed at “the introduction of derivatives of the two new drive-flexible (MMA) and electric (MB.EA) architectures” (Mercedes 2025, p.70).  \n- In 2024, PP&E investments were **€4.0 bn**, and the report notes that the increase “focused on the introduction of derivatives of the two new drive-flexible (MMA) and electric (MB.EA) architectures” (Mercedes 2024, p.51).  \n- R&D spending is shown in monetary terms; while total R&D fell slightly, the *capitalisation rate* rose to 43 % as “the increase … was again focused on the development of new architectures geared towards electromobility” (Mercedes 2024, p.51).  \n- EV investment is thus framed as a specific line-item increase in PP&E and as a higher share of capitalised development costs, linked to concrete architecture programs and the electrification of vans (Mercedes 2024, p.51; Mercedes 2025, p.69).  \n\n**Key similarities**\n\n- Both companies tie EV investment to *new vehicle architectures* (BMW’s battery-electric models; Mercedes-Benz’s MMA and MB.EA platforms).  \n- Sustainability considerations appear in both narratives: BMW references “resource-saving production facilities” and conversion to renewable energy; Mercedes-Benz highlights “green charging” and the use of renewable electricity in its charging network (Mercedes 2024, p.146-147).  \n\n**Key differences**\n\n| Aspect | BMW | Mercedes-Benz |\n|--------|-----|----------------|\n| **Quantitative disclosure** | No absolute € figure; costs described qualitatively within impairment-test assumptions. | Provides explicit € amounts for PP&E (€4.0 bn → €5.5 bn) and R&D capitalisation, showing year-over-year change. |\n| **Analytical context** | Embedded in cash-flow and discount-rate methodology for impairment testing; linked to broader macro- and ESG assumptions. | Presented as a standalone capital-expenditure line, linked to “introduction of…electric architectures” and to increased capitalisation of development costs. |\n| **Cost categories highlighted** | R&D expenditure, plant-conversion costs, resource-saving investments, leasing-portfolio impact. | PP&E additions, capitalised development costs, specific vehicle architecture programmes; charging-network investments discussed elsewhere but not as part of the same cost line. |\n| **Narrative tone** | Emphasises *planning assumptions* and *risk-adjusted valuation* (e.g., WACC, sensitivity analysis). | Emphasises *investment growth* and *strategic focus* on electrification (percentage increase, architecture names). |\n\n**Notable outlier**\n\n- BMW’s discussion of EV investment is uniquely framed within the *impairment-testing* process, including detailed discount-rate assumptions (13.7 % for Automotive CGU) and sensitivity analysis, a level of financial-modeling detail not present in Mercedes-Benz’s investment narrative (BMW, p.284).  \n\n**Overall assessment**\n\nBMW treats EV investment costs as part of a broader set of assumptions that affect the valuation of cash-generating units, without giving absolute spend figures. Mercedes-Benz, by contrast, quantifies EV-related spend, shows a clear upward trajectory year-over-year, and ties the increase directly to specific electric-drive architectures and higher capitalisation of development costs. This results in a more concrete, growth-oriented framing for Mercedes-Benz versus BMW’s risk-adjusted, assumption-driven framing.",
   "citations": [
    {
     "company": "BMW",
     "year": null,
     "page": 284,
+    "page_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "company": "Mercedes",
+    "year": "2025",
+    "page": 70,
+    "page_ok": true,
+    "missing": [],
+    "verified": true
+   },
+   {
+    "company": "Mercedes",
+    "year": "2024",
+    "page": 51,
     "page_ok": true,
     "missing": [],
     "verified": true
@@ -847,23 +863,7 @@
    {
     "company": "Mercedes",
     "year": "2024",
-    "page": 51,
-    "page_ok": true,
-    "missing": [],
-    "verified": true
-   },
-   {
-    "company": "Mercedes",
-    "year": "2024",
     "page": 146,
-    "page_ok": true,
-    "missing": [],
-    "verified": true
-   },
-   {
-    "company": "BMW",
-    "year": null,
-    "page": 285,
     "page_ok": true,
     "missing": [],
     "verified": true
@@ -1094,12 +1094,12 @@
    {
     "start": 484,
     "end": 506,
-    "text": "(Infineon 2025, p.114)",
+    "text": "(Infineon 2025, p.115)",
     "refs": [
      {
       "company": "Infineon",
       "year": "2025",
-      "page": 114,
+      "page": 115,
       "page_ok": true
      }
     ],
@@ -1136,11 +1136,13 @@
      }
     ],
     "pages_ok": true,
-    "missing": [],
-    "verified": true
+    "missing": [
+     "10 000"
+    ],
+    "verified": false
    }
   ],
-  "answer": "**Companies that disclosed structural cost-reduction programmes**\n\n- **Infineon** – introduced the Group-wide “Step Up” structural improvement programme, explicitly aimed at “a targeted, sustainable improvement of its cost structure” and the associated restructuring and closure costs (Infineon 2024, p.112). The same programme was referenced in the 2025 report, where restructuring costs of €139 million were reported as “directly related to measures within the ‘Step Up’ framework” (Infineon 2025, p.114).\n\n- **Volkswagen Group** – outlined a “TOP 10” programme that includes “cost work” and “cost programmes” across brands, together with a “structural realignment” of business operations and collective-bargaining arrangements. The guidance states that the Group aims to achieve net annual cost savings of more than €6 billion by 2030, driven by these structural cost-reduction initiatives (VW 2025, p.8).\n\n- **SAP** – reported a company-wide restructuring programme launched in January 2024, designed to “materially change the scope of one of our businesses” and to reduce costs. The programme affected around 10 000 positions and generated restructuring expenses of roughly €3.2 billion, with most costs recognised in 2024 (SAP 2025, p.242).\n\n**Similarities**\n\n- All three firms tie the programmes to **explicit cost-structure improvement** goals and quantify the associated restructuring or closure expenses.  \n- Each disclosure links the programme to **centralised, group-wide governance** (Infineon’s “Step Up”, VW’s TOP 10, SAP’s company-wide restructuring) rather than isolated site-level actions.  \n- The reports cite **specific financial impacts** (e.g., €232 million in 2024 for Infineon, €139 million in 2025 for Infineon, €3.2 billion in total for SAP, €1 billion saved in FY 2025 for VW) to demonstrate the programmes’ materiality.\n\n**Differences**\n\n- **Naming and framing**: Infineon uses the term *“structural improvement program”*; VW refers to *“TOP 10 programme”* and *“cost work”*; SAP calls it a *“restructuring programme”* and later a *“workforce optimisation programme”*.  \n- **Scope of measures**: Infineon focuses on manufacturing productivity, portfolio management, pricing excellence, and central-function efficiency. VW’s TOP 10 combines product-portfolio expansion, brand-level cost work, and collective-bargaining realignment. SAP’s restructuring centres on organisational redesign and workforce reduction, with a strong emphasis on severance and share-based payment costs.  \n- **Time horizon**: Infineon’s “Step Up” is presented as an ongoing, multi-year effort (2024-2025). VW frames its cost-saving target through 2030, with interim FY 2025 milestones. SAP’s programme is described as having been launched in 2024 and largely executed by early 2025.\n\n**Notable outliers**\n\n- **Siemens Energy** and **Merck** discuss “structural changes” or “efficiency-improvement programmes” (e.g., Siemens Energy’s reference to adapting cost structures amid market trends, Merck’s efficiency programmes) but do **not disclose a named, formal cost-reduction programme** with quantified restructuring costs. Consequently, they are excluded from the list of companies that disclosed explicit structural cost-reduction programmes.",
+  "answer": "**Companies that disclosed structural cost-reduction programmes**\n\n- **Infineon** – introduced the Group-wide “Step Up” structural improvement programme, explicitly aimed at “a targeted, sustainable improvement of its cost structure” and the associated restructuring and closure costs (Infineon 2024, p.112). The same programme was referenced in the 2025 report, where restructuring costs of €139 million were reported as “directly related to measures within the ‘Step Up’ framework” (Infineon 2025, p.115).\n\n- **Volkswagen Group** – outlined a “TOP 10” programme that includes “cost work” and “cost programmes” across brands, together with a “structural realignment” of business operations and collective-bargaining arrangements. The guidance states that the Group aims to achieve net annual cost savings of more than €6 billion by 2030, driven by these structural cost-reduction initiatives (VW 2025, p.8).\n\n- **SAP** – reported a company-wide restructuring programme launched in January 2024, designed to “materially change the scope of one of our businesses” and to reduce costs. The programme affected around 10 000 positions and generated restructuring expenses of roughly €3.2 billion, with most costs recognised in 2024 (SAP 2025, p.242).\n\n**Similarities**\n\n- All three firms tie the programmes to **explicit cost-structure improvement** goals and quantify the associated restructuring or closure expenses.  \n- Each disclosure links the programme to **centralised, group-wide governance** (Infineon’s “Step Up”, VW’s TOP 10, SAP’s company-wide restructuring) rather than isolated site-level actions.  \n- The reports cite **specific financial impacts** (e.g., €232 million in 2024 for Infineon, €139 million in 2025 for Infineon, €3.2 billion in total for SAP, €1 billion saved in FY 2025 for VW) to demonstrate the programmes’ materiality.\n\n**Differences**\n\n- **Naming and framing**: Infineon uses the term *“structural improvement program”*; VW refers to *“TOP 10 programme”* and *“cost work”*; SAP calls it a *“restructuring programme”* and later a *“workforce optimisation programme”*.  \n- **Scope of measures**: Infineon focuses on manufacturing productivity, portfolio management, pricing excellence, and central-function efficiency. VW’s TOP 10 combines product-portfolio expansion, brand-level cost work, and collective-bargaining realignment. SAP’s restructuring centres on organisational redesign and workforce reduction, with a strong emphasis on severance and share-based payment costs.  \n- **Time horizon**: Infineon’s “Step Up” is presented as an ongoing, multi-year effort (2024-2025). VW frames its cost-saving target through 2030, with interim FY 2025 milestones. SAP’s programme is described as having been launched in 2024 and largely executed by early 2025.\n\n**Notable outliers**\n\n- **Siemens Energy** and **Merck** discuss “structural changes” or “efficiency-improvement programmes” (e.g., Siemens Energy’s reference to adapting cost structures amid market trends, Merck’s efficiency programmes) but do **not disclose a named, formal cost-reduction programme** with quantified restructuring costs. Consequently, they are excluded from the list of companies that disclosed explicit structural cost-reduction programmes.",
   "citations": [
    {
     "company": "Infineon",
@@ -1153,7 +1155,7 @@
    {
     "company": "Infineon",
     "year": "2025",
-    "page": 114,
+    "page": 115,
     "page_ok": true,
     "missing": [],
     "verified": true
@@ -1171,8 +1173,10 @@
     "year": "2025",
     "page": 242,
     "page_ok": true,
-    "missing": [],
-    "verified": true
+    "missing": [
+     "10 000"
+    ],
+    "verified": false
    }
   ],
   "usage": {

@@ -4,8 +4,9 @@ import re
 from dotenv import load_dotenv
 
 from app.branding import COMPANIES
-from app.figures import missing_figures
+from app.figures import figures, missing_figures
 from app.provider import get_provider
+from pipeline.chunking import split_by_page
 
 load_dotenv()
 
@@ -129,7 +130,7 @@ Excerpts:
         model=MODEL,
         max_tokens=1500,
     )
-    return {"text": tidy(completion.text), "usage": completion.usage}
+    return {"text": exact_pages(tidy(completion.text), chunks), "usage": completion.usage}
 
 
 def _pages_by_company(chunks: list[dict]) -> dict[str, dict[str, list[tuple[int, int]]]]:
@@ -202,24 +203,73 @@ def _resolve(raw_company: str, year: str | None, page: int, pages_by_company: di
     return resolved, verified
 
 
+def _covering(ref: tuple[str | None, str | None, int], chunks: list[dict]) -> list[dict]:
+    """The excerpts that reach the page of one resolved reference."""
+    company, year, page = ref
+    return [
+        c for c in chunks
+        if c["company"] == company
+        and (year is None or str(c.get("year") or "") == year)
+        and int(c["approx_page"]) - 1 <= page <= int(c.get("end_page") or c["approx_page"]) + 1
+    ]
+
+
 def _excerpt_text(refs: list[tuple[str | None, str | None, int]], chunks: list[dict]) -> str:
-    """Text of every excerpt that covers one of the resolved references."""
-    return "\n".join(
-        c["text"] for c in chunks
-        if any(
-            c["company"] == company
-            and (year is None or str(c.get("year") or "") == year)
-            and int(c["approx_page"]) - 1 <= page <= int(c.get("end_page") or c["approx_page"]) + 1
-            for company, year, page in refs
-        )
-    )
+    """What stands on the cited pages, as far as the excerpts show it. An excerpt
+    without page breaks (an index built before they were kept) counts as a whole."""
+    texts = []
+    for ref in refs:
+        for c in _covering(ref, chunks):
+            texts.append(split_by_page(c["text"], c["page_breaks"]).get(ref[2], "") if c.get("page_breaks") else c["text"])
+    return "\n".join(texts)
+
+
+def exact_pages(answer: str, chunks: list[dict]) -> str:
+    """The answer with every citation moved to the page that prints the figure.
+
+    An excerpt spans two or three pages, and the model tends to name the first one.
+    Which page prints the figure is a lookup, so code does it: if the cited page
+    lacks a figure and another page of the same excerpt prints all of them, the
+    nearest such page is cited instead. Statements without a figure keep the
+    page the model gave."""
+    pages_by_company = _pages_by_company(chunks)
+    lines = []
+    for line in answer.split("\n"):
+        out, done, claim = "", 0, ""
+        for m in CITATION_RE.finditer(line):
+            between = line[done:m.start()]
+            # "(A, p.1)(A, p.7)" backs one claim, so the second keeps the first one's.
+            claim = between if re.search(r"\w", between) else claim
+            text = m.group(0)
+            for raw, year, page in references(text):
+                company, page_ok = _resolve(raw, year, page, pages_by_company)
+                better = _page_with(claim, (company, year, page), chunks) if page_ok else page
+                if better != page:
+                    text = re.sub(rf"(\bpp?\.\s*~?){page}\b(\s*[-–]\s*\d+)?", rf"\g<1>{better}", text, count=1)
+            out += between + text
+            done = m.end()
+        lines.append(out + line[done:])
+    return "\n".join(lines)
+
+
+def _page_with(claim: str, ref: tuple[str | None, str | None, int], chunks: list[dict]) -> int:
+    """The page nearest to the cited one that prints every figure of the claim."""
+    page = ref[2]
+    if not figures(claim):
+        return page
+    pages: dict[int, str] = {}
+    for c in _covering(ref, chunks):
+        for number, text in split_by_page(c["text"], c.get("page_breaks") or "").items() if c.get("page_breaks") else ():
+            pages[number] = pages.get(number, "") + "\n" + text
+    fits = [p for p, text in pages.items() if not missing_figures(claim, text)]
+    return min(fits, key=lambda p: (abs(p - page), p)) if fits else page
 
 
 def check_citations(answer: str, chunks: list[dict]) -> list[dict]:
     """One record per pair of brackets, in order, with two verdicts:
 
     - every cited page was among the excerpts the model was given
-    - every figure in the cited text stands in those excerpts (app/figures.py)
+    - every figure in the cited text stands on those pages (app/figures.py)
 
     The cited text runs from the previous citation, or the start of the line, up
     to this one. With several pages in one pair of brackets, or several brackets in
@@ -264,7 +314,7 @@ def check_citations(answer: str, chunks: list[dict]) -> list[dict]:
 
 def verify_citations(answer: str, chunks: list[dict]) -> list[dict]:
     """The checks above, collected per cited page. This is a comparison with the
-    excerpts, not a second model's opinion. A page is "verified" only if it was
+    pages, not a second model's opinion. A page is "verified" only if it was
     retrieved and no figure cited to it is missing there."""
     by_page: dict[tuple, dict] = {}
     for citation in check_citations(answer, chunks):
@@ -312,8 +362,8 @@ def highlight_citations(answer: str, chunks: list[dict]) -> str:
         verdict = next(verdicts)
         cls = "cite-ok" if verdict["verified"] else "cite-flag"
         why = "page not among the excerpts" if not verdict["pages_ok"] else (
-            f"not in the cited excerpt: {', '.join(verdict['missing'])}" if verdict["missing"]
-            else "page and figures found in the excerpt")
+            f"not on the cited page: {', '.join(verdict['missing'])}" if verdict["missing"]
+            else "figures found on the cited page")
         return f'<span class="{cls}" title="{_html.escape(why)}">{m.group(0)}</span>'
 
     blocks = []

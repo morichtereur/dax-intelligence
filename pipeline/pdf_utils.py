@@ -5,6 +5,7 @@ opening a persistent ChromaDB client just to cut a PDF.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
@@ -60,6 +61,11 @@ def extract_section(pdf_path: Path, start_page: int, end_page: int, output_path:
           f"({end_page - start_page + 1} pages) -> {output_path.name}")
 
 
+def named_characters(text: str) -> str:
+    """Characters that come back by code, "all/uni00ADelectric" where the page prints "all-electric"."""
+    return re.sub(r"/uni([0-9A-F]{4})", lambda m: "-" if m[1] == "00AD" else chr(int(m[1], 16)), text)
+
+
 def extract_text_by_page(pdf_path: Path, ocr_cache: Path | None = None) -> list[dict]:
     """One record per page with text. Pages whose text layer is gibberish are
     OCRed ("method": "ocr"). Without tesseract installed they are left out
@@ -68,7 +74,7 @@ def extract_text_by_page(pdf_path: Path, ocr_cache: Path | None = None) -> list[
     can_ocr = ocr_available()
     pages = []
     for i, page in enumerate(reader.pages):
-        text, method = page.extract_text() or "", "text"
+        text, method = named_characters(page.extract_text() or ""), "text"
         if not text.strip():
             continue
         if not is_readable(text):

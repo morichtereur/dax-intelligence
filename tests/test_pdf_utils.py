@@ -39,3 +39,9 @@ def test_extract_section_rejects_out_of_range_pages(make_pdf, tmp_path):
     import pytest
     with pytest.raises(ValueError):
         extract_section(full, start_page=1, end_page=5, output_path=trimmed)
+
+
+def test_characters_returned_by_code_are_restored():
+    from pdf_utils import named_characters
+
+    assert named_characters("all/uni00ADelectric, see /uni2197 Glossary") == "all-electric, see \u2197 Glossary"

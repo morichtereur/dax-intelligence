@@ -1,0 +1,184 @@
+{
+ "_readme": "Questions on reports published after the search was built. Rules in holdout_2026.md. 'from' says how the page was chosen.",
+ "questions": [
+  {
+   "id": "siemens-26-dividend",
+   "company": "Siemens",
+   "year": "2026",
+   "question": "What dividend per share does Siemens propose for fiscal 2026?",
+   "answer": "€5.50",
+   "evidence": [
+    "dividend",
+    "5\\.50"
+   ],
+   "from": "headline"
+  },
+  {
+   "id": "siemens-26-backlog",
+   "company": "Siemens",
+   "year": "2026",
+   "question": "How high was the Siemens order backlog at the end of fiscal 2026?",
+   "answer": "€143 billion",
+   "evidence": [
+    "order backlog",
+    "143 billion"
+   ],
+   "from": "headline"
+  },
+  {
+   "id": "siemens-26-fairvalue",
+   "company": "Siemens",
+   "year": "2026",
+   "question": "What was the total of Siemens' financial assets measured at fair value as of September 30, 2026?",
+   "answer": "€10,682 million",
+   "evidence": [
+    "financial assets measured at fair value",
+    "10,682"
+   ],
+   "from": "drawn, p.67"
+  },
+  {
+   "id": "siemens-26-substances",
+   "company": "Siemens",
+   "year": "2026",
+   "question": "In what share of relevant products does Siemens aim to phase out selected substances of concern by 2030?",
+   "answer": "100%",
+   "evidence": [
+    "phase out selected substances of concern",
+    "100%"
+   ],
+   "from": "drawn, p.184"
+  },
+  {
+   "id": "siemens-26-skeleton",
+   "company": "Siemens",
+   "year": "2026",
+   "question": "With which company did Siemens agree a strategic investment and exclusive partnership for the data center market in fiscal 2026?",
+   "answer": "Skeleton Technologies",
+   "evidence": [
+    "Skeleton Technologies",
+    "partnership"
+   ],
+   "from": "drawn, p.283"
+  },
+  {
+   "id": "infineon-26-dividend",
+   "company": "Infineon",
+   "year": "2026",
+   "question": "What dividend per share does Infineon propose for the 2026 fiscal year?",
+   "answer": "€0.38",
+   "evidence": [
+    "dividend",
+    "0\\.38"
+   ],
+   "from": "headline"
+  },
+  {
+   "id": "infineon-26-margin",
+   "company": "Infineon",
+   "year": "2026",
+   "question": "What Segment Result Margin did Infineon achieve in the 2026 fiscal year?",
+   "answer": "19.7 percent",
+   "evidence": [
+    "Segment Result Margin",
+    "19\\.7"
+   ],
+   "from": "headline"
+  },
+  {
+   "id": "infineon-26-osram",
+   "company": "Infineon",
+   "year": "2026",
+   "question": "From which company did Infineon acquire non-optical analog and mixed-signal sensor businesses in the 2026 fiscal year?",
+   "answer": "ams OSRAM",
+   "evidence": [
+    "ams OSRAM",
+    "non-?optical"
+   ],
+   "from": "drawn, p.74"
+  },
+  {
+   "id": "infineon-26-compliance",
+   "company": "Infineon",
+   "year": "2026",
+   "question": "Who at Infineon is responsible for compliance policies such as the Anti-Corruption Policy?",
+   "answer": "Chief Compliance Officer",
+   "evidence": [
+    "Anti-Corruption Policy",
+    "Chief Compliance Officer"
+   ],
+   "from": "drawn, p.180"
+  },
+  {
+   "id": "infineon-26-lticap",
+   "company": "Infineon",
+   "year": "2026",
+   "question": "At what percentage of the grant amount is the profit from Infineon's performance shares capped?",
+   "answer": "250 percent",
+   "evidence": [
+    "performance shares",
+    "250 percent"
+   ],
+   "from": "drawn, p.280"
+  },
+  {
+   "id": "senergy-26-dividend",
+   "company": "SiemensEnergy",
+   "year": "2026",
+   "question": "What dividend per share does Siemens Energy propose for fiscal year 2026?",
+   "answer": "€2.30",
+   "evidence": [
+    "dividend",
+    "2\\.30"
+   ],
+   "from": "headline"
+  },
+  {
+   "id": "senergy-26-backlog",
+   "company": "SiemensEnergy",
+   "year": "2026",
+   "question": "How high was the Siemens Energy order backlog at the end of fiscal 2026?",
+   "answer": "€164 billion",
+   "evidence": [
+    "order backlog",
+    "164"
+   ],
+   "from": "headline"
+  },
+  {
+   "id": "senergy-26-tax",
+   "company": "SiemensEnergy",
+   "year": "2026",
+   "question": "How high were Siemens Energy's income tax expenses in fiscal year 2026?",
+   "answer": "€1,318 million",
+   "evidence": [
+    "income tax",
+    "1,318"
+   ],
+   "from": "drawn, p.143"
+  },
+  {
+   "id": "senergy-26-goodwill",
+   "company": "SiemensEnergy",
+   "year": "2026",
+   "question": "What was the carrying amount of Siemens Energy's goodwill at the end of fiscal year 2026?",
+   "answer": "€9,493 million",
+   "evidence": [
+    "goodwill",
+    "9,493"
+   ],
+   "from": "drawn, p.146"
+  },
+  {
+   "id": "senergy-26-mansilla",
+   "company": "SiemensEnergy",
+   "year": "2026",
+   "question": "What equity interest does Siemens Energy hold in Sistemas Energéticos Mansilla?",
+   "answer": "78%",
+   "evidence": [
+    "Mansilla[^/]{0,80}/ Spain 78"
+   ],
+   "from": "drawn, p.180"
+  }
+ ]
+}

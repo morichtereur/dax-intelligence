@@ -15,5 +15,10 @@ result is recorded.
 **Questions.** Fifteen, five per report. They are written from the pages of the report. The search is
 not used to find or choose them. Each has one answer that is printed in the report.
 
+How the pages were chosen, added on 23 December 2026 before the run: two questions per report ask for
+headline figures from the management report, like most of the 53. The other three come from pages
+drawn at random (`random.Random(2026).sample`, pages with more than 1,500 characters), in the order
+drawn, skipping pages without a single clear fact. Skipped: Siemens Energy p.39 and p.91.
+
 **One run.** The model is asked once per question. The result is published whatever it is. If a
 question turns out to be wrong, it stays in the list with a note, and both counts are shown.

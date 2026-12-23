@@ -70,6 +70,22 @@ def summary(rows: list[dict]) -> dict:
     }
 
 
+def recheck(run: dict, gold: dict[str, dict]) -> dict:
+    """The current citation check on recorded answers, without a model call. The search
+    is repeated, so this needs the index the answers were recorded with."""
+    from app.llm import check_citations, tidy
+    from app.retriever import retrieve
+
+    for r in run["answers"]:
+        q = gold[r["id"]]
+        r["answer"] = tidy(r["answer"])
+        checked = check_citations(r["answer"], retrieve(q["question"], 8, q["company"], q["year"]))
+        r["passed"] = all(c["verified"] for c in checked)
+        r["citations"] = [{k: c[k] for k in ("text", "pages_ok", "missing")} for c in checked]
+    run["summary"] = summary(run["answers"])
+    return run
+
+
 def main() -> None:
     from app.llm import MODEL, ask, check_citations
     from app.retriever import retrieve

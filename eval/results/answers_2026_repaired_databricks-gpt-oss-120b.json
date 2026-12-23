@@ -1,0 +1,349 @@
+{
+ "model": "databricks-gpt-oss-120b",
+ "run_at": "2026-12-23T09:34:19+00:00",
+ "summary": {
+  "questions": 15,
+  "answered": 15,
+  "answered_correct": 15,
+  "declined": 0,
+  "declined_answer_was_retrieved": 0,
+  "wrong_but_passed": [],
+  "wrong_and_flagged": [],
+  "correct_but_flagged": [],
+  "citations": 18,
+  "page_not_retrieved": 0,
+  "figure_missing": 0
+ },
+ "answers": [
+  {
+   "id": "siemens-26-dividend",
+   "question": "What dividend per share does Siemens propose for fiscal 2026?",
+   "expected": "€5.50",
+   "answer": "Siemens proposes a dividend of **€5.50 per share** for fiscal 2026 (Siemens 2026, p.6).",
+   "seconds": 3.7,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Siemens 2026, p.6)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9547,
+    "output_tokens": 327
+   }
+  },
+  {
+   "id": "siemens-26-backlog",
+   "question": "How high was the Siemens order backlog at the end of fiscal 2026?",
+   "expected": "€143 billion",
+   "answer": "- The Siemens order backlog at fiscal-year-end (September 30 2026) was **€143 billion** (Siemens, p.14).  \n- The same figure is reported in the consolidated financial statements: “order backlog totaled €143 billion” as of September 30 2026 (Siemens, p.80).  \n- Siemens also disclosed a **€103 billion** backlog that **excludes Siemens Healthineers** as of the same date (Siemens, p.22).  \n\nThus, the total Siemens order backlog at the end of fiscal 2026 was €143 billion, of which €103 billion relates to the Siemens Group excluding Healthineers.",
+   "seconds": 2.2,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Siemens, p.14)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(Siemens, p.80)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(Siemens, p.22)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9807,
+    "output_tokens": 514
+   }
+  },
+  {
+   "id": "siemens-26-fairvalue",
+   "question": "What was the total of Siemens' financial assets measured at fair value as of September 30, 2026?",
+   "expected": "€10,682 million",
+   "answer": "Siemens reported total financial assets measured at fair value of **€10,682 million** as of September 30 2026 (Siemens, p.66).",
+   "seconds": 1.4,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Siemens, p.66)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9695,
+    "output_tokens": 266
+   }
+  },
+  {
+   "id": "siemens-26-substances",
+   "question": "In what share of relevant products does Siemens aim to phase out selected substances of concern by 2030?",
+   "expected": "100%",
+   "answer": "Siemens aims to phase out the selected substances of concern in **100 % of its relevant products** by the 2030 target (Siemens, p.183).",
+   "seconds": 1.8,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Siemens, p.183)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9807,
+    "output_tokens": 387
+   }
+  },
+  {
+   "id": "siemens-26-skeleton",
+   "question": "With which company did Siemens agree a strategic investment and exclusive partnership for the data center market in fiscal 2026?",
+   "expected": "Skeleton Technologies",
+   "answer": "Siemens agreed a strategic investment and exclusive partnership with **Skeleton Technologies** to strengthen its position in the high-growth data-center market (Siemens 2026, p.282).",
+   "seconds": 1.5,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Siemens 2026, p.282)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 8790,
+    "output_tokens": 323
+   }
+  },
+  {
+   "id": "infineon-26-dividend",
+   "question": "What dividend per share does Infineon propose for the 2026 fiscal year?",
+   "expected": "€0.38",
+   "answer": "Infineon proposes a dividend of **€0.38 per share** for the 2026 fiscal year (Infineon, p.214).",
+   "seconds": 1.9,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Infineon, p.214)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9588,
+    "output_tokens": 392
+   }
+  },
+  {
+   "id": "infineon-26-margin",
+   "question": "What Segment Result Margin did Infineon achieve in the 2026 fiscal year?",
+   "expected": "19.7 percent",
+   "answer": "Infineon’s overall Segment Result Margin for the 2026 fiscal year was **19.7 percent** (up from 17.5 percent in the prior year) (Infineon, p.48).",
+   "seconds": 2.4,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Infineon, p.48)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9164,
+    "output_tokens": 481
+   }
+  },
+  {
+   "id": "infineon-26-osram",
+   "question": "From which company did Infineon acquire non-optical analog and mixed-signal sensor businesses in the 2026 fiscal year?",
+   "expected": "ams OSRAM",
+   "answer": "Infineon acquired the non-optical analog and mixed-signal sensor businesses from **ams OSRAM** in the 2026 fiscal year (Infineon, p.72).",
+   "seconds": 1.7,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Infineon, p.72)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9387,
+    "output_tokens": 337
+   }
+  },
+  {
+   "id": "infineon-26-compliance",
+   "question": "Who at Infineon is responsible for compliance policies such as the Anti-Corruption Policy?",
+   "expected": "Chief Compliance Officer",
+   "answer": "Infineon’s Chief Compliance Officer is responsible for the company’s compliance policies, including the Anti-Corruption Policy. All such policies “fall under the responsibility of Infineon’s Chief Compliance Officer” (Infineon, p.179). The Chief Compliance Officer also reports directly to the Chief Financial Officer and to the Management Board and Supervisory Board’s Audit Committee (Infineon, p.92).",
+   "seconds": 1.3,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Infineon, p.179)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(Infineon, p.92)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 8774,
+    "output_tokens": 289
+   }
+  },
+  {
+   "id": "infineon-26-lticap",
+   "question": "At what percentage of the grant amount is the profit from Infineon's performance shares capped?",
+   "expected": "250 percent",
+   "answer": "The profit (before tax) from Infineon’s performance shares is capped at **250 % of the respective LTI grant amount** (cap) (Infineon, p.278).",
+   "seconds": 2.0,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Infineon, p.278)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9860,
+    "output_tokens": 422
+   }
+  },
+  {
+   "id": "senergy-26-dividend",
+   "question": "What dividend per share does Siemens Energy propose for fiscal year 2026?",
+   "expected": "€2.30",
+   "answer": "Siemens Energy proposes a dividend of **€ 2.30 per share** for fiscal year 2026 (SiemensEnergy 2026, p.16).",
+   "seconds": 2.4,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(SiemensEnergy 2026, p.16)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 8898,
+    "output_tokens": 558
+   }
+  },
+  {
+   "id": "senergy-26-backlog",
+   "question": "How high was the Siemens Energy order backlog at the end of fiscal 2026?",
+   "expected": "€164 billion",
+   "answer": "Siemens Energy’s order backlog stood at **€164 billion** at the end of fiscal 2026 (SiemensEnergy 2026, p.15; SiemensEnergy 2026, p.22).",
+   "seconds": 1.5,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(SiemensEnergy 2026, p.15; SiemensEnergy 2026, p.22)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 8947,
+    "output_tokens": 284
+   }
+  },
+  {
+   "id": "senergy-26-tax",
+   "question": "How high were Siemens Energy's income tax expenses in fiscal year 2026?",
+   "expected": "€1,318 million",
+   "answer": "Siemens Energy recorded income-tax expenses of **€1,318 million** in fiscal year 2026 (SiemensEnergy 2026, p.142).",
+   "seconds": 1.5,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(SiemensEnergy 2026, p.142)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9642,
+    "output_tokens": 305
+   }
+  },
+  {
+   "id": "senergy-26-goodwill",
+   "question": "What was the carrying amount of Siemens Energy's goodwill at the end of fiscal year 2026?",
+   "expected": "€9,493 million",
+   "answer": "Siemens Energy’s goodwill was €9,493 million at 30 September 2026, i.e., the carrying amount at the end of fiscal year 2026 (SiemensEnergy, p.188).",
+   "seconds": 2.6,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(SiemensEnergy, p.188)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9990,
+    "output_tokens": 604
+   }
+  },
+  {
+   "id": "senergy-26-mansilla",
+   "question": "What equity interest does Siemens Energy hold in Sistemas Energéticos Mansilla?",
+   "expected": "78%",
+   "answer": "Siemens Energy holds a 78 % equity interest in Sistemas Energéticos Mansilla, S.L. (SiemensEnergy 2026, p.180).",
+   "seconds": 2.3,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(SiemensEnergy 2026, p.180)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 10895,
+    "output_tokens": 492
+   }
+  }
+ ]
+}

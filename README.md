@@ -15,9 +15,9 @@ The app itself is not hosted, because it needs the reports and an index of them.
 | | first | top 3 | top 8 | MRR |
 |---|---|---|---|---|
 | Company and year selected, with re-ranker | 0.40 | 0.72 | 0.91 | 0.57 |
-| Company and year selected, now | **0.64** | **0.85** | **0.96** | **0.75** |
+| Company and year selected, now | **0.62** | **0.83** | **0.98** | **0.73** |
 | Whole corpus, with re-ranker | 0.17 | 0.51 | 0.83 | 0.37 |
-| Whole corpus, now | **0.40** | **0.75** | **0.92** | **0.59** |
+| Whole corpus, now | **0.42** | **0.74** | **0.92** | **0.59** |
 
 The full search had never been scored before, and it turned out to be worse than its keyword half alone (0.51 in first place). [Three reasons](#what-was-wrong-with-the-search)
 
@@ -25,12 +25,12 @@ The full search had never been scored before, and it turned out to be worse than
 
 | | |
 |---|---|
-| Right answers | **51 of 53** |
-| Wrong, and flagged by the citation check | 1 |
+| Right answers | **52 of 53** |
+| Wrong, and flagged by the citation check | 0 |
 | Wrong, and not flagged | 1 |
-| Right, but flagged | 1 |
+| Right, but flagged | 3 |
 
-The answers were scored by code and then reviewed. The review rejected one that the scoring had accepted: it gives the purchase price of SpringWorks where the question asks for the enterprise value. Median 2.6 seconds, about $0.002 per question at list price. [Every answer](eval/results/answers_databricks-gpt-oss-120b.json)
+The wrong one gives the net sales of a part of Merck KGaA instead of the group. The figure is on the cited page, so the check cannot object. In the run itself two right answers counted as declined, because the model wrote its source in a form the code did not recognise. I extended the code and checked the recorded answers again. The model varies between runs, so one or two answers can change. [Every answer](eval/results/answers_databricks-gpt-oss-120b.json)
 
 **Unseen reports.** Siemens, Infineon and Siemens Energy published their 2026 reports after the search was finished. I [fixed the rules](eval/holdout_2026.md) before reading them and the [15 questions](eval/gold_2026.json) before the run. Nine questions come from pages drawn at random. One run, same model:
 
@@ -40,7 +40,7 @@ The answers were scored by code and then reviewed. The review rejected one that 
 | Declined | 2 |
 | Wrong | 0 |
 
-- **Both declined questions had been found and lost again.** Keyword search ranked the right page first. The combined ranking prefers passages that both searches find, so it fell out of the top eight.
+- **Both declined questions had been found and lost again.** Keyword search ranked the right page first. The combined ranking prefers passages that both searches find, so it fell out of the top eight. The first hit of each search is now always kept, and the same questions give [15 of 15](eval/results/answers_2026_repaired_databricks-gpt-oss-120b.json). That repair was made knowing the questions, so 13 of 15 stays the result. Searching all reports at once, one of the 15 now drops out of the top eight.
 - **Four of the 13 right answers cite the page before the figure.** An excerpt spans two or three pages, and the model names the first. The check allows one page of difference, so it does not notice.
 
 [Every answer](eval/results/answers_2026_databricks-gpt-oss-120b.json)
@@ -50,7 +50,7 @@ The answers were scored by code and then reviewed. The review rejected one that 
 | | |
 |---|---|
 | True figures accepted | 100% |
-| Changed figures caught | 86% (before: 0%) |
+| Changed figures caught | 87% (before: 0%) |
 
 The check used to confirm the page and not the claim. One answer recorded in August said a program cost "roughly €350 million" and was shown as verified. The figure is on none of the cited pages; the model had apparently added it up. Most changed figures that still pass are short ones like "5%", which often stand somewhere else in the same excerpt.
 
@@ -60,14 +60,21 @@ The check used to confirm the page and not the claim. One answer recorded in Aug
 - **The re-ranker made it worse.** It reads 512 tokens, so it judged half a chunk. It is gone, and with it the dependency on PyTorch. Both searches are combined by rank instead (reciprocal rank fusion).
 - **The order was overwritten.** After ranking, results were sorted by similarity score again. Keyword hits have none, so they always came last.
 
-Earlier, **two reports had been indexed as gibberish.** BASF 2024 and Mercedes-Benz 2024 embed fonts without a usable character map, so pypdf returned `9ig]bYgg IYj]Yk` where the page prints words, and nothing raised an error. All 8 questions on those two reports failed. The company-level eval could not see it, because each company's other year still answered. Every page is now scored for readability and OCRed if it fails: 950 of about 11,000 pages. The score has a gap of its own, see [Limits](#limits).
+- **One company took all the places.** "How do Siemens and SAP frame their AI investment strategy?" returned eight excerpts from SAP. A question that names several companies is now searched once per company.
+
+## What was wrong with the PDFs
+
+**Two reports had been indexed as gibberish.** For BASF 2024 and Mercedes-Benz 2024, pypdf returned `9ig]bYgg IYj]Yk` where the page prints words, and nothing raised an error. All 8 questions on those two reports failed. The company-level eval could not see it, because each company's other year still answered. I added a readability check for every page and read 950 pages by OCR.
+
+**A third report was damaged in its figures only.** On 153 of 434 pages of BMW 2025 the digits came back as `/one.tf/zero.tf`. The words were fine, so the check let them pass. I noticed because an answer claimed that BMW discloses no investment amounts.
+
+**The cause was my own copy.** macOS had saved the files again when I stored them, which re-encoded their fonts. The files these three companies publish are readable on every page. With them in place, OCR is needed for 31 of about 11,400 pages. Seventeen other reports are still macOS copies, without damage that a scan of all pages could find. The ingest now also recognises digits returned by name and warns about PDFs that macOS has saved again.
 
 ## Limits
 
-- **BMW 2025 has unreadable digits.** On 153 of its 434 pages, mostly tables, the PDF returns `/one.tf/zero.tf` where the page prints 10. The words around them are fine, so the readability check lets these pages pass. Answers about BMW figures for 2025 are not reliable until they are read by OCR.
-- **One run, one model.** The answers were scored once, and always with company and year selected.
+- **Damage is detected by its typical signs.** Unreadable words, digits returned by name and wrong characters are found. A single wrong figure in a table would not be.
+- **One model.** The answers were always asked with company and year selected.
 - **The 53 questions are not independent.** I wrote them while fixing these problems and compared search variants on them. The 15 on unseen reports are independent, but few.
-- **Two companies in one question can crowd each other out.** "How do Siemens and SAP frame their AI investment strategy?" returns eight excerpts from SAP, and the model declines.
 - **A figure from the wrong year passes.** The check looks for the number, not for its meaning. If the page prints this year's and last year's dividend, both count as found.
 - **One German report.** The Volkswagen 2024 file is the German edition. An English question finds it with the company selected, not across all reports.
 - **Scores move with the PDF library.** Another pypdf version extracts slightly different text, which shifts one or two questions.

@@ -22,3 +22,9 @@ def test_unseen_reports_table_matches_the_recorded_run():
     assert f"| Right answers on unseen reports | **{s['answered_correct']} of {s['questions']}** |" in README
     assert f"| Declined | {s['declined']} |" in README
     assert f"| Wrong | {s['answered'] - s['answered_correct']} |" in README
+
+
+def test_the_repaired_run_is_quoted_correctly():
+    run = json.loads((ROOT / "eval/results/answers_2026_repaired_databricks-gpt-oss-120b.json").read_text(encoding="utf-8"))
+    s = run["summary"]
+    assert f"[{s['answered_correct']} of {s['questions']}](eval/results/answers_2026_repaired" in README

@@ -1,220 +1,218 @@
 {
  "model": "databricks-gpt-oss-120b",
- "run_at": "2026-12-22T22:15:31+00:00",
+ "run_at": "2026-12-23T09:39:15+00:00",
  "summary": {
   "questions": 53,
   "answered": 53,
-  "answered_correct": 51,
+  "answered_correct": 52,
   "declined": 0,
   "declined_answer_was_retrieved": 0,
   "wrong_but_passed": [
-   "merck-25-springworks"
-  ],
-  "wrong_and_flagged": [
    "merck-25-sales"
   ],
+  "wrong_and_flagged": [],
   "correct_but_flagged": [
-   "dhl-25-ebit"
+   "basf-24-ebitda",
+   "infineon-25-marvell",
+   "mercedes-24-revenue"
   ],
-  "citations": 68,
+  "citations": 75,
   "page_not_retrieved": 0,
-  "figure_missing": 2
+  "figure_missing": 3
  },
  "answers": [
   {
    "id": "allianz-25-opprofit",
    "question": "What operating profit did Allianz achieve in 2025?",
    "expected": "€17.4 bn",
-   "answer": "Allianz’s operating profit for 2025 was € 17.4 billion (record € 17,374 million) (Allianz, p.147; Allianz, p.154).",
-   "seconds": 6.1,
+   "answer": "Allianz reported an operating profit of **€ 17.4 billion** in 2025 (equivalent to € 17,374 million)(Allianz 2025, p.147). This figure is reiterated in the management-report narrative, which states “Our operating profit was € 17.4 bn in 2025”(Allianz 2025, p.156).",
+   "seconds": 5.0,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Allianz, p.147; Allianz, p.154)",
+     "text": "(Allianz 2025, p.147)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(Allianz 2025, p.156)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 9633,
-    "output_tokens": 466
+    "input_tokens": 9582,
+    "output_tokens": 498
    }
   },
   {
    "id": "allianz-25-dividend",
    "question": "What dividend per share does Allianz propose for 2025?",
    "expected": "€17.10",
-   "answer": "Allianz’s Board of Management and Supervisory Board propose a dividend of **€ 17.10 per share for 2025** (Allianz 2025, p.159). The appropriation of net earnings also confirms a distribution of € 17.10 per no-par share (Allianz 2025, p.280).",
-   "seconds": 2.2,
+   "answer": "Allianz proposes a dividend of **€ 17.10 per share** for 2025 (Allianz, p.159).",
+   "seconds": 1.6,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Allianz 2025, p.159)",
-     "pages_ok": true,
-     "missing": []
-    },
-    {
-     "text": "(Allianz 2025, p.280)",
+     "text": "(Allianz, p.159)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 9385,
-    "output_tokens": 348
+    "output_tokens": 294
    }
   },
   {
    "id": "allianz-25-combined",
    "question": "What was the Allianz property-casualty combined ratio in 2025?",
    "expected": "92.2%",
-   "answer": "Allianz’s Property-Casualty combined ratio for 2025 was **92.2 %** (Allianz 2025, p.158). This figure is confirmed in the detailed segment table, which also reports a combined ratio of 92.2 % for the same year (Allianz 2025, p.149).",
-   "seconds": 2.3,
+   "answer": "Allianz’s Property-Casualty combined ratio was 92.2 % in 2025 (Allianz 2025, p.157).",
+   "seconds": 2.0,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Allianz 2025, p.158)",
-     "pages_ok": true,
-     "missing": []
-    },
-    {
-     "text": "(Allianz 2025, p.149)",
+     "text": "(Allianz 2025, p.157)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 9881,
-    "output_tokens": 378
+    "input_tokens": 10262,
+    "output_tokens": 456
    }
   },
   {
    "id": "allianz-24-dividend",
    "question": "What dividend per no-par share did Allianz propose for 2024?",
    "expected": "€15.40",
-   "answer": "Allianz’s Board of Management and Supervisory Board proposed a dividend of **€ 15.40 per no-par share** for the 2024 fiscal year (Allianz 2024, p.57).",
-   "seconds": 1.9,
+   "answer": "Allianz proposed a dividend of **€ 15.40 per no-par share** for 2024. (Allianz, p.57)",
+   "seconds": 1.2,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Allianz 2024, p.57)",
+     "text": "(Allianz, p.57)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 9620,
-    "output_tokens": 298
+    "output_tokens": 255
    }
   },
   {
    "id": "basf-25-coatings",
    "question": "Who is buying the BASF automotive OEM coatings business?",
    "expected": "Carlyle",
-   "answer": "Carlyle, the Washington D.C.–based private-equity firm, is the buyer of BASF’s automotive OEM coatings (along with the related automotive refinish coatings and surface-treatment businesses) (BASF 2025, p.39).",
-   "seconds": 2.3,
+   "answer": "Carlyle, Washington D.C., is the buyer of BASF’s automotive OEM coatings (along with automotive refinish coatings and surface-treatment) business units (BASF, p.39).",
+   "seconds": 1.5,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(BASF 2025, p.39)",
+     "text": "(BASF, p.39)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 8985,
-    "output_tokens": 342
+    "output_tokens": 307
    }
   },
   {
    "id": "basf-25-agri",
    "question": "When does BASF want its Agricultural Solutions segment to be ready for an IPO?",
    "expected": "by 2027",
-   "answer": "BASF aims to have its Agricultural Solutions segment ready for an initial public offering by 2027, when it plans to float a minority stake on the Frankfurt Stock Exchange (BASF 2025, p.18). The Group’s sustainability disclosure likewise states that the Agricultural Solutions segment is expected to be ready for listing on the stock exchange by 2027 (BASF 2025, p.110).",
-   "seconds": 2.5,
+   "answer": "BASF targets IPO readiness for its Agricultural Solutions segment by **2027** (to float a minority stake on the Frankfurt Stock Exchange) (BASF, p.17).  \nThe same timeline is reiterated in the sustainability section, which notes the group plans for the segment to be ready for a stock-exchange listing by 2027 (BASF, p.110).",
+   "seconds": 1.4,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(BASF 2025, p.18)",
+     "text": "(BASF, p.17)",
      "pages_ok": true,
      "missing": []
     },
     {
-     "text": "(BASF 2025, p.110)",
+     "text": "(BASF, p.110)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 8977,
-    "output_tokens": 368
+    "output_tokens": 280
    }
   },
   {
    "id": "basf-24-dividend",
    "question": "What dividend per share does BASF propose for 2024?",
    "expected": "€2.25",
-   "answer": "BASF proposes a dividend of **€2.25 per share** for the 2024 business year (the dividend to be voted on at the Annual Shareholders’ Meeting) (BASF, p.85; BASF, p.31).",
-   "seconds": 2.5,
+   "answer": "BASF proposes a dividend of **€2.25 per share** for the 2024 business year (the dividend to be presented to the Annual Shareholders’ Meeting) (BASF, p.85).",
+   "seconds": 1.6,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(BASF, p.85; BASF, p.31)",
+     "text": "(BASF, p.85)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 10013,
-    "output_tokens": 388
+    "input_tokens": 9094,
+    "output_tokens": 306
    }
   },
   {
    "id": "basf-24-ebitda",
    "question": "What EBITDA before special items did the BASF Group generate in 2024?",
    "expected": "€7.9 billion",
-   "answer": "In 2024 the BASF Group generated EBITDA before special items of €7.9 billion (≈ €7,858 million) (BASF 2024, p.58) (BASF 2024, p.46).",
-   "seconds": 3.3,
+   "answer": "**EBITDA before special items (2024, BASF Group)**  \n\n- The BASF Group reported **€7.9 billion** of EBITDA before special items for the 2024 business year(BASF, p.59).  \n- In the consolidated segment table, the same measure is shown as **€7,858 million** (≈ €7.86 billion)(BASF, p.60).  \n\nBoth figures describe the same KPI; the €7.9 billion value is a rounded presentation, while the €7,858 million figure provides the precise amount disclosed in the detailed financial tables.",
+   "seconds": 1.9,
    "correct": true,
-   "passed": true,
+   "passed": false,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(BASF 2024, p.58)",
+     "text": "(BASF, p.59)",
      "pages_ok": true,
      "missing": []
     },
     {
-     "text": "(BASF 2024, p.46)",
+     "text": "(BASF, p.60)",
      "pages_ok": true,
-     "missing": []
+     "missing": [
+      "7,858 million",
+      "7.86 billion"
+     ]
     }
    ],
    "usage": {
-    "input_tokens": 10395,
-    "output_tokens": 493
+    "input_tokens": 9916,
+    "output_tokens": 396
    }
   },
   {
    "id": "basf-24-savings",
    "question": "What annual cost savings does BASF expect from the end of 2026?",
    "expected": "€2.1 billion",
-   "answer": "BASF expects **total annual cost savings of more than €2.1 billion** from the end of 2026 (BASF 2024, p.14).",
-   "seconds": 2.5,
+   "answer": "BASF expects total annual cost savings of **more than €2.1 billion beginning at the end of 2026** (BASF 2024, p.14).",
+   "seconds": 1.6,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
@@ -226,16 +224,16 @@
     }
    ],
    "usage": {
-    "input_tokens": 9227,
-    "output_tokens": 353
+    "input_tokens": 8916,
+    "output_tokens": 324
    }
   },
   {
    "id": "basf-24-employees",
    "question": "How many employees did BASF have at the end of 2024?",
    "expected": "111,822",
-   "answer": "BASF employed **111 822 people** as of 31 December 2024 (down from 111 991 at the end of 2023)(BASF 2024, p.434).",
-   "seconds": 2.5,
+   "answer": "BASF reported 111,822 employees at year-end 2024 (as of 31 December 2024) (BASF 2024, p.434).",
+   "seconds": 1.7,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
@@ -247,295 +245,323 @@
     }
    ],
    "usage": {
-    "input_tokens": 9101,
-    "output_tokens": 392
+    "input_tokens": 9110,
+    "output_tokens": 344
    }
   },
   {
    "id": "bmw-25-dividend",
    "question": "What dividend does BMW propose per ordinary share for 2025?",
    "expected": "€4.40",
-   "answer": "BMW proposes a dividend of **€ 4.40 per ordinary share for 2025** (BMW 2025, p.307).",
-   "seconds": 2.0,
+   "answer": "BMW proposes a dividend of **€ 4.40 per ordinary share for 2025** (BMW, p.308).",
+   "seconds": 1.3,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(BMW 2025, p.307)",
+     "text": "(BMW, p.308)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 10600,
-    "output_tokens": 294
+    "input_tokens": 9679,
+    "output_tokens": 265
    }
   },
   {
    "id": "bmw-25-neueklasse",
    "question": "Which model is the first BMW NEUE KLASSE vehicle?",
    "expected": "BMW iX3",
-   "answer": "The first BMW NEUE KLASSE vehicle is the **BMW iX3**.  \n\n- The NEUE KLASSE debuted with the world-premiere of the BMW iX3 in 2025 (BMW 2025, p.52).  \n- The BMW iX3 was described as “the first vehicle of our NEUE KLASSE” at the IAA Mobility unveiling (BMW 2025, p.23).  \n- The report states explicitly that “The first NEUE KLASSE vehicle is the new BMW iX3” (BMW 2025, p.45).",
-   "seconds": 3.3,
+   "answer": "The first BMW NEUE KLASSE vehicle is the new BMW iX3* (iX3). This is stated explicitly as the inaugural model of the NEUE KLASSE in several sections of the 2025 management report (e.g., “the first vehicle of our NEUE KLASSE” – BMW 2025, p.23; “The first NEUE KLASSE vehicle is the new BMW iX3*” – BMW 2025, p.45; “the first model of the NEUE KLASSE – the new BMW iX3*” – BMW 2025, p.14).",
+   "seconds": 2.1,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(BMW 2025, p.52)",
-     "pages_ok": true,
-     "missing": []
-    },
-    {
-     "text": "(BMW 2025, p.23)",
-     "pages_ok": true,
-     "missing": []
-    },
-    {
-     "text": "(BMW 2025, p.45)",
+     "text": "(e.g., “the first vehicle of our NEUE KLASSE” – BMW 2025, p.23; “The first NEUE KLASSE vehicle is the new BMW iX3*” – BMW 2025, p.45; “the first model of the NEUE KLASSE – the new BMW iX3*” – BMW 2025, p.14)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 9335,
-    "output_tokens": 531
+    "input_tokens": 9043,
+    "output_tokens": 427
    }
   },
   {
    "id": "bmw-24-ibs",
    "question": "Which supplied component caused BMW delivery stops and recalls in 2024?",
    "expected": "Integrated Brake System",
-   "answer": "The delivery interruptions and vehicle recalls in 2024 were triggered by problems with the **Integrated Brake System (IBS) supplied by an external supplier** (BMW 2024, p.374). The same component is identified as the cause of the third-quarter delivery stops (BMW 2024, p.79).",
-   "seconds": 3.2,
-   "correct": true,
-   "passed": true,
-   "answer_retrieved": true,
-   "citations": [
-    {
-     "text": "(BMW 2024, p.374)",
-     "pages_ok": true,
-     "missing": []
-    },
-    {
-     "text": "(BMW 2024, p.79)",
-     "pages_ok": true,
-     "missing": []
-    }
-   ],
-   "usage": {
-    "input_tokens": 9527,
-    "output_tokens": 345
-   }
-  },
-  {
-   "id": "bmw-24-deliveries",
-   "question": "How many vehicles did BMW deliver to customers worldwide in 2024?",
-   "expected": "2.45 million",
-   "answer": "BMW delivered **2.45 million vehicles** to customers worldwide in 2024. (BMW 2024, p.25)",
-   "seconds": 2.2,
-   "correct": true,
-   "passed": true,
-   "answer_retrieved": true,
-   "citations": [
-    {
-     "text": "(BMW 2024, p.25)",
-     "pages_ok": true,
-     "missing": []
-    }
-   ],
-   "usage": {
-    "input_tokens": 9334,
-    "output_tokens": 296
-   }
-  },
-  {
-   "id": "bayer-25-dividend",
-   "question": "What dividend per share does Bayer propose for 2025?",
-   "expected": "€0.11",
-   "answer": "Bayer proposes a dividend of **€0.11 per share** for 2025 (Bayer 2025, p.24).",
-   "seconds": 2.4,
-   "correct": true,
-   "passed": true,
-   "answer_retrieved": true,
-   "citations": [
-    {
-     "text": "(Bayer 2025, p.24)",
-     "pages_ok": true,
-     "missing": []
-    }
-   ],
-   "usage": {
-    "input_tokens": 10114,
-    "output_tokens": 331
-   }
-  },
-  {
-   "id": "bayer-25-debt",
-   "question": "To what level did Bayer reduce its net financial debt in 2025?",
-   "expected": "€29.8 billion",
-   "answer": "Bayer cut its net financial debt to roughly **€29.8 billion (≈ €29,843 million) in 2025**(Bayer, p.78). The detailed balance-sheet table shows net financial debt of €32,626 million at year-end 2024 falling to €29,843 million at year-end 2025(Bayer, p.77).",
-   "seconds": 3.1,
-   "correct": true,
-   "passed": true,
-   "answer_retrieved": true,
-   "citations": [
-    {
-     "text": "(Bayer, p.78)",
-     "pages_ok": true,
-     "missing": []
-    },
-    {
-     "text": "(Bayer, p.77)",
-     "pages_ok": true,
-     "missing": []
-    }
-   ],
-   "usage": {
-    "input_tokens": 10066,
-    "output_tokens": 478
-   }
-  },
-  {
-   "id": "bayer-25-dso",
-   "question": "By how much did Bayer cut management positions under Dynamic Shared Ownership?",
-   "expected": "roughly two-thirds",
-   "answer": "Bayer reduced the number of management positions by roughly two-thirds under its Dynamic Shared Ownership operating model (Bayer 2025, p.9).",
+   "answer": "The delivery stops and recalls that affected BMW in 2024 were caused by the **Integrated Brake System (IBS) supplied by an external supplier** (BMW, p.66)(BMW 2024 | management_report | pp.65-67). This component is specifically identified as the source of the third-quarter production interruption and subsequent recalls (BMW, p.80)(BMW 2024 | management_report | pp.79-80), and the remuneration report also links the 2024 delivery disruptions to the supplied IBS component (BMW, p.375)(BMW 2024 | management_report | pp.374-375).",
    "seconds": 1.8,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Bayer 2025, p.9)",
+     "text": "(BMW, p.66)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(BMW 2024 | management_report | pp.65-67)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(BMW, p.80)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(BMW 2024 | management_report | pp.79-80)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(BMW, p.375)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(BMW 2024 | management_report | pp.374-375)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9443,
+    "output_tokens": 369
+   }
+  },
+  {
+   "id": "bmw-24-deliveries",
+   "question": "How many vehicles did BMW deliver to customers worldwide in 2024?",
+   "expected": "2.45 million",
+   "answer": "BMW delivered **2.45 million vehicles** to customers worldwide in 2024 (BMW, p.25).",
+   "seconds": 1.2,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(BMW, p.25)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9056,
+    "output_tokens": 236
+   }
+  },
+  {
+   "id": "bayer-25-dividend",
+   "question": "What dividend per share does Bayer propose for 2025?",
+   "expected": "€0.11",
+   "answer": "Bayer proposes a dividend of **€0.11 per share for 2025**. The Board of Management will recommend to the Annual Stockholders’ Meeting that an unchanged dividend of €0.11 per share be paid out for the 2025 fiscal year (Bayer, p.24); the same €0.11-per-share amount is restated in the dividend proposal section of the 2025 report (Bayer, p.260) and confirmed in the general notes on dividend policy (Bayer, p.320).",
+   "seconds": 3.2,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Bayer, p.24)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(Bayer, p.260)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(Bayer, p.320)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 10114,
+    "output_tokens": 719
+   }
+  },
+  {
+   "id": "bayer-25-debt",
+   "question": "To what level did Bayer reduce its net financial debt in 2025?",
+   "expected": "€29.8 billion",
+   "answer": "Bayer reduced its net financial debt to approximately €29.8 billion in 2025 (down from €32.6 billion in 2024) (Bayer 2025, p.78).",
+   "seconds": 2.0,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Bayer 2025, p.78)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 10066,
+    "output_tokens": 443
+   }
+  },
+  {
+   "id": "bayer-25-dso",
+   "question": "By how much did Bayer cut management positions under Dynamic Shared Ownership?",
+   "expected": "roughly two-thirds",
+   "answer": "Bayer reduced the number of management positions by roughly two-thirds as part of the Dynamic Shared Ownership (DSO) transformation (Bayer, p.9).",
+   "seconds": 1.1,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Bayer, p.9)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 9486,
-    "output_tokens": 254
+    "output_tokens": 189
    }
   },
   {
    "id": "beiersdorf-25-growth",
    "question": "What organic Group sales growth did Beiersdorf report for 2025?",
    "expected": "2.4%",
-   "answer": "Beiersdorf reported that Group sales increased organically by **2.4 %** in fiscal 2025 (Beiersdorf, p.176).",
-   "seconds": 3.7,
+   "answer": "Beiersdorf reported that Group sales grew organically by **2.4 % in 2025** – the Management Report notes “Group sales increased organically by 2.4 % year on year” (Beiersdorf, p.175) and the key-figures summary lists a 2.4 % organic change for Group sales (Beiersdorf, p.1).  \n\nHowever, another section of the same report states that “Organic sales were up by 2.5 % (previous year: 6.5 %)” for the Group (Beiersdorf, p.187).  \n\nThus, the disclosed organic Group sales growth for 2025 appears as 2.4 % in most tables and narrative, while a separate paragraph cites 2.5 %. The two figures coexist in the report.",
+   "seconds": 2.5,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Beiersdorf, p.176)",
+     "text": "(Beiersdorf, p.175)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(Beiersdorf, p.1)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(Beiersdorf, p.187)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 10100,
-    "output_tokens": 511
+    "input_tokens": 9693,
+    "output_tokens": 546
    }
   },
   {
    "id": "beiersdorf-25-derma",
    "question": "How fast did the Beiersdorf Derma brands Eucerin and Aquaphor grow organically in 2025?",
    "expected": "11.7%",
-   "answer": "The Derma business unit – which comprises the Eucerin and Aquaphor brands – posted organic sales growth of **11.7 % in 2025** (Beiersdorf 2025, p.179).",
-   "seconds": 3.3,
+   "answer": "The Derma business unit, which comprises the Eucerin and Aquaphor brands, delivered organic sales growth of **11.7 % in fiscal 2025** (up from 10.6 % in the prior year) (Beiersdorf, p.10).  \n\nThe same organic growth rate is reported in the detailed segment table, where the Derma Business Unit recorded 11.7 % organic growth and €1,492 million in nominal sales (Beiersdorf, p.179).",
+   "seconds": 2.1,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Beiersdorf 2025, p.179)",
+     "text": "(Beiersdorf, p.10)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(Beiersdorf, p.179)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 9368,
-    "output_tokens": 514
+    "output_tokens": 478
    }
   },
   {
    "id": "beiersdorf-24-growth",
    "question": "By how much did Beiersdorf Group sales grow organically in 2024?",
    "expected": "6.5%",
-   "answer": "Beiersdorf Group sales grew organically by **6.5%** in 2024 (Beiersdorf 2024, p.177).",
-   "seconds": 2.3,
+   "answer": "Beiersdorf Group sales grew organically by **6.5 %** in 2024 (Beiersdorf, p.2).",
+   "seconds": 2.0,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Beiersdorf 2024, p.177)",
+     "text": "(Beiersdorf, p.2)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 9836,
-    "output_tokens": 313
+    "output_tokens": 416
    }
   },
   {
    "id": "dhl-25-ebit",
    "question": "What EBIT did DHL Group report for 2025?",
    "expected": "€6,103 million",
-   "answer": "DHL Group reported EBIT of **€6.1 billion (≈ €6,103 million) for the 2025 fiscal year**(DHL, p.38). This figure is confirmed by the consolidated financial statement, which notes that EBIT increased by €217 million to €6,103 million compared with 2024(DHL, p.42).",
-   "seconds": 4.6,
+   "answer": "DHL Group reported group-wide EBIT of **€6.1 billion** for the 2025 fiscal year. The editorial summary states, “Operating profit (EBIT) came in at €6.1 billion” (DHL 2025, p.4).  \n\nThe consolidated financial tables confirm this figure, listing “Totaling €6,103 million in the 2025 fiscal year, profit from operating activities (EBIT) came in €217 million higher than the 2024 figure” (DHL 2025, p.41).  \n\nBoth excerpts are consistent; €6,103 million rounds to €6.1 billion.",
+   "seconds": 2.5,
    "correct": true,
-   "passed": false,
+   "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(DHL, p.38)",
+     "text": "(DHL 2025, p.4)",
      "pages_ok": true,
-     "missing": [
-      "6,103 million"
-     ]
+     "missing": []
     },
     {
-     "text": "(DHL, p.42)",
+     "text": "(DHL 2025, p.41)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 9934,
-    "output_tokens": 570
+    "input_tokens": 9919,
+    "output_tokens": 554
    }
   },
   {
    "id": "dhl-25-program",
    "question": "What is the name of the DHL Group structural cost program?",
    "expected": "Fit for Growth",
-   "answer": "The DHL Group’s structural cost program is called “Fit for Growth.” (DHL 2025, p.146)",
-   "seconds": 3.5,
+   "answer": "The DHL Group’s structural cost programme is called **“Fit for Growth.”** (DHL, p.146)",
+   "seconds": 1.4,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(DHL 2025, p.146)",
+     "text": "(DHL, p.146)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 8744,
-    "output_tokens": 257
+    "input_tokens": 8807,
+    "output_tokens": 275
    }
   },
   {
    "id": "dhl-25-dividend",
    "question": "What dividend per share does DHL Group propose for 2025?",
    "expected": "€1.90",
-   "answer": "DHL Group proposes a dividend of **€1.90 per share** for the 2025 fiscal year (previous year: €1.85) (DHL, p.131).",
-   "seconds": 3.0,
+   "answer": "DHL Group proposes a dividend of **€1.90 per share** for the 2025 fiscal year. (DHL, p.131) (DHL, p.41) (DHL, p.208)",
+   "seconds": 1.1,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
@@ -544,267 +570,278 @@
      "text": "(DHL, p.131)",
      "pages_ok": true,
      "missing": []
+    },
+    {
+     "text": "(DHL, p.41)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(DHL, p.208)",
+     "pages_ok": true,
+     "missing": []
     }
    ],
    "usage": {
     "input_tokens": 9626,
-    "output_tokens": 399
+    "output_tokens": 217
    }
   },
   {
    "id": "henkel-25-sales",
    "question": "What were Henkel Group sales in 2025?",
    "expected": "around 20.5 billion euros",
-   "answer": "Henkel Group sales in fiscal 2025 were approximately €20.5 billion (20,495 million euros)(Henkel 2025, p.82). The same figure is reiterated in the foreword, which notes that “Group sales in fiscal 2025 mounted to around 20.5 billion euros”(Henkel 2025, p.4).",
-   "seconds": 3.1,
-   "correct": true,
-   "passed": true,
-   "answer_retrieved": true,
-   "citations": [
-    {
-     "text": "(Henkel 2025, p.82)",
-     "pages_ok": true,
-     "missing": []
-    },
-    {
-     "text": "(Henkel 2025, p.4)",
-     "pages_ok": true,
-     "missing": []
-    }
-   ],
-   "usage": {
-    "input_tokens": 9056,
-    "output_tokens": 396
-   }
-  },
-  {
-   "id": "henkel-24-sassoon",
-   "question": "Which hair care brand did Henkel acquire in China in early 2024?",
-   "expected": "Vidal Sassoon",
-   "answer": "Henkel acquired the **Vidal Sassoon** hair-care brand in China in early 2024 (Henkel, p.8; Henkel, p.139).",
+   "answer": "Henkel Group sales in fiscal 2025 amounted to **€20,495 million** (≈ €20.5 billion) (Henkel, p.82).  \n\nThe same figure is reiterated in the foreword, which notes that “Group sales in fiscal 2025 mounted to around 20.5 billion euros” (Henkel, p.4).",
    "seconds": 1.9,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Henkel, p.8; Henkel, p.139)",
+     "text": "(Henkel, p.82)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(Henkel, p.4)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9056,
+    "output_tokens": 408
+   }
+  },
+  {
+   "id": "henkel-24-sassoon",
+   "question": "Which hair care brand did Henkel acquire in China in early 2024?",
+   "expected": "Vidal Sassoon",
+   "answer": "Henkel acquired the **Vidal Sassoon** hair-care brand in China in early 2024 (Henkel, p.9).",
+   "seconds": 1.7,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Henkel, p.9)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 9174,
-    "output_tokens": 326
+    "output_tokens": 379
    }
   },
   {
    "id": "henkel-24-savings",
    "question": "What annualized net savings does Henkel expect by 2026 from merging its consumer businesses?",
    "expected": "around 525 million euros",
-   "answer": "Henkel expects the merger of its consumer businesses to generate **annualized net savings of roughly €525 million by 2026**(Henkel 2024, p.102).",
-   "seconds": 2.9,
-   "correct": true,
-   "passed": true,
-   "answer_retrieved": true,
-   "citations": [
-    {
-     "text": "(Henkel 2024, p.102)",
-     "pages_ok": true,
-     "missing": []
-    }
-   ],
-   "usage": {
-    "input_tokens": 9157,
-    "output_tokens": 528
-   }
-  },
-  {
-   "id": "infineon-25-marvell",
-   "question": "What did Infineon pay for the Marvell Automotive Ethernet business?",
-   "expected": "US$2.5 billion",
-   "answer": "Infineon paid **US $2.5 billion** for Marvell’s Automotive Ethernet business, as stated in the Letter to shareholders (Infineon 2025, p.6).  \n\nThe same acquisition is detailed in the Management Report, where the consideration transferred is broken down into cash of €2.120 billion and other components, amounting to a total purchase price of **€2.201 billion** (Infineon 2025, p.111).  \n\nThus, the transaction was reported as US $2.5 bn (≈€2.2 bn) in the shareholder communication, and the exact allocation of the €2.201 bn purchase price is disclosed in the financial notes.",
-   "seconds": 3.5,
-   "correct": true,
-   "passed": true,
-   "answer_retrieved": true,
-   "citations": [
-    {
-     "text": "(Infineon 2025, p.6)",
-     "pages_ok": true,
-     "missing": []
-    },
-    {
-     "text": "(Infineon 2025, p.111)",
-     "pages_ok": true,
-     "missing": []
-    }
-   ],
-   "usage": {
-    "input_tokens": 9905,
-    "output_tokens": 520
-   }
-  },
-  {
-   "id": "infineon-24-stepup",
-   "question": "How many jobs does the Infineon Step Up program affect?",
-   "expected": "2,800",
-   "answer": "Infineon’s “Step Up” structural-improvement program affects 2,800 jobs worldwide (Infineon 2024, p.7).",
+   "answer": "Henkel expects the merger of its consumer businesses to generate **annualized net savings of roughly €525 million by 2026** (Henkel, p.101). The company notes that this target reflects savings from both phases of the integration—sales-administrative optimisation and supply-chain optimisation—and that, after achieving €275 million in the first phase, it has already realized about €425 million toward the €525 million goal (Henkel, p.102).",
    "seconds": 2.5,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Infineon 2024, p.7)",
+     "text": "(Henkel, p.101)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(Henkel, p.102)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9157,
+    "output_tokens": 562
+   }
+  },
+  {
+   "id": "infineon-25-marvell",
+   "question": "What did Infineon pay for the Marvell Automotive Ethernet business?",
+   "expected": "US$2.5 billion",
+   "answer": "Infineon’s acquisition of Marvell’s Automotive Ethernet business was priced at:\n\n- **US $2.5 billion** – disclosed in the 2025 Letter to Shareholders (Infineon, p.6).  \n- **€2.201 billion** – detailed in the 2025 Management Report, where the consideration transferred is broken down into €2.120 bn cash, €33 mn share-based award replacement and €48 mn hedging-related effects, totaling €2.201 bn (Infineon, p.112).",
+   "seconds": 2.8,
+   "correct": true,
+   "passed": false,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Infineon, p.6)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(Infineon, p.112)",
+     "pages_ok": true,
+     "missing": [
+      "33 mn",
+      "48 mn"
+     ]
+    }
+   ],
+   "usage": {
+    "input_tokens": 9905,
+    "output_tokens": 628
+   }
+  },
+  {
+   "id": "infineon-24-stepup",
+   "question": "How many jobs does the Infineon Step Up program affect?",
+   "expected": "2,800",
+   "answer": "The Infineon “Step Up” structural-improvement program affects a total of **2,800 jobs worldwide** (Infineon 2024, p.7; Infineon 2024, p.40).",
+   "seconds": 2.1,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Infineon 2024, p.7; Infineon 2024, p.40)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 9777,
-    "output_tokens": 317
+    "output_tokens": 413
    }
   },
   {
    "id": "infineon-24-margin",
    "question": "What Segment Result Margin did Infineon achieve in the 2024 fiscal year?",
    "expected": "20.8 percent",
-   "answer": "Infineon recorded a **Segment Result Margin of 20.8 percent** for the 2024 fiscal year (the year ending 30 September 2024) (Infineon 2024, p.44).",
-   "seconds": 3.2,
+   "answer": "Infineon achieved a Segment Result Margin of 20.8 percent in the 2024 fiscal year (Infineon, p.44).",
+   "seconds": 2.1,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Infineon 2024, p.44)",
+     "text": "(Infineon, p.44)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 9673,
-    "output_tokens": 466
+    "input_tokens": 9993,
+    "output_tokens": 439
    }
   },
   {
    "id": "merck-25-springworks",
    "question": "What was the enterprise value of the SpringWorks acquisition by Merck KGaA?",
    "expected": "approximately €3 billion",
-   "answer": "The enterprise value of the SpringWorks Therapeutics acquisition was the total purchase price of **€ 3,207 million** (US $3,778 million) for 100 % of the voting rights (cash consideration) — the amount recorded as the transaction’s enterprise value in the Merck KGaA 2025 Annual Report (Merck 2025, p. 397).",
-   "seconds": 3.3,
-   "correct": false,
+   "answer": "The acquisition of SpringWorks Therapeutics was completed for an enterprise value of approximately € 3 billion (Merck 2025, p.6).",
+   "seconds": 1.5,
+   "correct": true,
    "passed": true,
-   "answer_retrieved": false,
+   "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Merck 2025, p. 397)",
+     "text": "(Merck 2025, p.6)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 9330,
-    "output_tokens": 469
+    "input_tokens": 9231,
+    "output_tokens": 305
    }
   },
   {
    "id": "merck-25-sales",
    "question": "What net sales did Merck KGaA reach in 2025?",
    "expected": "€21.1 billion",
-   "answer": "Merck KGaA’s net sales for fiscal 2025 were € 1,754 million (up from € 1,624 million in 2024)(Merck, p.303).",
-   "seconds": 2.6,
+   "answer": "Merck KGaA’s net sales in fiscal 2025 were €1,754 million (Merck 2025, p.303).",
+   "seconds": 1.7,
    "correct": false,
-   "passed": false,
+   "passed": true,
    "answer_retrieved": false,
    "citations": [
     {
-     "text": "(Merck, p.303)",
+     "text": "(Merck 2025, p.303)",
      "pages_ok": true,
-     "missing": [
-      "1,624 million"
-     ]
+     "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 9757,
-    "output_tokens": 344
+    "input_tokens": 9754,
+    "output_tokens": 352
    }
   },
   {
    "id": "merck-24-dividend",
    "question": "What dividend per share does Merck KGaA propose for 2024?",
    "expected": "€2.20",
-   "answer": "Merck KGaA proposes a dividend of **€ 2.20 per share** for fiscal 2024 (Merck 2024, p.300).",
-   "seconds": 2.6,
+   "answer": "Merck KGaA proposes a dividend of € 2.20 per share for fiscal 2024 (Merck, p.299).",
+   "seconds": 2.5,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Merck 2024, p.300)",
+     "text": "(Merck, p.299)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 9970,
-    "output_tokens": 318
+    "output_tokens": 545
    }
   },
   {
    "id": "munichre-25-result",
    "question": "What net result did Munich Re generate in 2025?",
    "expected": "€6.1bn",
-   "answer": "Munich Re generated a net result of **€6.1 billion** in 2025, a new record for the Group (MunichRe, p.3).",
-   "seconds": 3.5,
+   "answer": "Munich Re generated a net result of **€6.1 billion in 2025**, setting a new record for the Group (Munich Re, p.3).",
+   "seconds": 1.7,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(MunichRe, p.3)",
+     "text": "(Munich Re, p.3)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 8904,
-    "output_tokens": 342
+    "input_tokens": 9011,
+    "output_tokens": 356
    }
   },
   {
    "id": "munichre-25-dividend",
    "question": "To what amount does Munich Re raise its dividend per share for 2025?",
    "expected": "€24.00",
-   "answer": "Munich Re will raise the dividend for 2025 to **€24.00 per share**. (MunichRe 2025, p.4) (MunichRe 2025, p.186)",
-   "seconds": 3.0,
+   "answer": "Munich Re raises its dividend for 2025 to **€24.00 per share**(MunichRe, p.4).",
+   "seconds": 2.5,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(MunichRe 2025, p.4)",
-     "pages_ok": true,
-     "missing": []
-    },
-    {
-     "text": "(MunichRe 2025, p.186)",
+     "text": "(MunichRe, p.4)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 10656,
-    "output_tokens": 397
+    "output_tokens": 548
    }
   },
   {
    "id": "munichre-24-result",
    "question": "What net result did Munich Re generate in 2024?",
    "expected": "€5.7bn",
-   "answer": "Munich Re generated a net result of **€5.7 billion** in 2024 (Munich Re 2024, p.3).",
-   "seconds": 2.9,
+   "answer": "Munich Re generated a net result of €5.7 billion in 2024. (Munich Re 2024, p.3)",
+   "seconds": 1.3,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
@@ -817,15 +854,15 @@
    ],
    "usage": {
     "input_tokens": 8973,
-    "output_tokens": 386
+    "output_tokens": 231
    }
   },
   {
    "id": "sap-25-fcf",
    "question": "What free cash flow did SAP achieve in 2025?",
    "expected": "€8.2 billion",
-   "answer": "SAP reported free cash flow of €8.239 billion for 2025 (SAP 2025, p.68). This figure was also highlighted in the management overview, which noted a free cash flow of €8.2 billion, almost double the prior year (SAP 2025, p.5).",
-   "seconds": 2.1,
+   "answer": "SAP reported free cash flow of €8.239 billion for 2025 (≈ €8.2 bn) (SAP 2025, p.68).",
+   "seconds": 1.8,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
@@ -834,77 +871,72 @@
      "text": "(SAP 2025, p.68)",
      "pages_ok": true,
      "missing": []
-    },
-    {
-     "text": "(SAP 2025, p.5)",
-     "pages_ok": true,
-     "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 9224,
-    "output_tokens": 354
+    "input_tokens": 9271,
+    "output_tokens": 374
    }
   },
   {
    "id": "sap-25-tcb",
    "question": "How large was the SAP total cloud backlog at the end of 2025?",
    "expected": "€77 billion",
-   "answer": "SAP’s total cloud backlog at 31 December 2025 was €77.3 billion (“total cloud backlog” as defined in the performance-obligation table)(SAP 2025, p.226).  \n\nEarlier narrative sections of the 2025 Management Report state that the total cloud backlog “grew by 30 % to €77 billion in 2025”(SAP 2025, p.5), which is a rounded figure consistent with the more precise €77.3 billion disclosed in the detailed performance-obligations schedule.",
-   "seconds": 3.6,
+   "answer": "SAP’s total cloud backlog at 31 December 2025 was €77.3 billion (the transaction price allocated to cloud performance obligations that were unsatisfied or partially unsatisfied) (SAP 2025, p.224).",
+   "seconds": 2.7,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(SAP 2025, p.226)",
-     "pages_ok": true,
-     "missing": []
-    },
-    {
-     "text": "(SAP 2025, p.5)",
+     "text": "(SAP 2025, p.224)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 9830,
-    "output_tokens": 598
+    "output_tokens": 617
    }
   },
   {
    "id": "sap-24-walkme",
    "question": "Which digital adoption platform company did SAP acquire in 2024?",
    "expected": "WalkMe",
-   "answer": "SAP acquired WalkMe Ltd., a leader in Digital Adoption Platforms (DAP), in 2024. (SAP, p.274)",
-   "seconds": 2.6,
+   "answer": "SAP acquired WalkMe Ltd., a leader in Digital Adoption Platforms (DAP), in 2024 (SAP 2024, p.274).",
+   "seconds": 1.7,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(SAP, p.274)",
+     "text": "(SAP 2024, p.274)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 8483,
-    "output_tokens": 373
+    "input_tokens": 8444,
+    "output_tokens": 367
    }
   },
   {
    "id": "siemens-25-altair",
    "question": "How much cash did Siemens pay for Altair?",
    "expected": "€9.3 billion",
-   "answer": "Siemens paid **€9.1 billion in cash** as part of the €9.5 billion consideration for the Altair acquisition (the balance €0.4 billion comprised liabilities to settle Altair’s share-based payment awards) (Siemens 2025, p.51).  \n\nIn the cash-flow statement the net cash outflow attributed to the Altair transaction is reported as **€9.3 billion** (cash outflows for acquisitions of businesses, net of cash acquired) (Siemens 2025, p.20).",
-   "seconds": 2.8,
+   "answer": "Siemens’ acquisition of Altair Engineering was financed primarily with cash. The consideration transferred was €9.5 billion, of which €9.1 billion was paid in cash and €0.4 billion consisted of liabilities assumed to settle Altair’s share-based payment awards (Siemens 2025, p.51). In addition, Siemens paid €0.3 billion to the holders of an Altair convertible note to settle that obligation (Siemens 2025, p.52).\n\nTherefore, the total cash outflow directly attributable to the Altair transaction was €9.1 billion + €0.3 billion = €9.4 billion.  \n\nThe combined management report notes that “cash outflows for acquisitions of businesses, net of cash acquired, mainly resulted from payments related to the acquisitions of Altair amounting to €9.3 billion” (Siemens 2025, p.20). This figure reflects the net cash impact after accounting for cash acquired with the business.",
+   "seconds": 3.7,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
      "text": "(Siemens 2025, p.51)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(Siemens 2025, p.52)",
      "pages_ok": true,
      "missing": []
     },
@@ -916,57 +948,57 @@
    ],
    "usage": {
     "input_tokens": 9216,
-    "output_tokens": 451
+    "output_tokens": 838
    }
   },
   {
    "id": "siemens-25-dividend",
    "question": "What dividend per share does Siemens propose for fiscal 2025?",
    "expected": "€5.35",
-   "answer": "Siemens proposes a dividend of **€5.35 per share** for fiscal 2025 (Siemens 2025, p.34).",
-   "seconds": 2.3,
-   "correct": true,
-   "passed": true,
-   "answer_retrieved": true,
-   "citations": [
-    {
-     "text": "(Siemens 2025, p.34)",
-     "pages_ok": true,
-     "missing": []
-    }
-   ],
-   "usage": {
-    "input_tokens": 9451,
-    "output_tokens": 346
-   }
-  },
-  {
-   "id": "siemens-24-innomotics",
-   "question": "Who agreed to buy Innomotics from Siemens?",
-   "expected": "KPS Capital Partners",
-   "answer": "KPS Capital Partners LP agreed to buy Innomotics from Siemens. (Siemens 2024, p.13)",
+   "answer": "Siemens proposes a dividend of €5.35 per share for fiscal 2025 (Siemens, p.34).",
    "seconds": 2.2,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Siemens 2024, p.13)",
+     "text": "(Siemens, p.34)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9451,
+    "output_tokens": 478
+   }
+  },
+  {
+   "id": "siemens-24-innomotics",
+   "question": "Who agreed to buy Innomotics from Siemens?",
+   "expected": "KPS Capital Partners",
+   "answer": "KPS Capital Partners LP agreed to buy Innomotics from Siemens (Siemens 2024 | management_report, p.13).",
+   "seconds": 2.0,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Siemens 2024 | management_report, p.13)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 10557,
-    "output_tokens": 314
+    "output_tokens": 311
    }
   },
   {
    "id": "senergy-25-backlog",
    "question": "How high was the Siemens Energy order backlog at the end of fiscal 2025?",
    "expected": "€138 billion",
-   "answer": "Siemens Energy’s order backlog stood at **€138 billion** at the end of fiscal 2025 (SiemensEnergy 2025, p.14).",
-   "seconds": 4.1,
+   "answer": "Siemens Energy’s order backlog stood at **€138 billion** at the end of fiscal 2025 (SiemensEnergy 2025, p.14) .",
+   "seconds": 2.3,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
@@ -979,238 +1011,246 @@
    ],
    "usage": {
     "input_tokens": 9030,
-    "output_tokens": 570
+    "output_tokens": 500
    }
   },
   {
    "id": "senergy-25-fcf",
    "question": "What free cash flow pre tax did Siemens Energy generate in fiscal 2025?",
    "expected": "€4,663 million",
-   "answer": "Siemens Energy generated €4,663 million of free cash flow pre-tax in fiscal 2025 (SiemensEnergy 2025, p.15; p.27; p.1).",
-   "seconds": 2.7,
+   "answer": "Siemens Energy generated **€4,663 million** of free cash flow pre-tax in fiscal 2025 (SiemensEnergy 2025, p.1).",
+   "seconds": 1.5,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(SiemensEnergy 2025, p.15; p.27; p.1)",
+     "text": "(SiemensEnergy 2025, p.1)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 8766,
-    "output_tokens": 407
+    "output_tokens": 335
    }
   },
   {
    "id": "senergy-24-backlog",
    "question": "How high was the Siemens Energy order backlog at the end of fiscal 2024?",
    "expected": "€123 billion",
-   "answer": "Siemens Energy’s order backlog stood at **€123 billion** at the end of fiscal 2024. (SiemensEnergy 2024, p.15)",
-   "seconds": 3.1,
+   "answer": "The Siemens Energy order backlog stood at **€123 billion** at the end of fiscal 2024 (SiemensEnergy 2024, p.21).",
+   "seconds": 2.2,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(SiemensEnergy 2024, p.15)",
+     "text": "(SiemensEnergy 2024, p.21)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 8815,
-    "output_tokens": 433
+    "output_tokens": 491
    }
   },
   {
    "id": "vw-25-jobs",
    "question": "How many jobs will Volkswagen cut by 2030?",
    "expected": "around 50,000",
-   "answer": "Volkswagen plans to cut around 50,000 jobs in Germany by 2030 (Volkswagen 2025, p.7).",
-   "seconds": 2.0,
-   "correct": true,
-   "passed": true,
-   "answer_retrieved": true,
-   "citations": [
-    {
-     "text": "(Volkswagen 2025, p.7)",
-     "pages_ok": true,
-     "missing": []
-    }
-   ],
-   "usage": {
-    "input_tokens": 8857,
-    "output_tokens": 251
-   }
-  },
-  {
-   "id": "vw-25-rivian",
-   "question": "How much does Volkswagen plan to invest in Rivian and the joint venture?",
-   "expected": "up to USD 5.8 billion",
-   "answer": "Volkswagen plans to invest up to **USD 5.8 billion** in Rivian and the Rivian – Volkswagen Group Technologies joint venture by no later than January 2028 (Volkswagen 2025, p.474; Volkswagen 2025, p.85).",
-   "seconds": 3.1,
-   "correct": true,
-   "passed": true,
-   "answer_retrieved": true,
-   "citations": [
-    {
-     "text": "(Volkswagen 2025, p.474; Volkswagen 2025, p.85)",
-     "pages_ok": true,
-     "missing": []
-    }
-   ],
-   "usage": {
-    "input_tokens": 9331,
-    "output_tokens": 422
-   }
-  },
-  {
-   "id": "vw-25-margin",
-   "question": "What operating return on sales did the Volkswagen Group achieve in 2025?",
-   "expected": "2.8%",
-   "answer": "The Volkswagen Group’s operating return on sales for fiscal 2025 was **2.8 %** (vs. 5.9 % in 2024)(Volkswagen Group, p.115).",
-   "seconds": 2.3,
-   "correct": true,
-   "passed": true,
-   "answer_retrieved": true,
-   "citations": [
-    {
-     "text": "(Volkswagen Group, p.115)",
-     "pages_ok": true,
-     "missing": []
-    }
-   ],
-   "usage": {
-    "input_tokens": 9491,
-    "output_tokens": 344
-   }
-  },
-  {
-   "id": "vw-24-dividend",
-   "question": "What dividend per preferred share does Volkswagen propose for 2024?",
-   "expected": "€6.36",
-   "answer": "Volkswagen proposes a dividend of **€ 6.36 per preferred share** for the 2024 fiscal year (Volkswagen AG 2024, p.113).",
+   "answer": "Volkswagen plans to cut approximately 50,000 jobs in Germany by 2030 (Volkswagen 2025, p.8).",
    "seconds": 1.8,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Volkswagen AG 2024, p.113)",
+     "text": "(Volkswagen 2025, p.8)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 8857,
+    "output_tokens": 381
+   }
+  },
+  {
+   "id": "vw-25-rivian",
+   "question": "How much does Volkswagen plan to invest in Rivian and the joint venture?",
+   "expected": "up to USD 5.8 billion",
+   "answer": "Volkswagen intends to invest **up to USD 5.8 billion** in Rivian and the Rivian + Volkswagen Group Technologies joint venture, with the full amount to be deployed no later than January 2028. (Volkswagen, p.474) (Volkswagen, p.85)",
+   "seconds": 1.4,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Volkswagen, p.474)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(Volkswagen, p.85)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9331,
+    "output_tokens": 277
+   }
+  },
+  {
+   "id": "vw-25-margin",
+   "question": "What operating return on sales did the Volkswagen Group achieve in 2025?",
+   "expected": "2.8%",
+   "answer": "The Volkswagen Group’s operating return on sales in fiscal year 2025 was 2.8 % (VW 2025, p.115).",
+   "seconds": 2.0,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(VW 2025, p.115)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 9491,
+    "output_tokens": 391
+   }
+  },
+  {
+   "id": "vw-24-dividend",
+   "question": "What dividend per preferred share does Volkswagen propose for 2024?",
+   "expected": "€6.36",
+   "answer": "Volkswagen proposes a dividend of **€ 6.36 per preferred share** for the 2024 financial year (Volkswagen 2024, p.113).",
+   "seconds": 1.6,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(Volkswagen 2024, p.113)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 13219,
-    "output_tokens": 243
+    "output_tokens": 324
    }
   },
   {
    "id": "mercedes-24-dividend",
    "question": "What dividend per share does Mercedes-Benz propose for 2024?",
    "expected": "€4.30",
-   "answer": "Mercedes-Benz proposes a dividend of **€4.30 per share** for the 2024 financial year (2023: €5.30) (Mercedes, p.90; Mercedes, p.357).",
-   "seconds": 2.4,
+   "answer": "Mercedes-Benz proposes a dividend of **€4.30 per share** for the 2024 financial year (to be presented at the AGM on 7 May 2025)(Mercedes, p.92).",
+   "seconds": 1.6,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Mercedes, p.90; Mercedes, p.357)",
+     "text": "(Mercedes, p.92)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 9075,
-    "output_tokens": 346
+    "input_tokens": 9368,
+    "output_tokens": 325
    }
   },
   {
    "id": "mercedes-24-revenue",
    "question": "What revenue did the Mercedes-Benz Group report for 2024?",
    "expected": "€145.6 billion",
-   "answer": "Mercedes-Benz Group reported revenue of **€145.594 billion** for 2024 (Revenue = 145,594 million euros) (Mercedes, p.55).",
-   "seconds": 2.6,
+   "answer": "The Mercedes-Benz Group reported total revenue of **€145.594 billion** for 2024 (recorded as €145,594 million) (Mercedes 2024, p.57).",
+   "seconds": 1.4,
    "correct": true,
-   "passed": true,
+   "passed": false,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Mercedes, p.55)",
+     "text": "(Mercedes 2024, p.57)",
      "pages_ok": true,
-     "missing": []
+     "missing": [
+      "145.594 billion",
+      "145,594 million"
+     ]
     }
    ],
    "usage": {
-    "input_tokens": 10053,
-    "output_tokens": 342
+    "input_tokens": 9678,
+    "output_tokens": 257
    }
   },
   {
    "id": "mercedes-24-ebit",
    "question": "What EBIT did the Mercedes-Benz Group report for 2024?",
    "expected": "€13,599 million",
-   "answer": "The Mercedes-Benz Group reported EBIT of **€13,599 million** for 2024 (approximately €13.6 bn) (Mercedes 2024, p.56).",
-   "seconds": 3.0,
+   "answer": "Mercedes-Benz Group reported EBIT of **€13.6 billion (≈ €13,599 million) for 2024** (Mercedes-Benz Group, p.58).",
+   "seconds": 3.1,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Mercedes 2024, p.56)",
+     "text": "(Mercedes-Benz Group, p.58)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 9450,
-    "output_tokens": 439
+    "input_tokens": 8895,
+    "output_tokens": 722
    }
   },
   {
    "id": "mercedes-24-employees",
    "question": "How many employees did the Mercedes-Benz Group have at the end of 2024?",
    "expected": "175,264",
-   "answer": "The Mercedes-Benz Group employed 175,264 people on 31 December 2024 (“Total number of employees* 175,264”) (Mercedes-Benz Group 2024, p.198).",
-   "seconds": 2.3,
+   "answer": "The Mercedes-Benz Group employed **175,264 people** worldwide as of 31 December 2024 (Mercedes-Benz Group, p.198).",
+   "seconds": 1.4,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Mercedes-Benz Group 2024, p.198)",
+     "text": "(Mercedes-Benz Group, p.198)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
-    "input_tokens": 8774,
-    "output_tokens": 330
+    "input_tokens": 8559,
+    "output_tokens": 303
    }
   },
   {
    "id": "mercedes-25-nlp",
    "question": "What is the name of the Mercedes-Benz programme to strengthen resilience and reduce costs?",
    "expected": "Next Level Performance",
-   "answer": "The Mercedes-Benz Group launched the **“Next Level Performance” (NLP) programme** to sustainably strengthen resilience and reduce costs (Mercedes 2025, p.22; Mercedes 2025, p.181).",
-   "seconds": 2.3,
+   "answer": "The resilience-boosting and cost-reduction initiative is the **“Next Level Performance”** programme, launched in 2024 (Mercedes, p.22).",
+   "seconds": 1.5,
    "correct": true,
    "passed": true,
    "answer_retrieved": true,
    "citations": [
     {
-     "text": "(Mercedes 2025, p.22; Mercedes 2025, p.181)",
+     "text": "(Mercedes, p.22)",
      "pages_ok": true,
      "missing": []
     }
    ],
    "usage": {
     "input_tokens": 8415,
-    "output_tokens": 315
+    "output_tokens": 294
    }
   }
  ]

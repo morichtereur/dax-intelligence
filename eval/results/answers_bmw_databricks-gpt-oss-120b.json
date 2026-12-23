@@ -1,0 +1,87 @@
+{
+ "model": "databricks-gpt-oss-120b",
+ "run_at": "2026-12-23T09:30:32+00:00",
+ "summary": {
+  "questions": 3,
+  "answered": 3,
+  "answered_correct": 3,
+  "declined": 0,
+  "declined_answer_was_retrieved": 0,
+  "wrong_but_passed": [],
+  "wrong_and_flagged": [],
+  "correct_but_flagged": [],
+  "citations": 4,
+  "page_not_retrieved": 0,
+  "figure_missing": 0
+ },
+ "answers": [
+  {
+   "id": "bmw-25-capex",
+   "question": "What was BMW's total capital expenditure in 2025?",
+   "expected": "€10,663 million",
+   "answer": "BMW’s total capital expenditure for 2025 was € 10,663 million (BMW, p.10).",
+   "seconds": 3.9,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(BMW, p.10)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 11364,
+    "output_tokens": 366
+   }
+  },
+  {
+   "id": "bmw-25-eps",
+   "question": "What were BMW's earnings per ordinary share in 2025?",
+   "expected": "€11.89",
+   "answer": "BMW’s earnings per ordinary share for 2025 were € 11.89 per share (BMW 2025, p.35)(BMW, p.35).",
+   "seconds": 2.2,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(BMW 2025, p.35)",
+     "pages_ok": true,
+     "missing": []
+    },
+    {
+     "text": "(BMW, p.35)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 11157,
+    "output_tokens": 444
+   }
+  },
+  {
+   "id": "bmw-25-fcf",
+   "question": "What free cash flow did the BMW automotive segment generate in 2025?",
+   "expected": "€3,240 million",
+   "answer": "The BMW automotive segment generated **€ 3,240 million** of free cash flow in 2025 (BMW, p.73).",
+   "seconds": 2.8,
+   "correct": true,
+   "passed": true,
+   "answer_retrieved": true,
+   "citations": [
+    {
+     "text": "(BMW, p.73)",
+     "pages_ok": true,
+     "missing": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 10079,
+    "output_tokens": 342
+   }
+  }
+ ]
+}

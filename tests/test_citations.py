@@ -114,3 +114,22 @@ def test_a_company_is_recognised_with_its_legal_form(name, key):
     chunks = [{"company": key, "year": "2025", "approx_page": 5, "end_page": 6, "text": "2.8"}]
     citation, = verify_citations(f"The margin was 2.8% ({name}, p.5).", chunks)
     assert citation["verified"] and citation["company"] == key
+
+
+def test_a_section_name_after_the_year_is_ignored():
+    from app.llm import references
+
+    assert references("(BASF 2024 outlook, p.58)") == [("BASF", "2024", 58)]
+    assert references("(SAP 2025 risk_report, p.41; SAP 2024, p.8)") == [("SAP", "2025", 41), ("SAP", "2024", 8)]
+
+
+def test_formats_that_hid_two_right_answers():
+    from app.llm import CITATION_RE, references, tidy
+
+    def read(answer):
+        return [r for m in CITATION_RE.finditer(tidy(answer)) for r in references(m.group(0))]
+
+    assert read("(BMW 2024 | management_report | pp.65-67)") == [("BMW", "2024", 65)]
+    assert read("KPS agreed to buy it (\u200bSiemens 2024 | management_report, p.13).") == [("Siemens", "2024", 13)]
+    assert read("The iX3 (e.g., \u201cthe first vehicle of our NEUE KLASSE\u201d \u2013 BMW 2025, p.23; "
+                "\u201cthe new BMW iX3*\u201d \u2013 BMW 2025, p.45).") == [("BMW", "2025", 23), ("BMW", "2025", 45)]

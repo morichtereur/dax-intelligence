@@ -61,10 +61,12 @@ Format: short paragraphs, one idea each. Use bullet points only for direct side-
 # inside. "(SAP 2024, p.8)", "(Munich Re, pp.45-47)", "(SAP 2025, p.41, p.43)" and
 # "(Infineon 2024, p.81; Infineon 2025, p.54)" all count. The year is captured
 # because "p.68" alone is ambiguous once two fiscal years are in the excerpts.
+# A model may copy the section from the excerpt label too: "(BASF 2024 outlook, p.58)",
+# "(Siemens 2024 | management_report, p.13)".
 # Of a range only the first page is checked.
-CITATION_RE = re.compile(r"\((?=[A-Z])(?=[^()]*\bpp?\.\s*~?\d)[^()]{4,300}\)")
+CITATION_RE = re.compile(r"\((?=[A-Z]|e\.g\.)(?=[^()]*\bpp?\.\s*~?\d)[^()]{4,600}\)")
 _REFERENCE_RE = re.compile(
-    r"(?:([A-Z][\w&.\-]*(?:\s+[A-Z&][\w&.\-]*){0,3}?),?\s+(?:(\d{4})\s*,?\s*)?)?"
+    r"(?:([A-Z][\w&.\-]*(?:\s+[A-Z&][\w&.\-]*){0,3}?),?\s+(?:(\d{4})(?:\s+\|?\s*[a-z_]+){0,3}\s*[,|]?\s*)?)?"
     r"\bpp?\.\s*~?(\d+)(?:\s*[-–]\s*\d+)?"
 )
 
@@ -85,11 +87,11 @@ def references(citation: str) -> list[tuple[str, str | None, int]]:
 # Models differ in how they print a citation. gpt-oss-120b wrote 【BASF 2024, p.58】
 # with a hyphen that is not on any keyboard in "Mercedes‑Benz". None of that is
 # worth a failed check, so it is rewritten before anything reads the answer.
-_TIDY = str.maketrans({"【": "(", "】": ")", "\u2010": "-", "\u2011": "-", "\u202f": " ", "\u00a0": " "})
+_TIDY = str.maketrans({"【": "(", "】": ")", "\u2010": "-", "\u2011": "-", "\u202f": " ", "\u00a0": " ", "\u200b": None})
 
 
 def tidy(answer: str) -> str:
-    """The answer in plain brackets, hyphens and spaces. Same length as before."""
+    """The answer in plain brackets, hyphens and spaces."""
     return answer.translate(_TIDY)
 
 

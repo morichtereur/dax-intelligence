@@ -5,12 +5,16 @@ opening a persistent ChromaDB client just to cut a PDF.
 
 from __future__ import annotations
 
+import logging
 import re
 from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 
 from text_quality import is_readable, ocr_available, ocr_page
+
+# "Ignoring wrong pointing object" once per object and read, for some files.
+logging.getLogger("pypdf").setLevel(logging.ERROR)
 
 # Custom metadata key written by extract_section() and read back by
 # get_original_page_offset(). Lets a trimmed section PDF (e.g. "just the

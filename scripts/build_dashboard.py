@@ -40,14 +40,14 @@ QUERIES = [
     {
         "q": "How do Siemens and SAP frame their AI investment strategy?",
         "compare": True,
-        "note": "A weak spot. All eight excerpts came from SAP, so the model declined to compare. "
-        "When a question names two companies, one can crowd out the other.",
+        "note": "This question used to fail, because all eight excerpts came from SAP. Each company named in a "
+        "question is now searched on its own, so both get four.",
     },
     {
         "q": "Compare how BMW and Mercedes-Benz frame EV investment costs",
         "compare": True,
-        "note": "Both companies were found, but one claim is wrong. BMW does publish investment amounts. In the "
-        "2025 report many digits could not be read from the PDF, so the model never saw them.",
+        "note": "Read this one with care. It says that BMW gives no amount. That is true for the excerpts, not for "
+        "the report, which prints €10,663 million of capital expenditure for 2025.",
     },
     {
         "q": "What does Allianz's CFO say about macroeconomic risk?",
@@ -472,6 +472,8 @@ footer p+p{margin-top:.5rem}
       questions have their answer on a page that keyword search ranked first. The combined ranking dropped it,
       because it prefers passages that both searches find. In four of the right answers the cited page is one
       page before the figure.</p>
+      <p>I have since repaired the ranking, and the same questions now give 15 of 15. But I knew them when I
+      made the repair, so 13 of 15 stays the result.</p>
       <table>
         <thead><tr><th scope="col">Question</th><td class="small">Printed in the report</td><td class="small">Answer</td></tr></thead>
         <tbody>__TESTROWS__</tbody>

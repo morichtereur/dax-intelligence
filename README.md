@@ -32,6 +32,19 @@ The full search had never been scored before, and it turned out to be worse than
 
 The answers were scored by code and then reviewed. The review rejected one that the scoring had accepted: it gives the purchase price of SpringWorks where the question asks for the enterprise value. Median 2.6 seconds, about $0.002 per question at list price. [Every answer](eval/results/answers_databricks-gpt-oss-120b.json)
 
+**Unseen reports.** Siemens, Infineon and Siemens Energy published their 2026 reports after the search was finished. I [fixed the rules](eval/holdout_2026.md) before reading them and the [15 questions](eval/gold_2026.json) before the run. Nine questions come from pages drawn at random. One run, same model:
+
+| | |
+|---|---|
+| Right answers on unseen reports | **13 of 15** |
+| Declined | 2 |
+| Wrong | 0 |
+
+- **Both declined questions had been found and lost again.** Keyword search ranked the right page first. The combined ranking prefers passages that both searches find, so it fell out of the top eight.
+- **Four of the 13 right answers cite the page before the figure.** An excerpt spans two or three pages, and the model names the first. The check allows one page of difference, so it does not notice.
+
+[Every answer](eval/results/answers_2026_databricks-gpt-oss-120b.json)
+
 **Citation check.** 3,000 figures quoted from the 30 reports, then the same figures with one digit changed:
 
 | | |
@@ -39,7 +52,7 @@ The answers were scored by code and then reviewed. The review rejected one that 
 | True figures accepted | 100% |
 | Changed figures caught | 86% (before: 0%) |
 
-The check used to confirm the page and not the claim. One [recorded answer](https://morichtereur.github.io/dax-dashboard/) said a program cost "roughly €350 million" and was shown as verified. The figure is on none of the cited pages; the model had apparently added it up. Most changed figures that still pass are short ones like "5%", which often stand somewhere else in the same excerpt.
+The check used to confirm the page and not the claim. One answer recorded in August said a program cost "roughly €350 million" and was shown as verified. The figure is on none of the cited pages; the model had apparently added it up. Most changed figures that still pass are short ones like "5%", which often stand somewhere else in the same excerpt.
 
 ## What was wrong with the search
 
@@ -47,12 +60,14 @@ The check used to confirm the page and not the claim. One [recorded answer](http
 - **The re-ranker made it worse.** It reads 512 tokens, so it judged half a chunk. It is gone, and with it the dependency on PyTorch. Both searches are combined by rank instead (reciprocal rank fusion).
 - **The order was overwritten.** After ranking, results were sorted by similarity score again. Keyword hits have none, so they always came last.
 
-Earlier, **two reports had been indexed as gibberish.** BASF 2024 and Mercedes-Benz 2024 embed fonts without a usable character map, so pypdf returned `9ig]bYgg IYj]Yk` where the page prints words, and nothing raised an error. All 8 questions on those two reports failed. The company-level eval could not see it, because each company's other year still answered. Every page is now scored for readability and OCRed if it fails: 950 of about 11,000 pages.
+Earlier, **two reports had been indexed as gibberish.** BASF 2024 and Mercedes-Benz 2024 embed fonts without a usable character map, so pypdf returned `9ig]bYgg IYj]Yk` where the page prints words, and nothing raised an error. All 8 questions on those two reports failed. The company-level eval could not see it, because each company's other year still answered. Every page is now scored for readability and OCRed if it fails: 950 of about 11,000 pages. The score has a gap of its own, see [Limits](#limits).
 
 ## Limits
 
+- **BMW 2025 has unreadable digits.** On 153 of its 434 pages, mostly tables, the PDF returns `/one.tf/zero.tf` where the page prints 10. The words around them are fine, so the readability check lets these pages pass. Answers about BMW figures for 2025 are not reliable until they are read by OCR.
 - **One run, one model.** The answers were scored once, and always with company and year selected.
-- **Tuned on its own questions.** I wrote the 53 questions while fixing these problems and compared search variants on them. They catch regressions and are not an independent benchmark.
+- **The 53 questions are not independent.** I wrote them while fixing these problems and compared search variants on them. The 15 on unseen reports are independent, but few.
+- **Two companies in one question can crowd each other out.** "How do Siemens and SAP frame their AI investment strategy?" returns eight excerpts from SAP, and the model declines.
 - **A figure from the wrong year passes.** The check looks for the number, not for its meaning. If the page prints this year's and last year's dividend, both count as found.
 - **One German report.** The Volkswagen 2024 file is the German edition. An English question finds it with the company selected, not across all reports.
 - **Scores move with the PDF library.** Another pypdf version extracts slightly different text, which shifts one or two questions.
@@ -118,6 +133,7 @@ Allianz · BASF · Bayer · Beiersdorf · BMW · DHL · Henkel · Infineon · Me
     make eval-pages-full              # search, needs the index
     make eval-figures                 # citation check, needs the reports
     make eval-answers                 # 53 answers, calls the configured model
+    python eval/eval_answers.py --gold eval/gold_2026.json   # the 15 on the 2026 reports
 
 For Databricks, install `requirements-databricks.txt` and set `LLM_PROVIDER=databricks` and `GENERATION_MODEL=databricks-gpt-oss-120b`. Its Free Edition is enough.
 

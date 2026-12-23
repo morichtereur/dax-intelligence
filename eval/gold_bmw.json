@@ -1,0 +1,38 @@
+{
+ "_readme": "Figures from BMW 2025 tables that could not be read until the original PDF was used. Written after the repair, to check it.",
+ "questions": [
+  {
+   "id": "bmw-25-capex",
+   "company": "BMW",
+   "year": "2025",
+   "question": "What was BMW's total capital expenditure in 2025?",
+   "answer": "€10,663 million",
+   "evidence": [
+    "capital expenditure",
+    "10,663"
+   ]
+  },
+  {
+   "id": "bmw-25-eps",
+   "company": "BMW",
+   "year": "2025",
+   "question": "What were BMW's earnings per ordinary share in 2025?",
+   "answer": "€11.89",
+   "evidence": [
+    "ordinary share",
+    "11\\.89"
+   ]
+  },
+  {
+   "id": "bmw-25-fcf",
+   "company": "BMW",
+   "year": "2025",
+   "question": "What free cash flow did the BMW automotive segment generate in 2025?",
+   "answer": "€3,240 million",
+   "evidence": [
+    "free cash flow",
+    "3,240"
+   ]
+  }
+ ]
+}

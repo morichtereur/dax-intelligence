@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 import chromadb
 
 sys.path.insert(0, str(Path(__file__).parent))
-from pdf_utils import extract_text_by_page, get_original_page_offset
+from pdf_utils import extract_text_by_page, get_original_page_offset, resaved_by_macos
 from chunking import detect_section, chunk_pages, passages
 
 load_dotenv()
@@ -58,6 +58,8 @@ def ingest_pdf(pdf_path: Path):
     year = parts[-1]
 
     print(f"Ingesting {pdf_path.name}...")
+    if resaved_by_macos(pdf_path):
+        print("  NOTE: this PDF was saved again by macOS, which can break its fonts. Use the original download.")
     pages = extract_text_by_page(pdf_path, OCR_CACHE)
 
     n_ocr = sum(p["method"] == "ocr" for p in pages)

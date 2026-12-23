@@ -1,8 +1,12 @@
 import os
+from functools import cache
+from itertools import zip_longest
+
 from dotenv import load_dotenv
 import chromadb
 from rank_bm25 import BM25Okapi
 
+from app.ranking import fuse, named_companies
 from app.tokens import tokenize
 
 load_dotenv()
@@ -18,10 +22,6 @@ CHROMA_DIR = os.getenv("CHROMA_PERSIST_DIR", "./chroma_db")
 # not asked, below the second the memo carries a warning.
 MIN_RELEVANCE = 0.47
 LOW_CONFIDENCE = 0.60
-
-# Reciprocal rank fusion: a chunk collects 1 / (60 + rank) from each search. 60 is
-# the constant from the paper (Cormack et al., 2009) and was not tuned here.
-RRF_K = 60
 
 client = chromadb.PersistentClient(path=CHROMA_DIR)
 collection = client.get_or_create_collection(
@@ -107,8 +107,21 @@ def retrieve(query: str, n_results: int = 8, company_filter: str = None, year_fi
     """The best chunks for a query, best first, from two searches that fail
     differently: by meaning over short passages, by keyword over whole chunks.
 
+    A question that names several companies is searched once per company, so that
+    one of them cannot take all the places.
+
     A cross-encoder used to re-rank the result. It made the search worse, because
     it reads 512 tokens and a chunk has about 1,040 (see README)."""
+    if not company_filter:
+        named = named_companies(query, get_companies())[:n_results]
+        if len(named) > 1:
+            share, extra = divmod(n_results, len(named))
+            found = [_retrieve(query, share + (i < extra), c, year_filter) for i, c in enumerate(named)]
+            return [c for tier in zip_longest(*found) for c in tier if c]
+    return _retrieve(query, n_results, company_filter, year_filter)
+
+
+def _retrieve(query: str, n_results: int, company_filter: str | None, year_filter: str | None) -> list[dict]:
     where = _where(company_filter, year_filter)
     limit = max(n_results * 4, 32)
 
@@ -120,12 +133,7 @@ def retrieve(query: str, n_results: int = 8, company_filter: str = None, year_fi
     scores = bm25.get_scores(tokenize(query))
     order = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:limit]
     keyword = [chunk_list[i]["id"] for i in order if scores[i] > 0]
-
-    fused: dict[str, float] = {}
-    for ranking in (semantic, keyword):
-        for rank, id_ in enumerate(ranking):
-            fused[id_] = fused.get(id_, 0.0) + 1 / (RRF_K + rank)
-    best = sorted(fused, key=fused.__getitem__, reverse=True)[:n_results]
+    best = fuse(list(semantic), keyword, n_results)
 
     found = collection.get(ids=best, include=["documents", "metadatas"])
     stored = {id_: (doc, meta) for id_, doc, meta in zip(found["ids"], found["documents"], found["metadatas"])}
@@ -140,6 +148,7 @@ def retrieve(query: str, n_results: int = 8, company_filter: str = None, year_fi
     return chunks
 
 
+@cache
 def get_companies() -> list[str]:
     results = collection.get(include=["metadatas"])
     companies = sorted(set(m["company"] for m in results["metadatas"]))

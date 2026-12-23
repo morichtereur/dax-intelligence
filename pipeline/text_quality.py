@@ -27,6 +27,8 @@ MIN_TOKENS = 15      # covers and dividers carry too little text to judge
 _WORD = re.compile(r"^[(\"'“‘]*[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ’'\-/]{2,}[)\"'”’.,;:!?%*\d]*$")
 _NUMBER = re.compile(r"^[(+\-–−$€£]*\d[\d.,’' ]*[)%.,;:*]*$")
 _VOWEL = re.compile(r"[aeiouyAEIOUYà-ÿ]")
+# Digits returned by name, "/two.tf/zero.tf" where the page prints 20.
+_DIGIT_NAME = re.compile(r"/(?:zero|one|two|three|four|five|six|seven|eight|nine)\b")
 _JUMBLED = re.compile(r"^(?=.*[A-Za-z])(?=.*\d)(?=.*[&!?;:@#^~\\\[\]])[^\s/.]{5,}$")
 
 
@@ -45,6 +47,9 @@ def is_readable(text: str) -> bool:
     tokens = text.split()
     if len(tokens) < MIN_TOKENS:
         return True
+    names = len(_DIGIT_NAME.findall(text))
+    if names >= 5 and names > len(re.findall(r"\d+", text)):
+        return False
     jumbled = sum(bool(_JUMBLED.match(t.rstrip(".,;:!?)"))) for t in tokens)
     return quality(text) >= MIN_QUALITY and jumbled <= MAX_JUMBLED
 

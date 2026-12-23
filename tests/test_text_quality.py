@@ -43,3 +43,10 @@ def test_broken_pages_are_ocred_or_left_out_never_indexed(make_pdf, monkeypatch,
 
     assert good["method"] == "text"
     assert (broken["method"], broken["text"]) == (method, text)
+
+
+def test_page_with_digits_returned_by_name_is_rejected():
+    page = "Total capital expenditure in million euros for the group and all of its segments in the year " \
+           "/two.tf/zero.tf/two.tf/five.tf /one.tf/zero.tf"
+    assert not is_readable(page)
+    assert is_readable(page.replace("/two.tf/zero.tf/two.tf/five.tf /one.tf/zero.tf", "2025 10"))

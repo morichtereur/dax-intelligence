@@ -79,6 +79,13 @@ def extract_text_by_page(pdf_path: Path, ocr_cache: Path | None = None) -> list[
     return pages
 
 
+def resaved_by_macos(pdf_path: Path) -> bool:
+    """Preview and the print dialog write a new file with re-encoded fonts. In this
+    corpus that turned two reports into gibberish and the digits of a third."""
+    meta = PdfReader(str(pdf_path)).metadata or {}
+    return "Quartz PDFContext" in str(meta.get("/Producer", ""))
+
+
 def get_original_page_offset(pdf_path: Path) -> int:
     """1 for a full/untrimmed report; the recorded start page for a file
     produced by extract_section()."""

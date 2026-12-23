@@ -80,11 +80,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--gold", type=Path, default=GOLD)
+    ap.add_argument("--label", default="", help="kept in the file name, so an earlier run is not overwritten")
     args = ap.parse_args()
     questions = json.loads(args.gold.read_text(encoding="utf-8"))["questions"]
     if args.ids:
         questions = [q for q in questions if q["id"] in args.ids]
     name = "answers" if args.gold.resolve() == GOLD else f"answers_{args.gold.stem.removeprefix('gold_')}"
+    name += f"_{args.label}" if args.label else ""
     out = ROOT / "eval" / "results" / f"{name}_{re.sub(r'[^a-z0-9]+', '-', MODEL.lower())}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     rows = json.loads(out.read_text(encoding="utf-8"))["answers"] if out.exists() else []
